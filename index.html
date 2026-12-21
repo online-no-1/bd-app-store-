@@ -88,6 +88,7 @@
     }
 
     html.light .bg-slate-900\/60,
+    html.light .bg-slate-900\/70,
     html.light .bg-slate-900\/80,
     html.light .bg-slate-900\/90,
     html.light .bg-slate-800\/80 {
@@ -319,6 +320,87 @@
       transform: scale(1.06);
       box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
     }
+
+    /* Smart Publish Segmented Control */
+    .mode-seg-active {
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    html.light .mode-seg-inactive {
+      color: #475569 !important;
+    }
+
+    /* Publish Input Icon Field */
+    .smart-field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      margin-bottom: 5px;
+    }
+    html.light .smart-field-label {
+      color: #475569;
+    }
+
+    /* Ultra-Professional Smart Google Login Button */
+    @keyframes googleBorderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .pro-google-btn-wrap {
+      padding: 1.5px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4);
+      background-size: 300% 300%;
+      animation: googleBorderGlow 6s ease infinite;
+      box-shadow: 0 10px 28px -8px rgba(66, 133, 244, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .pro-google-btn-wrap:hover {
+      box-shadow: 0 14px 32px -6px rgba(66, 133, 244, 0.55);
+      transform: translateY(-1px);
+    }
+    .pro-google-btn-wrap:active {
+      transform: scale(0.985);
+    }
+    .pro-google-btn {
+      width: 100%;
+      border-radius: 16.5px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #F8FAFC;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.2s ease;
+    }
+    .pro-google-btn:hover {
+      background: rgba(30, 41, 59, 0.98);
+    }
+    html.light .pro-google-btn {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    html.light .pro-google-btn:hover {
+      background: #F8FAFC;
+    }
+    .pro-google-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-blue-500/30 pb-28">
@@ -477,130 +559,251 @@
       </div>
     </section>
 
-    <!-- TAB 3: SUBMIT APP & REAL PAYMENT -->
+    <!-- TAB 3: SMART DEVELOPER PUBLISH PORTAL & DISCOUNT PRICING -->
     <section id="view-submit" class="hidden space-y-4">
-      <div class="glass-card rounded-3xl p-4 relative overflow-hidden">
-        <div class="flex items-start justify-between gap-3">
-          <div class="space-y-1">
-            <span class="section-label text-blue-400">Developer Publishing Portal</span>
-            <h2 class="text-lg font-extrabold leading-tight">অ্যাপ পাবলিশ করুন</h2>
-            <p class="text-xs text-slate-400 leading-relaxed">যাচাইকৃত পেমেন্ট ও রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ স্টোরে প্রকাশ করুন।</p>
+      <!-- Developer Hero Card with ৳5,000 → ৳2,000 Discount Pricing -->
+      <div class="glass-card rounded-3xl overflow-hidden relative">
+        <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-5 text-white relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+          <div class="absolute -left-6 -bottom-10 w-24 h-24 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex items-start justify-between gap-3">
+            <div class="space-y-1.5 min-w-0">
+              <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                <span>স্পেশাল অফার • 60% ছাড়</span>
+              </div>
+              <h2 class="text-lg font-extrabold leading-tight">অ্যাপ পাবলিশ করুন</h2>
+              <p class="text-xs text-white/85 leading-relaxed">যাচাইকৃত পেমেন্ট ও রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ দ্রুত স্টোরে লাইভ করুন।</p>
+            </div>
+
+            <!-- Discount Price Pill -->
+            <div class="shrink-0 bg-slate-950/45 backdrop-blur-md border border-white/20 rounded-2xl px-3.5 py-2.5 text-right shadow-lg">
+              <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-300">পাবলিশিং ফি</span>
+              <span class="block text-[11px] font-mono text-white/60 line-through leading-tight mt-0.5">৳5,000</span>
+              <span class="block text-xl font-extrabold font-mono text-white leading-none mt-0.5">৳2,000</span>
+            </div>
           </div>
-          <div class="shrink-0 text-right bg-slate-900/80 border border-white/10 rounded-2xl px-3 py-2">
-            <span class="block text-[10px] text-slate-400 font-semibold">পাবলিশিং ফি</span>
-            <span class="text-base font-extrabold text-white font-mono">৳2,000</span>
+
+          <!-- 3-Step Visual Progress Bar -->
+          <div class="relative z-10 grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-white/15">
+            <div class="bg-white/15 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-white/15">
+              <div class="w-5 h-5 mx-auto rounded-full bg-white text-indigo-700 text-[10px] font-extrabold flex items-center justify-center mb-1">1</div>
+              <p class="text-[11px] font-bold leading-none">পেমেন্ট</p>
+              <p class="text-[9px] text-white/75 mt-0.5">Send Money</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-white/10">
+              <div class="w-5 h-5 mx-auto rounded-full bg-white/25 text-white text-[10px] font-extrabold flex items-center justify-center mb-1">2</div>
+              <p class="text-[11px] font-bold leading-none">তথ্য দিন</p>
+              <p class="text-[9px] text-white/75 mt-0.5">TrxID ও ফর্ম</p>
+            </div>
+            <div class="bg-emerald-500/20 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-emerald-300/30">
+              <div class="w-5 h-5 mx-auto rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center mb-1">✓</div>
+              <p class="text-[11px] font-bold text-emerald-200 leading-none">লাইভ</p>
+              <p class="text-[9px] text-emerald-100/80 mt-0.5">অ্যাডমিন যাচাই</p>
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-white/10 text-center">
-          <div class="bg-slate-900/60 rounded-xl py-2 px-1.5 border border-white/5">
-            <p class="text-[11px] font-bold text-slate-200">১. পেমেন্ট</p>
-            <p class="text-[10px] text-slate-400">Send Money</p>
-          </div>
-          <div class="bg-slate-900/60 rounded-xl py-2 px-1.5 border border-white/5">
-            <p class="text-[11px] font-bold text-slate-200">২. TrxID</p>
-            <p class="text-[10px] text-slate-400">ফর্ম পূরণ</p>
-          </div>
-          <div class="bg-slate-900/60 rounded-xl py-2 px-1.5 border border-white/5">
-            <p class="text-[11px] font-bold text-emerald-400">৩. লাইভ</p>
-            <p class="text-[10px] text-slate-400">অ্যাডমিন যাচাই</p>
-          </div>
+        <!-- Discount Savings Strip -->
+        <div class="px-4 py-2.5 bg-amber-500/10 border-t border-amber-500/20 flex items-center justify-between text-[11px]">
+          <span class="text-amber-500 dark:text-amber-300 font-semibold flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            সীমিত সময়ের ছাড়ে আপনি বাঁচাচ্ছেন <strong class="font-mono">৳3,000</strong>
+          </span>
+          <span class="font-bold text-amber-500 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full">60% OFF</span>
         </div>
       </div>
 
+      <!-- INTERACTIVE UPLOAD GUIDE TRIGGER CARD -->
+      <button type="button" onclick="openUploadGuideModal()" class="w-full glass-card rounded-3xl p-4 flex items-center justify-between gap-3 text-left border border-blue-500/25 hover:border-blue-500/50 active:scale-[0.985] transition group">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-500/25 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h3 class="text-sm font-extrabold truncate">কিভাবে আপলোড করবেন? (সহজ গাইড)</h3>
+              <span class="shrink-0 text-[9px] font-bold bg-blue-500/15 text-blue-400 px-1.5 py-0.5 rounded-full">নতুন</span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate mt-0.5">APK লিংক, আইকন ও স্ক্রিনশট URL আনার সহজ নিয়ম দেখুন</p>
+          </div>
+        </div>
+        <span class="shrink-0 w-8 h-8 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center group-hover:translate-x-0.5 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </button>
+
+      <!-- STEP 01: PAYMENT METHOD SELECTOR -->
       <div class="glass-card rounded-3xl p-4 space-y-3.5">
         <div class="flex items-center justify-between">
           <div>
-            <span class="section-label text-slate-400">Step 01</span>
+            <span class="section-label text-blue-500">Step 01</span>
             <h3 class="text-sm font-bold">পেমেন্ট মেথড ও সুরক্ষিত নম্বর</h3>
           </div>
-          <span class="text-[10px] font-semibold bg-slate-800/80 text-slate-300 px-2.5 py-1 rounded-full border border-white/10">নম্বর সুরক্ষিত</span>
+          <span class="inline-flex items-center gap-1 text-[10px] font-semibold bg-emerald-500/15 text-emerald-500 px-2.5 py-1 rounded-full border border-emerald-500/20">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            নিরাপদ
+          </span>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" class="pay-method-btn py-2.5 rounded-xl text-xs font-bold border border-blue-500/60 bg-blue-500/15 text-blue-300 transition">বিকাশ</button>
-          <button type="button" onclick="selectPayMethod('Nagad')" data-pay="Nagad" class="pay-method-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-slate-800/60 text-slate-300 transition">নগদ</button>
-          <button type="button" onclick="selectPayMethod('Rocket')" data-pay="Rocket" class="pay-method-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-slate-800/60 text-slate-300 transition">রকেট</button>
+          <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" class="pay-method-btn py-2.5 rounded-2xl text-xs font-bold border border-pink-500/60 bg-pink-500/15 text-pink-400 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-pink-500"></span> বিকাশ
+          </button>
+          <button type="button" onclick="selectPayMethod('Nagad')" data-pay="Nagad" class="pay-method-btn py-2.5 rounded-2xl text-xs font-bold border border-white/10 bg-slate-800/60 text-slate-300 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span> নগদ
+          </button>
+          <button type="button" onclick="selectPayMethod('Rocket')" data-pay="Rocket" class="pay-method-btn py-2.5 rounded-2xl text-xs font-bold border border-white/10 bg-slate-800/60 text-slate-300 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span> রকেট
+          </button>
         </div>
 
         <div class="bg-slate-900/70 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <p class="text-[10px] text-slate-400 font-medium" id="payMethodLabel">বিকাশ পার্সোনাল (Send Money • ৳2,000)</p>
+            <p class="text-[10px] text-slate-400 font-medium" id="payMethodLabel">bKash পার্সোনাল (Send Money • ৳2,000)</p>
             <div class="flex items-center gap-2 mt-0.5">
               <p class="text-base font-mono font-extrabold tracking-wider text-white" id="payNumberDisplay">019••••4756</p>
               <span class="text-[10px] text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded font-semibold border border-white/10">Hidden</span>
             </div>
           </div>
-          <button type="button" onclick="copyPayNumber()" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm active:scale-95 transition">
-            কপি নম্বর
+          <button type="button" id="copyPayBtn" onclick="copyPayNumber()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md active:scale-95 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyPayBtnLabel">কপি নম্বর</span>
           </button>
         </div>
 
-        <p class="text-[11px] text-slate-400 leading-relaxed">
-          নিরাপত্তার স্বার্থে স্ক্রিনে নম্বরটি আংশিক গোপন রাখা হয়েছে। <strong class="text-slate-200">"কপি নম্বর"</strong> চাপলে সঠিক পূর্ণ নম্বর ক্লিপবোর্ডে কপি হয়ে যাবে।
+        <p class="text-[11px] text-slate-400 leading-relaxed flex items-start gap-1.5">
+          <svg class="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>নিরাপত্তার স্বার্থে স্ক্রিনে নম্বরটি আংশিক গোপন রাখা হয়েছে। <strong class="text-slate-200">"কপি নম্বর"</strong> চাপলে পূর্ণ নম্বর ক্লিপবোর্ডে কপি হবে।</span>
         </p>
       </div>
 
+      <!-- STEP 02: SMART SUBMISSION FORM -->
       <form id="publicSubmitForm" onsubmit="handlePublicSubmit(event)" class="glass-card rounded-3xl p-4 space-y-4">
         <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div>
-            <span class="section-label text-slate-400">Step 02</span>
+            <span class="section-label text-blue-500">Step 02</span>
             <h3 class="text-sm font-bold">পেমেন্ট ও অ্যাপের তথ্য</h3>
           </div>
-          <span class="text-[10px] text-slate-400">* আবশ্যক</span>
+          <span class="text-[10px] font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">* আবশ্যক</span>
         </div>
 
+        <!-- Clean Segmented Control for Upload Mode -->
+        <input type="hidden" id="sMode" value="self">
+        <div class="bg-slate-900/70 p-1 rounded-2xl grid grid-cols-2 gap-1 border border-white/10">
+          <button type="button" id="modeBtnSelf" onclick="toggleSubmitMode('self')" class="mode-seg-active py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            নিজেই আপলোড
+          </button>
+          <button type="button" id="modeBtnAssisted" onclick="toggleSubmitMode('assisted')" class="mode-seg-inactive py-2.5 rounded-xl text-xs font-bold text-slate-300 transition flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            অ্যাডমিন সহায়তা
+          </button>
+        </div>
+
+        <!-- Payment Verification Fields -->
         <div class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="smart-field-label" for="sDevName">
+                <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                ডেভেলপার / আপনার নাম *
+              </label>
+              <input type="text" id="sDevName" required placeholder="যেমন: সোবুজ ইসলাম" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+            </div>
+            <div>
+              <label class="smart-field-label" for="sSender">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+                পেমেন্ট পাঠানো নম্বর *
+              </label>
+              <input type="tel" id="sSender" required placeholder="01XXXXXXXXX" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+            </div>
+          </div>
+
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">আপলোড ধরন *</label>
-            <select id="sMode" onchange="toggleSubmitMode(this.value)" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
-              <option value="self">নিজেই অ্যাপের তথ্য ও লিংক দেবো</option>
-              <option value="assisted">সহায়তা লাগবে (অ্যাডমিন যোগাযোগ/আপলোড করবে)</option>
-            </select>
+            <label class="smart-field-label" for="sTrxId">
+              <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Transaction ID (TrxID) *
+            </label>
+            <input type="text" id="sTrxId" required placeholder="যেমন: BL45X9K2PQ" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono uppercase focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input type="text" id="sDevName" required placeholder="ডেভেলপার / আপনার নাম *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
-            <input type="tel" id="sSender" required placeholder="পেমেন্ট পাঠানো নম্বর (01XXXXXXXXX) *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono">
-          </div>
-
-          <input type="text" id="sTrxId" required placeholder="Transaction ID (TrxID) *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono uppercase">
-
-          <div id="selfUploadFields" class="space-y-2.5 pt-1">
-            <input type="text" id="sName" required placeholder="অ্যাপের নাম *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <select id="sCategory" required class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white">
-                <option value="টুলস">টুলস</option>
-                <option value="গেমস">গেমস</option>
-                <option value="মিডিয়া">মিডিয়া</option>
-                <option value="ইউটিলিটি">ইউটিলিটি</option>
-                <option value="সোশ্যাল">সোশ্যাল</option>
-              </select>
-              <input type="text" id="sVersion" required placeholder="ভার্সন (v1.0.0) *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white">
+          <!-- Self Upload App Fields -->
+          <div id="selfUploadFields" class="space-y-3 pt-2 border-t border-white/10">
+            <div>
+              <label class="smart-field-label" for="sName">
+                <svg class="w-3.5 h-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg>
+                অ্যাপের নাম *
+              </label>
+              <input type="text" id="sName" required placeholder="যেমন: SmartCalc Pro" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <input type="text" id="sSize" required placeholder="সাইজ (15 MB) *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white">
-              <input type="url" id="sIcon" required placeholder="আইকন URL *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white">
+              <div>
+                <label class="smart-field-label" for="sCategory">ক্যাটাগরি *</label>
+                <select id="sCategory" required class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition">
+                  <option value="টুলস">টুলস</option>
+                  <option value="গেমস">গেমস</option>
+                  <option value="মিডিয়া">মিডিয়া</option>
+                  <option value="ইউটিলিটি">ইউটিলিটি</option>
+                  <option value="সোশ্যাল">সোশ্যাল</option>
+                </select>
+              </div>
+              <div>
+                <label class="smart-field-label" for="sVersion">ভার্সন *</label>
+                <input type="text" id="sVersion" required placeholder="v1.0.0" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+              </div>
             </div>
 
-            <input type="url" id="sDownloadUrl" required placeholder="ডাইরেক্ট APK ডাউনলোড লিংক *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
-            <input type="text" id="sScreenshots" placeholder="স্ক্রিনশট URL (কমা দিয়ে, ঐচ্ছিক)" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="smart-field-label" for="sSize">সাইজ *</label>
+                <input type="text" id="sSize" required placeholder="15 MB" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+              </div>
+              <div>
+                <label class="smart-field-label" for="sIcon">আইকন URL *</label>
+                <input type="url" id="sIcon" required placeholder="https://..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+              </div>
+            </div>
+
+            <div>
+              <label class="smart-field-label" for="sDownloadUrl">
+                <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                ডাইরেক্ট APK ডাউনলোড লিংক *
+              </label>
+              <input type="url" id="sDownloadUrl" required placeholder="https://.../app.apk" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+            </div>
+
+            <div>
+              <label class="smart-field-label" for="sScreenshots">স্ক্রিনশট URL (কমা দিয়ে, ঐচ্ছিক)</label>
+              <input type="text" id="sScreenshots" placeholder="https://shot1.png, https://shot2.png" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+            </div>
           </div>
 
-          <textarea id="sDesc" required rows="3" placeholder="অ্যাপের বিস্তারিত বিবরণ ও ফিচার *" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white resize-none"></textarea>
+          <div>
+            <label class="smart-field-label" for="sDesc">অ্যাপের বিস্তারিত বিবরণ ও ফিচার *</label>
+            <textarea id="sDesc" required rows="3" placeholder="আপনার অ্যাপের মূল ফিচার ও ব্যবহারবিধি লিখুন..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white resize-none focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"></textarea>
+          </div>
         </div>
 
-        <button type="submit" id="submitPublicBtn" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition">
-          ৳2,000 পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন
+        <button type="submit" id="submitPublicBtn" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-indigo-900/40 active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <span class="text-white/60 line-through text-xs font-mono">৳5,000</span>
+          <span class="text-sm font-extrabold font-mono">৳2,000</span>
+          <span class="text-xs sm:text-sm">পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন</span>
         </button>
       </form>
 
+      <!-- Refined My Submissions Card -->
       <div class="glass-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold">আমার সাবমিশনের স্ট্যাটাস</h3>
-          <span class="text-[10px] text-slate-400">সর্বশেষ ১০টি</span>
+          <h3 class="text-sm font-bold flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            আমার সাবমিশনের স্ট্যাটাস
+          </h3>
+          <span class="text-[10px] font-semibold text-slate-400 bg-slate-800/80 px-2.5 py-0.5 rounded-full border border-white/10">সর্বশেষ ১০টি</span>
         </div>
         <div id="mySubmissionsList" class="space-y-2 text-xs text-slate-400"></div>
       </div>
@@ -608,7 +811,7 @@
 
     <!-- TAB 4: PRO PROFILE & SETTINGS -->
     <section id="view-profile" class="hidden space-y-4">
-      <!-- Page Header -->
+      <!-- Page Header with Real-time Network Status Badge -->
       <div class="flex items-center justify-between px-0.5">
         <div>
           <h2 class="text-base font-extrabold flex items-center gap-2">
@@ -617,9 +820,9 @@
           </h2>
           <p class="text-[11px] text-slate-400 pl-3.5">অ্যাকাউন্ট, ডাউনলোড এবং অ্যাপ প্রিফারেন্স</p>
         </div>
-        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 px-2.5 py-1 rounded-full">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          Online
+        <span id="networkStatusBadge" class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 px-2.5 py-1 rounded-full transition-colors">
+          <span id="networkStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="networkStatusText">Online</span>
         </span>
       </div>
 
@@ -647,10 +850,22 @@
             <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">✓ সেভড সিঙ্ক</span>
             <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">✓ ফাস্ট ডাউনলোড</span>
           </div>
-          <button onclick="handleGoogleLogin()" class="w-full bg-white hover:bg-slate-50 text-slate-900 font-bold py-3 rounded-2xl shadow-lg border border-slate-200/80 flex items-center justify-center gap-2.5 active:scale-[0.98] transition">
-            <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-            <span>Google (Gmail) দিয়ে লগইন করুন</span>
-          </button>
+          <div class="pro-google-btn-wrap w-full">
+            <button type="button" onclick="handleGoogleLogin()" class="pro-google-btn">
+              <div class="flex items-center gap-3 min-w-0 text-left">
+                <div class="pro-google-icon-badge">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-sm font-extrabold leading-tight">Google দিয়ে লগইন করুন</span>
+                  <span class="block text-[10px] text-slate-400 font-medium mt-0.5">সুরক্ষিত ও দ্রুত • ১ ক্লিকে সাইন-ইন</span>
+                </div>
+              </div>
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -688,12 +903,12 @@
 
           <div class="grid grid-cols-2 gap-2.5">
             <button onclick="openEditProfileModal()" class="py-2.5 rounded-xl bg-blue-500/15 text-blue-500 border border-blue-500/25 text-xs font-bold active:scale-[0.98] transition">প্রোফাইল এডিট</button>
-            <button onclick="handleAdminLogout()" class="py-2.5 rounded-xl bg-red-500/15 text-red-500 border border-red-500/25 text-xs font-bold active:scale-[0.98] transition">লগআউট</button>
+            <button onclick="openLogoutConfirmModal()" class="py-2.5 rounded-xl bg-red-500/15 text-red-500 border border-red-500/25 text-xs font-bold active:scale-[0.98] transition">লগআউট</button>
           </div>
         </div>
       </div>
 
-      <!-- Quick Stats Overview (Visible for BOTH Guest & Logged-in) -->
+      <!-- Quick Stats Overview -->
       <div class="grid grid-cols-3 gap-2.5">
         <button onclick="switchTab('saved')" class="glass-card rounded-2xl p-3 text-center space-y-1 active:scale-95 transition">
           <div class="w-8 h-8 mx-auto rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
@@ -849,7 +1064,7 @@
                 <p class="text-[11px] text-slate-400">BD App Store • Firebase Live</p>
               </div>
             </div>
-            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v5.3 Pro</span>
+            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v5.4 Pro</span>
           </div>
         </div>
       </div>
@@ -877,7 +1092,7 @@
             <h2 class="text-base font-bold">অ্যাডমিন ড্যাশবোর্ড</h2>
             <p id="adminUserEmail" class="text-[11px] text-emerald-400 truncate"></p>
           </div>
-          <button onclick="handleAdminLogout()" class="text-xs bg-red-500/15 text-red-400 border border-red-500/20 px-3 py-1.5 rounded-lg font-medium">লগআউট</button>
+          <button onclick="openLogoutConfirmModal()" class="text-xs bg-red-500/15 text-red-400 border border-red-500/20 px-3 py-1.5 rounded-lg font-medium">লগআউট</button>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -1047,6 +1262,139 @@
     </div>
   </div>
 
+  <!-- LOGOUT CONFIRMATION POPUP MODAL -->
+  <div id="logoutConfirmModal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeLogoutConfirmModal()"></div>
+    <div class="relative glass-card modal-surface bg-[#111827] border border-white/15 rounded-3xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-red-500/15 border border-red-500/25 text-red-500 flex items-center justify-center">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-base font-extrabold">আপনি কি লগআউট করতে চান?</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">লগআউট করলে রিভিউ ও অ্যাডমিন সুবিধা ব্যবহার করতে আবার লগইন করতে হবে।</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeLogoutConfirmModal()" class="py-2.5 rounded-xl bg-slate-800/80 text-slate-300 border border-white/10 text-xs font-bold active:scale-95 transition">
+          না, বাতিল
+        </button>
+        <button type="button" onclick="confirmLogout()" class="py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold shadow-lg shadow-red-900/30 active:scale-95 transition">
+          হ্যাঁ, লগআউট
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD GUIDE BOTTOM-SHEET MODAL -->
+  <div id="uploadGuideModal" class="fixed inset-0 z-[72] hidden">
+    <div id="uploadGuideBackdrop" onclick="closeUploadGuideModal()" class="sheet-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
+    <div id="uploadGuidePanel" class="sheet-panel modal-surface absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#0D1322] border-t border-white/15 rounded-t-3xl max-h-[88vh] overflow-y-auto no-scrollbar translate-y-full text-slate-100">
+      <div class="sticky top-0 z-10 bg-inherit pt-3 pb-2.5 px-5 border-b border-white/10 flex flex-col gap-2">
+        <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="section-label text-blue-400">Step-by-Step Guide</span>
+            <h3 class="text-base font-extrabold">কিভাবে অ্যাপ আপলোড করবেন?</h3>
+          </div>
+          <button type="button" onclick="closeUploadGuideModal()" aria-label="গাইড বন্ধ করুন" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center active:scale-95 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 space-y-3 pb-8">
+        <p class="text-xs text-slate-400 leading-relaxed">নতুনদের জন্য একদম সহজ ভাষায় নিচে ৫টি ধাপে দেখানো হলো—কোথা থেকে APK ও ছবির লিংক আনবেন এবং কিভাবে ফর্ম পূরণ করবেন।</p>
+
+        <!-- Step 1 -->
+        <details open class="glass-card rounded-2xl overflow-hidden group">
+          <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-pink-500/15 text-pink-400 text-xs font-extrabold flex items-center justify-center shrink-0">১</span>
+              <span class="text-sm font-bold truncate">পেমেন্ট করুন ও TrxID কপি করুন</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
+            <p>• পাবলিশ পেজে বিকাশ/নগদ/রকেট সিলেক্ট করে <strong class="text-white">"কপি নম্বর"</strong> বাটনে চাপুন।</p>
+            <p>• আপনার অ্যাপ থেকে ওই নম্বরে <strong class="text-emerald-400">৳2,000 Send Money</strong> করুন (বর্তমানে ৳5,000 থেকে 60% ছাড় চলছে)।</p>
+            <p>• পেমেন্ট সফল হলে যে <strong class="text-amber-400">Transaction ID (TrxID)</strong> পাবেন সেটি কপি করে রাখুন।</p>
+          </div>
+        </details>
+
+        <!-- Step 2 -->
+        <details class="glass-card rounded-2xl overflow-hidden group">
+          <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-cyan-500/15 text-cyan-400 text-xs font-extrabold flex items-center justify-center shrink-0">২</span>
+              <span class="text-sm font-bold truncate">APK ডাইরেক্ট ডাউনলোড লিংক কোথা থেকে আনবেন?</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
+            <p>• <strong class="text-white">Google Drive:</strong> APK ফাইল আপলোড করে <span class="text-blue-400">Share → Anyone with the link (Viewer)</span> চালু করে লিংক কপি করুন।</p>
+            <p>• <strong class="text-white">MediaFire / Dropbox:</strong> ফাইল আপলোড করে শেয়ার লিংক কপি করুন।</p>
+            <p>• <strong class="text-white">GitHub Releases (সেরা):</strong> আপনার প্রজেক্টের Release সেকশনে APK আপলোড করে ডাইরেক্ট লিংক কপি করলে সবচেয়ে দ্রুত ডাউনলোড হয়।</p>
+          </div>
+        </details>
+
+        <!-- Step 3 -->
+        <details class="glass-card rounded-2xl overflow-hidden group">
+          <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-indigo-500/15 text-indigo-400 text-xs font-extrabold flex items-center justify-center shrink-0">৩</span>
+              <span class="text-sm font-bold truncate">অ্যাপের আইকন ও স্ক্রিনশট URL কোথা থেকে আনবেন?</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
+            <p>• <strong class="text-white">ImgBB (imgbb.com) বা Postimages:</strong> ছবি আপলোড করে <span class="text-emerald-400">Direct Link</span> (যেটির শেষে <code class="font-mono">.png</code> বা <code class="font-mono">.jpg</code> থাকে) কপি করুন।</p>
+            <p>• <strong class="text-white">Cloudinary বা Google Drive:</strong> একইভাবে পাবলিক ডাইরেক্ট ইমেজ লিংক ব্যবহার করুন।</p>
+            <p>• একাধিক স্ক্রিনশট দিতে চাইলে প্রতিটি লিংকের মাঝে কমা (<code class="font-mono">,</code>) দিয়ে বসান।</p>
+          </div>
+        </details>
+
+        <!-- Step 4 -->
+        <details class="glass-card rounded-2xl overflow-hidden group">
+          <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-amber-500/15 text-amber-400 text-xs font-extrabold flex items-center justify-center shrink-0">৪</span>
+              <span class="text-sm font-bold truncate">ফর্ম পূরণ ও সাবমিট করার নিয়ম</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
+            <p>• ভার্সন লিখুন যেমন: <code class="font-mono text-white">v1.0.0</code> এবং সাইজ লিখুন যেমন: <code class="font-mono text-white">12 MB</code>।</p>
+            <p>• বিবরণে আপনার অ্যাপ কী কাজ করে ও মূল ফিচারগুলো পরিষ্কারভাবে লিখুন।</p>
+            <p>• <strong class="text-blue-400">অ্যাডমিন সহায়তা:</strong> লিংক বানাতে সমস্যা হলে <strong class="text-white">"অ্যাডমিন সহায়তা"</strong> অপশন বেছে নিন—শুধু পেমেন্ট তথ্য ও অ্যাপের বর্ণনা দিলেই অ্যাডমিন যোগাযোগ করে আপলোড করে দেবেন।</p>
+          </div>
+        </details>
+
+        <!-- Step 5 -->
+        <details class="glass-card rounded-2xl overflow-hidden group">
+          <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs font-extrabold flex items-center justify-center shrink-0">৫</span>
+              <span class="text-sm font-bold truncate">রিভিউ, পাবলিশ ও পরবর্তী আপডেট</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
+            <p>• সাবমিট করার পর নিচে <strong class="text-white">"আমার সাবমিশনের স্ট্যাটাস"</strong>-এ <span class="text-amber-400">যাচাই চলছে</span> দেখাবে।</p>
+            <p>• অ্যাডমিন পেমেন্ট ও APK ফাইল যাচাই করে অনুমোদন দিলে অ্যাপটি স্টোরে লাইভ হয়ে যাবে।</p>
+            <p>• পরে নতুন ভার্সন দিলে ব্যবহারকারীদের কাছে স্বয়ংক্রিয়ভাবে <span class="text-amber-400 font-bold">"আপডেট করুন"</span> বাটন চলে যাবে।</p>
+          </div>
+        </details>
+
+        <button type="button" onclick="scrollToPublishForm()" class="w-full mt-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition text-sm">
+          এখনই ফর্ম পূরণ করুন →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toastBox" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[90] pointer-events-none hidden">
     <div id="toastMsg" class="toast-anim bg-slate-900/95 border border-white/15 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap"></div>
@@ -1075,6 +1423,7 @@
 
     const ADMIN_EMAILS = ["sobuj.islam.ofc@gmail.com", "sobujislamofc@gmail.com"];
     const PAYMENT_CONFIG = {
+      originalFee: 5000,
       fee: 2000,
       numbers: {
         bKash: "01906684756",
@@ -1105,12 +1454,14 @@
 
     let savedIds = [];
     let installedIds = [];
+    let installedVersions = {};
     let downloadHistory = [];
     let mySubmissions = [];
     let userPrefs = { notif: true, autoUpdate: true };
     try {
       savedIds = JSON.parse(localStorage.getItem('bd_app_store_saved_ids') || '[]');
       installedIds = JSON.parse(localStorage.getItem('bd_app_store_installed_ids') || '[]');
+      installedVersions = JSON.parse(localStorage.getItem('bd_app_store_installed_versions') || '{}');
       downloadHistory = JSON.parse(localStorage.getItem('bd_app_store_dl_history') || '[]');
       mySubmissions = JSON.parse(localStorage.getItem('bd_app_store_my_subs') || '[]');
       userPrefs = { ...userPrefs, ...JSON.parse(localStorage.getItem('bd_app_store_prefs') || '{}') };
@@ -1187,10 +1538,35 @@
       return { avg: (sum / count).toFixed(1), count };
     }
 
+    /**
+     * Determines installation & update status for an app by comparing
+     * local installedVersions with live Firestore app.version.
+     * Returns: 'not_installed' | 'installed_latest' | 'update_available'
+     */
+    function getAppInstallStatus(a) {
+      const latestVersion = String(a.version || '').trim();
+      const recordedVersion = installedVersions[a.id];
+      const legacyInstalled = installedIds.includes(a.id);
+
+      if (recordedVersion) {
+        if (latestVersion && recordedVersion !== latestVersion) {
+          return 'update_available';
+        }
+        return 'installed_latest';
+      }
+      if (legacyInstalled) {
+        // Backwards compatibility: seed current version if missing
+        installedVersions[a.id] = latestVersion || 'installed';
+        try { localStorage.setItem('bd_app_store_installed_versions', JSON.stringify(installedVersions)); } catch {}
+        return 'installed_latest';
+      }
+      return 'not_installed';
+    }
+
     function showToast(message, type = 'info') {
       const box = document.getElementById('toastBox');
       const msg = document.getElementById('toastMsg');
-      const dot = type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-red-400' : 'bg-blue-400';
+      const dot = type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-red-400' : type === 'warning' ? 'bg-amber-400' : 'bg-blue-400';
       msg.innerHTML = `<span class="w-2 h-2 rounded-full ${dot}"></span><span>${escapeHTML(message)}</span>`;
       box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
@@ -1202,6 +1578,30 @@
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='#2563EB'/><text x='50' y='64' font-family='Arial' font-size='48' font-weight='bold' fill='white' text-anchor='middle'>${letter}</text></svg>`;
       return 'data:image/svg+xml,' + encodeURIComponent(svg);
     }
+
+    // ==================== REAL-TIME ONLINE / OFFLINE INDICATOR ====================
+    function updateNetworkStatus(showNotification = false) {
+      const badge = document.getElementById('networkStatusBadge');
+      const dot = document.getElementById('networkStatusDot');
+      const text = document.getElementById('networkStatusText');
+      if (!badge || !dot || !text) return;
+
+      const online = navigator.onLine;
+      if (online) {
+        badge.className = 'inline-flex items-center gap-1.5 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25 px-2.5 py-1 rounded-full transition-colors';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+        text.textContent = 'Online';
+        if (showNotification) showToast('ইন্টারনেট সংযোগ চালু হয়েছে (Online)', 'success');
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 text-[10px] font-bold bg-rose-500/15 text-rose-500 border border-rose-500/25 px-2.5 py-1 rounded-full transition-colors';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+        text.textContent = 'Offline';
+        if (showNotification) showToast('ইন্টারনেট সংযোগ বিচ্ছিন্ন (Offline)', 'error');
+      }
+    }
+
+    window.addEventListener('online', () => updateNetworkStatus(true));
+    window.addEventListener('offline', () => updateNetworkStatus(true));
 
     function applyPreferencesUI() {
       const notifBtn = document.getElementById('prefNotifToggle');
@@ -1231,8 +1631,8 @@
       { badge: 'Verified Store', tag: 'Official', title: 'BD App Store', desc: 'নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।', cta: 'অ্যাপস দেখুন →', tab: 'store', icon: 'shield', gradient: 'linear-gradient(135deg, #1E3A8A 0%, #4338CA 45%, #6D28D9 100%)' },
       { badge: 'Zero Malware', tag: 'Safe APK', title: '১০০% ভাইরাস-মুক্ত APK', desc: 'প্রতিটি ফাইল যাচাইকৃত—নিশ্চিন্তে ডাউনলোড ও ব্যবহার করুন।', cta: 'যাচাইকৃত লিস্ট →', tab: 'store', icon: 'check', gradient: 'linear-gradient(135deg, #0F766E 0%, #0284C7 55%, #1D4ED8 100%)' },
       { badge: 'Smart Installer', tag: 'Pro UI', title: 'ঘোরানো প্রোগ্রেস ডাউনলোড', desc: 'MB হিসাব, রিং প্রোগ্রেস এবং অটো-ইনস্টল—কোনো বাড়তি পপ-আপ নেই।', cta: 'সেভড অ্যাপস →', tab: 'saved', icon: 'download', gradient: 'linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%)' },
-      { badge: 'Creator Hub', tag: '৳2000 Fee', title: 'নিজের অ্যাপ পাবলিশ করুন', desc: 'সুরক্ষিত পেমেন্ট ও TrxID দিয়ে সহজেই অ্যাপ তুলুন।', cta: 'পাবলিশ করুন →', tab: 'submit', icon: 'upload', gradient: 'linear-gradient(135deg, #BE185D 0%, #9333EA 55%, #4F46E5 100%)' },
-      { badge: 'Assisted Upload', tag: 'Done For You', title: 'আমরাও আপলোড করে দেই', desc: 'আপলোড ঝামেলা হলে "সহায়তা লাগবে" অপশন বেছে নিন।', cta: 'সার্ভিস দেখুন →', tab: 'submit', icon: 'sparkles', gradient: 'linear-gradient(135deg, #B45309 0%, #EA580C 55%, #DB2777 100%)' },
+      { badge: 'Creator Hub', tag: '60% ছাড়', title: 'নিজের অ্যাপ পাবলিশ করুন', desc: '৫০০০ টাকার বদলে মাত্র ২০০০ টাকায় সুরক্ষিত পেমেন্টে অ্যাপ তুলুন।', cta: 'পাবলিশ করুন →', tab: 'submit', icon: 'upload', gradient: 'linear-gradient(135deg, #BE185D 0%, #9333EA 55%, #4F46E5 100%)' },
+      { badge: 'Assisted Upload', tag: 'Done For You', title: 'আমরাও আপলোড করে দেই', desc: 'আপলোড ঝামেলা হলে "অ্যাডমিন সহায়তা" অপশন বেছে নিন।', cta: 'সার্ভিস দেখুন →', tab: 'submit', icon: 'sparkles', gradient: 'linear-gradient(135deg, #B45309 0%, #EA580C 55%, #DB2777 100%)' },
       { badge: 'Live Ratings', tag: 'Real Reviews', title: 'আসল ইউজার রিভিউ ও কমেন্ট', desc: 'Gmail লগইন করে মতামত জানান ও সবার রিভিউ দেখুন।', cta: 'রিভিউ দেখুন →', tab: 'store', icon: 'star', gradient: 'linear-gradient(135deg, #047857 0%, #0D9488 55%, #2563EB 100%)' },
       { badge: 'HD Media & Tools', tag: 'Featured', title: 'প্রো টুলস ও মিডিয়া অ্যাপস', desc: 'ভয়েস রেকর্ডার, এডিটর ও দৈনন্দিন কাজের সেরা সব অ্যাপ একখানে।', cta: 'টুলস খুঁজুন →', tab: 'store', category: 'টুলস', icon: 'layers', gradient: 'linear-gradient(135deg, #3730A3 0%, #6D28D9 55%, #C026D3 100%)' },
       { badge: 'Gaming Zone', tag: 'Fast Play', title: 'হাই-স্পিড গেমস কালেকশন', desc: 'কম ডাটায় দ্রুত ডাউনলোডযোগ্য জনপ্রিয় অ্যান্ড্রয়েড গেমস।', cta: 'গেমস দেখুন →', tab: 'store', category: 'গেমস', icon: 'bolt', gradient: 'linear-gradient(135deg, #991B1B 0%, #DC2626 55%, #EA580C 100%)' },
@@ -1510,16 +1910,22 @@
       b.classList.remove('flex');
     };
 
-    // PLAY STORE CIRCULAR DOWNLOAD / INSTALL PROGRESS
+    // PLAY STORE CIRCULAR DOWNLOAD / INSTALL / UPDATE PROGRESS
     function getDlButtonHTML(a) {
       const st = dlStates[a.id];
-      const isInstalled = installedIds.includes(a.id);
+      const status = getAppInstallStatus(a);
+      const safeId = encodeURIComponent(a.id);
+
       if (!st) {
-        if (isInstalled) {
-          return `<button onclick="event.stopPropagation(); downloadApp('${encodeURIComponent(a.id)}')" class="shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-[11px] font-bold">ইনস্টল্ড ✓</button>`;
+        if (status === 'installed_latest') {
+          return `<button type="button" onclick="event.stopPropagation(); showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="shrink-0 bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-default opacity-90">ইনস্টল্ড ✓</button>`;
         }
-        return `<button onclick="event.stopPropagation(); downloadApp('${encodeURIComponent(a.id)}')" class="shrink-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-md active:scale-95 transition">ইনস্টল করুন</button>`;
+        if (status === 'update_available') {
+          return `<button type="button" onclick="event.stopPropagation(); downloadApp('${safeId}')" class="shrink-0 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-md shadow-amber-900/30 active:scale-95 transition">আপডেট করুন</button>`;
+        }
+        return `<button type="button" onclick="event.stopPropagation(); downloadApp('${safeId}')" class="shrink-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-md active:scale-95 transition">ইনস্টল করুন</button>`;
       }
+
       const r = 16;
       const c = 2 * Math.PI * r;
       const offset = c - (Math.min(100, st.pct) / 100) * c;
@@ -1529,27 +1935,34 @@
             <div class="relative w-10 h-10">
               <svg class="w-10 h-10 -rotate-90" viewBox="0 0 40 40">
                 <circle cx="20" cy="20" r="${r}" stroke="currentColor" stroke-width="3" fill="none" class="text-slate-700/40"/>
-                <circle cx="20" cy="20" r="${r}" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round" class="text-blue-500 transition-all duration-150"/>
+                <circle cx="20" cy="20" r="${r}" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round" class="${status === 'update_available' ? 'text-amber-500' : 'text-blue-500'} transition-all duration-150"/>
               </svg>
               <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold">${Math.round(st.pct)}%</span>
             </div>
-            <span class="text-[9px] font-mono text-blue-400 whitespace-nowrap">${st.doneMB.toFixed(1)}/${st.totalMB.toFixed(1)}MB</span>
+            <span class="text-[9px] font-mono ${status === 'update_available' ? 'text-amber-400' : 'text-blue-400'} whitespace-nowrap">${st.doneMB.toFixed(1)}/${st.totalMB.toFixed(1)}MB</span>
           </div>`;
       }
       if (st.phase === 'installing') {
         return `<div class="shrink-0 flex flex-col items-center gap-0.5 w-16" onclick="event.stopPropagation()"><div class="w-9 h-9 rounded-full border-2 border-emerald-500/30 border-t-emerald-400 animate-spin"></div><span class="text-[9px] font-semibold text-emerald-400">ইনস্টলিং...</span></div>`;
       }
-      return `<button onclick="event.stopPropagation(); downloadApp('${encodeURIComponent(a.id)}')" class="shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-[11px] font-bold">ইনস্টল্ড ✓</button>`;
+      return `<button type="button" onclick="event.stopPropagation(); showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="shrink-0 bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-default opacity-90">ইনস্টল্ড ✓</button>`;
     }
 
     function createAppCard(a) {
       const rInfo = getAverageRating(a);
       const safeId = encodeURIComponent(a.id);
+      const status = getAppInstallStatus(a);
+      const updateBadgeHTML = status === 'update_available'
+        ? `<span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded-md text-[9px] font-bold">নতুন আপডেট</span>`
+        : '';
       return `
         <article onclick="openAppModal('${safeId}')" class="glass-card rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer">
           <img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10 shrink-0" alt="">
           <div class="flex-1 min-w-0">
-            <h3 class="text-sm font-bold truncate">${escapeHTML(a.name)}</h3>
+            <div class="flex items-center gap-1.5">
+              <h3 class="text-sm font-bold truncate">${escapeHTML(a.name)}</h3>
+              ${updateBadgeHTML}
+            </div>
             <div class="flex items-center gap-2 mt-0.5 text-[11px] text-slate-400">
               <span class="bg-blue-500/15 text-blue-400 px-1.5 py-0.5 rounded-md font-medium">${escapeHTML(a.category)}</span>
               <span>${escapeHTML(a.version)}</span>
@@ -1651,23 +2064,34 @@
 
     function renderMySubmissions() {
       const el = document.getElementById('mySubmissionsList');
-      if (!mySubmissions.length) { el.innerHTML = `<p class="text-center py-2">এখনো কোনো অ্যাপ সাবমিট করা হয়নি।</p>`; return; }
+      if (!mySubmissions.length) {
+        el.innerHTML = `
+          <div class="py-5 text-center bg-slate-900/40 rounded-2xl border border-dashed border-white/10 space-y-1">
+            <p class="text-xs font-semibold text-slate-400">এখনো কোনো অ্যাপ সাবমিট করা হয়নি</p>
+            <p class="text-[10px] text-slate-500">উপরের ফর্ম পূরণ করে সাবমিট করলে এখানে স্ট্যাটাস দেখাবে।</p>
+          </div>`;
+        return;
+      }
       el.innerHTML = mySubmissions.map(s => `
-        <div class="flex items-center justify-between bg-slate-900/60 px-3 py-2.5 rounded-xl border border-white/5">
-          <div class="min-w-0"><p class="font-bold truncate">${escapeHTML(s.name)}</p><p class="text-[10px] text-slate-400">TrxID: ${escapeHTML(s.trxId)} • ${escapeHTML(s.time)}</p></div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400">যাচাই চলছে</span>
+        <div class="flex items-center justify-between bg-slate-900/60 px-3.5 py-2.5 rounded-2xl border border-white/5">
+          <div class="min-w-0">
+            <p class="font-bold text-slate-200 truncate">${escapeHTML(s.name)}</p>
+            <p class="text-[10px] text-slate-400 font-mono mt-0.5">TrxID: ${escapeHTML(s.trxId)} • ${escapeHTML(s.time)}</p>
+          </div>
+          <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/20">যাচাই চলছে</span>
         </div>`).join('');
     }
 
     function renderProfile() {
       renderDownloadHistory();
       applyPreferencesUI();
+      updateNetworkStatus(false);
       const sSaved = document.getElementById('profileStatSaved');
       const sDl = document.getElementById('profileStatDl');
       const sInst = document.getElementById('profileStatInstalled');
       if (sSaved) sSaved.textContent = savedIds.length;
       if (sDl) sDl.textContent = downloadHistory.length;
-      if (sInst) sInst.textContent = installedIds.length;
+      if (sInst) sInst.textContent = Math.max(installedIds.length, Object.keys(installedVersions).length);
 
       const guest = document.getElementById('profileGuestCard');
       const card = document.getElementById('profileUserCard');
@@ -1835,10 +2259,22 @@
         formBox.innerHTML = `
           <div class="bg-slate-900/60 border border-white/10 rounded-2xl p-4 text-center space-y-3">
             <p class="text-xs text-slate-300 font-semibold">রিভিউ ও মতামত দিতে Google (Gmail) দিয়ে লগইন করুন</p>
-            <button type="button" onclick="handleGoogleLogin()" class="w-full bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 active:scale-[0.98] transition">
-              <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-              <span>Gmail দিয়ে লগইন করুন</span>
-            </button>
+            <div class="pro-google-btn-wrap w-full">
+              <button type="button" onclick="handleGoogleLogin()" class="pro-google-btn">
+                <div class="flex items-center gap-2.5 min-w-0 text-left">
+                  <div class="pro-google-icon-badge" style="width:32px;height:32px;border-radius:10px;">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <span class="block text-xs font-extrabold leading-tight">Google দিয়ে লগইন করুন</span>
+                    <span class="block text-[10px] text-slate-400 font-medium">সুরক্ষিত ও দ্রুত সাইন-ইন</span>
+                  </div>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                </span>
+              </button>
+            </div>
           </div>`;
       } else if (userHasReviewed) {
         const myRev = currentAppReviews.find(r => r.uid === currentUser.uid || r.id === currentUser.uid);
@@ -1926,17 +2362,19 @@
       const isSaved = savedIds.includes(a.id);
       const rInfo = getAverageRating(a);
       const st = dlStates[a.id];
-      const isInstalled = installedIds.includes(a.id);
+      const status = getAppInstallStatus(a);
 
       const dlActionHTML = !st
-        ? (isInstalled
-            ? `<button onclick="downloadApp('${safeId}')" class="w-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 font-bold py-3.5 rounded-2xl">ইনস্টল্ড ✓ (আবার ইনস্টল করুন)</button>`
-            : `<button onclick="downloadApp('${safeId}')" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition">ইনস্টল করুন (${escapeHTML(a.size)})</button>`)
+        ? (status === 'installed_latest'
+            ? `<button type="button" onclick="showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="w-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold py-3.5 rounded-2xl cursor-default opacity-90">ইনস্টল্ড ✓ (সর্বশেষ ভার্সন)</button>`
+            : status === 'update_available'
+              ? `<button type="button" onclick="downloadApp('${safeId}')" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-amber-900/30 active:scale-[0.98] transition">আপডেট করুন (${escapeHTML(a.version)} • ${escapeHTML(a.size)})</button>`
+              : `<button type="button" onclick="downloadApp('${safeId}')" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3.5 rounded-2xl shadow-lg active:scale-[0.98] transition">ইনস্টল করুন (${escapeHTML(a.size)})</button>`)
         : st.phase === 'downloading'
-          ? `<div class="w-full bg-slate-900/60 border border-blue-500/30 rounded-2xl p-3 space-y-1.5"><div class="flex justify-between text-xs font-bold"><span class="text-blue-400">ডাউনলোড হচ্ছে...</span><span>${st.doneMB.toFixed(1)} / ${st.totalMB.toFixed(1)} MB (${Math.round(st.pct)}%)</span></div><div class="w-full h-2 bg-slate-700/50 rounded-full overflow-hidden"><div class="h-full bg-blue-500 transition-all" style="width:${st.pct}%"></div></div></div>`
+          ? `<div class="w-full bg-slate-900/60 border border-blue-500/30 rounded-2xl p-3 space-y-1.5"><div class="flex justify-between text-xs font-bold"><span class="${status === 'update_available' ? 'text-amber-400' : 'text-blue-400'}">${status === 'update_available' ? 'আপডেট ডাউনলোড হচ্ছে...' : 'ডাউনলোড হচ্ছে...'}</span><span>${st.doneMB.toFixed(1)} / ${st.totalMB.toFixed(1)} MB (${Math.round(st.pct)}%)</span></div><div class="w-full h-2 bg-slate-700/50 rounded-full overflow-hidden"><div class="h-full ${status === 'update_available' ? 'bg-amber-500' : 'bg-blue-500'} transition-all" style="width:${st.pct}%"></div></div></div>`
           : st.phase === 'installing'
             ? `<div class="w-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold py-3.5 rounded-2xl text-center">ইনস্টলিং হচ্ছে...</div>`
-            : `<button onclick="downloadApp('${safeId}')" class="w-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 font-bold py-3.5 rounded-2xl">ইনস্টল্ড ✓ (আবার ইনস্টল করুন)</button>`;
+            : `<button type="button" onclick="showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info')" class="w-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold py-3.5 rounded-2xl cursor-default opacity-90">ইনস্টল্ড ✓ (সর্বশেষ ভার্সন)</button>`;
 
       const rawShots = Array.isArray(a.screenshots) ? a.screenshots : (typeof a.screenshots === 'string' && a.screenshots.trim() ? a.screenshots.split(',').map(s => s.trim()).filter(Boolean) : []);
       const shotsHTML = rawShots.length ? `
@@ -1956,13 +2394,23 @@
         ? `<button type="button" onclick="toggleAppDescription()" class="mt-2 text-xs font-bold text-blue-400 hover:text-blue-300 transition">${isDescriptionExpanded ? 'কম দেখুন ↑' : 'আরও দেখুন ↓'}</button>`
         : '';
 
+      const updateBanner = status === 'update_available'
+        ? `<div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-[11px]">
+            <span class="text-amber-400 font-semibold">নতুন আপডেট পাওয়া গেছে! (${escapeHTML(installedVersions[a.id] || '')} → ${escapeHTML(a.version)})</span>
+            <span class="text-[10px] font-bold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Update</span>
+          </div>`
+        : '';
+
       document.getElementById('modalContent').innerHTML = `
         <div class="flex items-start gap-3">
           <img src="${escapeHTML(normalizeImageUrl(a.icon || '') || FALLBACK_ICON)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="w-20 h-20 rounded-2xl object-cover border border-white/10 shrink-0" alt="">
           <div class="flex-1 min-w-0">
             <h2 class="text-xl font-bold truncate">${escapeHTML(a.name)}</h2>
             <p class="text-[11px] font-mono text-slate-400 truncate">${escapeHTML(a.packageId || 'com.bdappstore.' + slugify(a.name))}</p>
-            <span class="inline-block mt-2 text-[11px] font-semibold bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-md">${escapeHTML(a.category)}</span>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              <span class="inline-block text-[11px] font-semibold bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-md">${escapeHTML(a.category)}</span>
+              ${status === 'update_available' ? `<span class="inline-block text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md">নতুন আপডেট</span>` : ''}
+            </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="toggleSave('${safeId}')" aria-label="সেভ করুন" class="p-2.5 rounded-xl border border-white/10 bg-slate-800/80 ${isSaved ? 'text-blue-400' : 'text-slate-300'} transition active:scale-95">
@@ -1973,6 +2421,7 @@
             </button>
           </div>
         </div>
+        ${updateBanner}
         <div class="grid grid-cols-4 gap-2 py-3 border-y border-white/10 text-center">
           <div><div class="text-sm font-bold text-amber-400">${rInfo.count > 0 ? rInfo.avg + ' ★' : 'নতুন'}</div><div class="text-[10px] text-slate-400">${rInfo.count} রিভিউ</div></div>
           <div><div class="text-sm font-bold">${escapeHTML(a.version)}</div><div class="text-[10px] text-slate-400">ভার্সন</div></div>
@@ -2229,11 +2678,22 @@
       });
     })();
 
-    // ==================== DOWNLOAD, SAVE & PAYMENT ====================
+    // ==================== DOWNLOAD, INSTALL GUARD, UPDATE & SAVE ====================
     window.downloadApp = async (encodedId) => {
       const id = decodeURIComponent(encodedId);
       const a = allApps.find(x => x.id === id);
-      if (!a || (dlStates[id] && (dlStates[id].phase === 'downloading' || dlStates[id].phase === 'installing'))) return;
+      if (!a) return;
+
+      // Prevent re-download and re-install when already on latest version
+      const status = getAppInstallStatus(a);
+      if (status === 'installed_latest') {
+        showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info');
+        return;
+      }
+
+      if (dlStates[id] && (dlStates[id].phase === 'downloading' || dlStates[id].phase === 'installing')) return;
+
+      const isUpdate = status === 'update_available';
       const totalMB = parseSizeMB(a.size);
       dlStates[id] = { phase: 'downloading', pct: 0, doneMB: 0, totalMB };
       renderStore(true); if (activeTab === 'saved') renderSaved();
@@ -2245,7 +2705,10 @@
         st.pct = Math.min(100, st.pct + 12 + Math.random() * 14);
         st.doneMB = (st.pct / 100) * st.totalMB;
         if (st.pct >= 100) {
-          clearInterval(timer); st.phase = 'installing'; renderStore(true); if (activeTab === 'saved') renderSaved();
+          clearInterval(timer);
+          st.phase = 'installing';
+          renderStore(true);
+          if (activeTab === 'saved') renderSaved();
           const safeDlUrl = sanitizeHttpUrl(a.downloadUrl || '');
           if (safeDlUrl) {
             const link = document.createElement('a');
@@ -2260,15 +2723,22 @@
           localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory));
           renderProfile();
           setTimeout(() => {
-            dlStates[id] = { phase: 'installed', pct: 100, doneMB: totalMB, totalMB };
+            installedVersions[id] = String(a.version || '1.0.0').trim();
+            localStorage.setItem('bd_app_store_installed_versions', JSON.stringify(installedVersions));
             if (!installedIds.includes(id)) {
               installedIds.push(id);
               localStorage.setItem('bd_app_store_installed_ids', JSON.stringify(installedIds));
             }
-            renderStore(true); if (activeTab === 'saved') renderSaved(); renderProfile();
-            showToast(`"${a.name}" ডাউনলোড ও ইনস্টল সম্পন্ন!`, 'success');
+            delete dlStates[id];
+            renderStore(true);
+            if (activeTab === 'saved') renderSaved();
+            renderProfile();
+            showToast(isUpdate ? `"${a.name}" (${a.version}) আপডেট সম্পন্ন!` : `"${a.name}" ডাউনলোড ও ইনস্টল সম্পন্ন!`, 'success');
           }, 1600);
-        } else { renderStore(); if (activeTab === 'saved') renderSaved(); }
+        } else {
+          renderStore();
+          if (activeTab === 'saved') renderSaved();
+        }
       }, 280);
     };
 
@@ -2280,16 +2750,23 @@
       window.openAppModal(id, true); renderProfile(); if (activeTab === 'saved') renderSaved();
     };
 
+    // ==================== SMART PAYMENT & PUBLISH TAB ====================
     window.selectPayMethod = (m) => {
       selectedPayMethod = m;
+      const styles = {
+        bKash: 'border-pink-500/60 bg-pink-500/15 text-pink-400',
+        Nagad: 'border-orange-500/60 bg-orange-500/15 text-orange-400',
+        Rocket: 'border-purple-500/60 bg-purple-500/15 text-purple-400'
+      };
       document.querySelectorAll('.pay-method-btn').forEach(btn => {
-        const active = btn.dataset.pay === m;
+        const pay = btn.dataset.pay;
+        const active = pay === m;
         btn.className = active
-          ? 'pay-method-btn py-2.5 rounded-xl text-xs font-bold border border-blue-500/60 bg-blue-500/15 text-blue-300 transition'
-          : 'pay-method-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-slate-800/60 text-slate-300 transition';
+          ? `pay-method-btn py-2.5 rounded-2xl text-xs font-bold border transition flex items-center justify-center gap-1.5 ${styles[pay] || 'border-blue-500/60 bg-blue-500/15 text-blue-300'}`
+          : 'pay-method-btn py-2.5 rounded-2xl text-xs font-bold border border-white/10 bg-slate-800/60 text-slate-300 transition flex items-center justify-center gap-1.5';
       });
       const realNum = PAYMENT_CONFIG.numbers[m] || '01906684756';
-      document.getElementById('payMethodLabel').textContent = `${m} পার্সোনাল (Send Money • ৳2,000)`;
+      document.getElementById('payMethodLabel').textContent = `${m} পার্সোনাল (Send Money • ৳${PAYMENT_CONFIG.fee.toLocaleString('en-US')})`;
       document.getElementById('payNumberDisplay').textContent = maskPhoneNumber(realNum);
     };
 
@@ -2307,11 +2784,31 @@
         document.execCommand('copy');
         document.body.removeChild(ta);
       }
+      const label = document.getElementById('copyPayBtnLabel');
+      if (label) {
+        label.textContent = 'কপি হয়েছে ✓';
+        setTimeout(() => { label.textContent = 'কপি নম্বর'; }, 2000);
+      }
       showToast(`${selectedPayMethod} নম্বর কপি হয়েছে!`, 'success');
     };
 
     window.toggleSubmitMode = (mode) => {
       const isAssisted = mode === 'assisted';
+      const hiddenInput = document.getElementById('sMode');
+      if (hiddenInput) hiddenInput.value = mode;
+
+      const btnSelf = document.getElementById('modeBtnSelf');
+      const btnAssisted = document.getElementById('modeBtnAssisted');
+      if (btnSelf && btnAssisted) {
+        if (isAssisted) {
+          btnSelf.className = 'mode-seg-inactive py-2.5 rounded-xl text-xs font-bold text-slate-300 transition flex items-center justify-center gap-1.5';
+          btnAssisted.className = 'mode-seg-active py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5';
+        } else {
+          btnSelf.className = 'mode-seg-active py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5';
+          btnAssisted.className = 'mode-seg-inactive py-2.5 rounded-xl text-xs font-bold text-slate-300 transition flex items-center justify-center gap-1.5';
+        }
+      }
+
       const box = document.getElementById('selfUploadFields');
       if (!box) return;
       box.classList.toggle('hidden', isAssisted);
@@ -2320,6 +2817,8 @@
         if (el) el.required = !isAssisted;
       });
     };
+
+    const SUBMIT_BTN_HTML = `<span class="text-white/60 line-through text-xs font-mono">৳5,000</span><span class="text-sm font-extrabold font-mono">৳2,000</span><span class="text-xs sm:text-sm">পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন</span>`;
 
     window.handlePublicSubmit = async (e) => {
       e.preventDefault();
@@ -2343,7 +2842,7 @@
         const dupSnap = await getDocs(dupQ);
         if (!dupSnap.empty) {
           showToast('এই TrxID ইতিমধ্যেই ব্যবহার করা হয়েছে!', 'error');
-          btn.disabled = false; btn.textContent = '৳2,000 পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন'; return;
+          btn.disabled = false; btn.innerHTML = SUBMIT_BTN_HTML; return;
         }
 
         const appName = (document.getElementById('sName').value.trim() || `${document.getElementById('sDevName').value.trim()} (Assisted App)`);
@@ -2354,6 +2853,7 @@
           mode,
           devName: document.getElementById('sDevName').value.trim(),
           payMethod: selectedPayMethod,
+          originalAmount: PAYMENT_CONFIG.originalFee,
           amount: PAYMENT_CONFIG.fee,
           sender, trxId, name: appName,
           category: document.getElementById('sCategory').value || 'টুলস',
@@ -2376,7 +2876,7 @@
         console.error(err);
         showToast('সাবমিট করতে সমস্যা হয়েছে', 'error');
       } finally {
-        btn.disabled = false; btn.textContent = '৳2,000 পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন';
+        btn.disabled = false; btn.innerHTML = SUBMIT_BTN_HTML;
       }
     };
 
@@ -2476,10 +2976,57 @@
       finally { btn.disabled = false; }
     };
 
-    // AUTH & ADMIN CRUD
+    // ==================== AUTH, LOGOUT CONFIRMATION & ADMIN CRUD ====================
     window.handleGoogleLogin = async () => { try { await signInWithPopup(auth, googleProvider); showToast('Google দিয়ে লগইন হয়েছে!', 'success'); } catch { showToast('Google লগইন সম্পন্ন হয়নি', 'error'); } };
     window.handleAdminLogin = async (e) => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); showToast('লগইন সফল!', 'success'); } catch { showToast('ইমেইল বা পাসওয়ার্ড ভুল', 'error'); } };
-    window.handleAdminLogout = async () => { await signOut(auth); showToast('লগআউট হয়েছে'); };
+
+    window.openLogoutConfirmModal = () => {
+      const m = document.getElementById('logoutConfirmModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    };
+
+    window.closeLogoutConfirmModal = () => {
+      const m = document.getElementById('logoutConfirmModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    };
+
+    window.openUploadGuideModal = () => {
+      const modal = document.getElementById('uploadGuideModal');
+      const backdrop = document.getElementById('uploadGuideBackdrop');
+      const panel = document.getElementById('uploadGuidePanel');
+      if (!modal || !backdrop || !panel) return;
+      modal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-y-full');
+      });
+    };
+
+    window.closeUploadGuideModal = () => {
+      const modal = document.getElementById('uploadGuideModal');
+      const backdrop = document.getElementById('uploadGuideBackdrop');
+      const panel = document.getElementById('uploadGuidePanel');
+      if (!modal || !backdrop || !panel) return;
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-y-full');
+      setTimeout(() => modal.classList.add('hidden'), 280);
+    };
+
+    window.scrollToPublishForm = () => {
+      window.closeUploadGuideModal();
+      setTimeout(() => {
+        const form = document.getElementById('publicSubmitForm');
+        if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 220);
+    };
+
+    window.confirmLogout = async () => {
+      window.closeLogoutConfirmModal();
+      await signOut(auth);
+      showToast('সফলভাবে লগআউট হয়েছে', 'success');
+    };
+
+    window.handleAdminLogout = () => window.openLogoutConfirmModal();
 
     window.handleSaveApp = async (e) => {
       e.preventDefault(); if (!isAdminUser(currentUser)) return;
@@ -2574,6 +3121,7 @@
       document.getElementById('themeToggleBtn').textContent = isDark ? 'লাইট' : 'ডার্ক';
     })();
 
+    updateNetworkStatus(false);
     renderCategoryChips();
     renderMySubmissions();
     renderProfile();
