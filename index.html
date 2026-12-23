@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#F1F5F9">
   <link rel="canonical" href="https://sobujislamofc-beep.github.io/bd-app-store-live/">
   <link rel="manifest" href="https://sobujislamofc-beep.github.io/bd-app-store-live/manifest.json">
-  <link rel="icon" type="image/png" href="https://sobujislamofc-beep.github.io/bd-app-store-live/NEXUS_OS_logo_transparent.png">
-  <link rel="apple-touch-icon" href="https://sobujislamofc-beep.github.io/bd-app-store-live/NEXUS_OS_logo_transparent.png">
+  <link rel="icon" type="image/png" href="https://sobujislamofc-beep.github.io/bd-app-store-live/bd%20apps%20icon.png">
+  <link rel="apple-touch-icon" href="https://sobujislamofc-beep.github.io/bd-app-store-live/bd%20apps%20icon.png">
 
   <script id="dynamic-jsonld" type="application/ld+json">{}</script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -37,8 +37,12 @@
     :root {
       --bg-dark: #070B14;
       --bg-light: #F1F5F9;
+      --surface-light: #FFFFFF;
+      --surface-subtle-light: #F8FAFC;
       --text-dark: #F8FAFC;
       --text-light: #0F172A;
+      --text-muted-light: #334155;
+      --border-light: rgba(15, 23, 42, 0.14);
     }
 
     body {
@@ -67,8 +71,8 @@
     }
 
     html.light .glass {
-      background: rgba(255, 255, 255, 0.94);
-      border-color: rgba(15, 23, 42, 0.10);
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(15, 23, 42, 0.12);
     }
 
     .glass-card {
@@ -80,15 +84,13 @@
 
     html.light .glass-card {
       background: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
       color: #0F172A;
     }
 
-    /* Light Mode Contrast & Color Corrections */
-    html.light .text-white {
-      color: #0F172A;
-    }
+    /* Professional High-Contrast Light Mode System */
+    html.light .text-white { color: #0F172A; }
     html.light .hero-gradient .text-white,
     html.light .hero-gradient h2,
     html.light .hero-gradient p,
@@ -100,406 +102,458 @@
     html.light .bg-gradient-to-r.from-red-600 .text-white,
     html.light .bg-gradient-to-r.from-amber-500 .text-white,
     html.light #toastMsg,
-    html.light #screenshotLightbox .text-white {
-      color: #FFFFFF;
-    }
-    html.light .hero-gradient span.text-slate-950 {
-      color: #0F172A;
+    html.light #screenshotLightbox .text-white { color: #FFFFFF; }
+    html.light .hero-gradient span.text-slate-950 { color: #0F172A; }
+
+    html.light .text-slate-200, html.light .text-slate-300 { color: #1E293B !important; }
+    html.light .text-slate-400 { color: #334155 !important; }
+    html.light .text-blue-400, html.light .text-blue-300 { color: #1D4ED8 !important; }
+    html.light .text-emerald-400, html.light .text-emerald-300 { color: #047857 !important; }
+    html.light .text-amber-400, html.light .text-amber-300 { color: #B45309 !important; }
+    html.light .text-red-400 { color: #B91C1C !important; }
+
+    html.light .bg-slate-900\/60, html.light .bg-slate-900\/70, html.light .bg-slate-900\/75,
+    html.light .bg-slate-900\/80, html.light .bg-slate-900\/90, html.light .bg-slate-800\/60,
+    html.light .bg-slate-800\/70, html.light .bg-slate-800\/80 {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
     }
 
-    html.light .text-slate-200,
-    html.light .text-slate-300 {
-      color: #334155 !important;
+    html.light .divide-white\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(15, 23, 42, 0.10) !important; }
+    html.light .border-white\/10, html.light .border-white\/15, html.light .border-white\/5 { border-color: rgba(15, 23, 42, 0.12) !important; }
+
+    html.light input, html.light select, html.light textarea {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
+    html.light input::placeholder, html.light textarea::placeholder { color: #64748B !important; }
+
+    html.light #modalPanel, html.light #uploadGuidePanel, html.light #proSettingsPanel, html.light .modal-surface {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-top-color: rgba(15, 23, 42, 0.14) !important;
     }
 
-    html.light .text-slate-400 {
-      color: #475569 !important;
+    /* Master Control & Pro Settings Light Mode Contrast Fixes */
+    html.light #proSettingsPanel .glass-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+      color: #0F172A !important;
+    }
+    html.light #proSettingsPanel button:not(.mode-seg-active):not(.pro-toggle) {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border: 1px solid rgba(15, 23, 42, 0.16) !important;
+    }
+    html.light #proSettingsPanel button:not(.mode-seg-active):not(.pro-toggle):hover {
+      background-color: #E2E8F0 !important;
+      border-color: rgba(37, 99, 235, 0.35) !important;
+    }
+    html.light #proSettingsPanel .text-blue-400 { color: #1D4ED8 !important; }
+    html.light #proSettingsPanel .text-indigo-400, html.light #proSettingsPanel .text-indigo-300 { color: #3730A3 !important; }
+    html.light #proSettingsPanel .text-emerald-400 { color: #047857 !important; }
+    html.light #proSettingsPanel .text-amber-400 { color: #B45309 !important; }
+    html.light #proSettingsPanel .text-rose-400 { color: #B91C1C !important; }
+    html.light #proSettingsPanel .text-slate-400, html.light #proSettingsPanel .text-slate-300 { color: #334155 !important; }
+
+    html.light .pro-toggle { background: #CBD5E1 !important; border: 1px solid rgba(15, 23, 42, 0.14); }
+    html.light .pro-toggle.on { background: linear-gradient(135deg, #1D4ED8, #4338CA) !important; border-color: transparent; }
+
+    html.light .sort-chip:not(.bg-blue-600),
+    html.light .guide-pill:not(.guide-pill-active),
+    html.light .pay-method-btn:not([data-pay="bKash"].border-pink-500\/60) {
+      background-color: #E2E8F0 !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+    }
+    html.light .mode-seg-inactive { color: #0F172A !important; background-color: #F1F5F9 !important; }
+    html.light .nav-btn.text-slate-400 { color: #334155 !important; }
+    html.light .bg-slate-950\/70, html.light .bg-slate-950\/60 {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    html.light #uploadGuidePanel .text-slate-300, html.light #uploadGuidePanel .text-slate-200,
+    html.light #modalContent .text-slate-300, html.light #modalContent .text-slate-200 { color: #0F172A !important; }
+    html.light #uploadGuidePanel code, html.light #modalContent code {
+      background-color: #E2E8F0 !important; color: #0F172A !important; padding: 1px 5px; border-radius: 5px;
+    }
+    html.light .bg-blue-500\/15, html.light .bg-blue-500\/20 { background-color: rgba(29, 78, 216, 0.12) !important; color: #1E3A8A !important; }
+    html.light .bg-emerald-500\/15, html.light .bg-emerald-500\/20 { background-color: rgba(4, 120, 87, 0.12) !important; color: #065F46 !important; }
+    html.light .bg-amber-500\/15, html.light .bg-amber-500\/20 { background-color: rgba(180, 83, 9, 0.14) !important; color: #92400E !important; }
+    html.light .bg-rose-500\/15, html.light .bg-rose-500\/20 { background-color: rgba(185, 28, 28, 0.12) !important; color: #991B1B !important; }
+    html.light .bg-indigo-500\/15, html.light .bg-indigo-500\/20 { background-color: rgba(67, 56, 202, 0.12) !important; color: #3730A3 !important; }
+    html.light .bg-purple-500\/15, html.light .bg-purple-500\/20 { background-color: rgba(126, 34, 206, 0.12) !important; color: #6B21A8 !important; }
+    html.light #toastMsg { background-color: #0F172A !important; color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.18) !important; }
+
+    .mode-seg-active {
+      background: linear-gradient(135deg, #2563EB, #4F46E5) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .guide-pill-active {
+      background: linear-gradient(135deg, #2563EB, #4F46E5) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .pro-toggle { position: relative; width: 44px; height: 24px; border-radius: 9999px; background: rgba(100, 116, 139, 0.35); transition: background 0.22s ease; cursor: pointer; flex-shrink: 0; }
+    .pro-toggle.on { background: linear-gradient(135deg, #2563EB, #4F46E5); }
+    .pro-toggle-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9999px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pro-toggle.on .pro-toggle-knob { transform: translateX(20px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+    /* ==================== SMART PRO LIGHT MODE PALETTE (v3.3.3) ==================== */
+    html.light {
+      --bg-light: #F4F6FA;
+      --surface-light: #FFFFFF;
+      --surface-subtle-light: #F8FAFC;
+      --text-light: #0B1324;
+      --text-muted-light: #475569;
+      --border-light: rgba(15, 23, 42, 0.09);
+      --accent-light: #2563EB;
+      --accent-soft-light: rgba(37, 99, 235, 0.08);
     }
 
-    html.light .text-blue-400,
-    html.light .text-blue-300 {
-      color: #1D4ED8 !important;
+    html.light body {
+      background-color: var(--bg-light);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 12% 0%, rgba(37, 99, 235, 0.065), transparent 60%),
+        radial-gradient(ellipse 70% 40% at 92% 6%, rgba(79, 70, 229, 0.05), transparent 58%);
+      color: var(--text-light);
     }
 
-    html.light .text-emerald-400,
-    html.light .text-emerald-300 {
-      color: #047857 !important;
+    html.light .glass {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.12);
     }
 
-    html.light .text-amber-400,
-    html.light .text-amber-300 {
-      color: #B45309 !important;
+    html.light .glass-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(15, 23, 42, 0.085) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.07) !important;
+      color: #0B1324 !important;
     }
 
-    html.light .text-red-400 {
-      color: #B91C1C !important;
+    html.light article.glass-card:hover,
+    html.light .glass-card.cursor-pointer:hover {
+      border-color: rgba(37, 99, 235, 0.28) !important;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), 0 14px 28px -12px rgba(37, 99, 235, 0.14) !important;
+      transform: translateY(-1px);
     }
 
-    html.light .bg-slate-900\/60,
-    html.light .bg-slate-900\/70,
-    html.light .bg-slate-900\/75,
-    html.light .bg-slate-900\/80,
-    html.light .bg-slate-900\/90,
-    html.light .bg-slate-800\/60,
-    html.light .bg-slate-800\/70,
-    html.light .bg-slate-800\/80 {
+    html.light .text-slate-200, html.light .text-slate-300 { color: #1E293B !important; }
+    html.light .text-slate-400 { color: #475569 !important; }
+    html.light .text-blue-400, html.light .text-blue-300 { color: #1D4ED8 !important; }
+    html.light .text-emerald-400, html.light .text-emerald-300 { color: #047857 !important; }
+    html.light .text-amber-400, html.light .text-amber-300 { color: #B45309 !important; }
+    html.light .text-rose-400, html.light .text-rose-300 { color: #BE123C !important; }
+    html.light .text-indigo-400, html.light .text-indigo-300 { color: #4338CA !important; }
+    html.light .text-purple-400, html.light .text-purple-300 { color: #6D28D9 !important; }
+    html.light .text-cyan-400, html.light .text-cyan-300 { color: #0E7490 !important; }
+
+    html.light .bg-slate-900\/60, html.light .bg-slate-900\/70, html.light .bg-slate-900\/75,
+    html.light .bg-slate-900\/80, html.light .bg-slate-900\/90, html.light .bg-slate-800\/60,
+    html.light .bg-slate-800\/70, html.light .bg-slate-800\/80 {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+    }
+
+    html.light .bg-slate-950\/70, html.light .bg-slate-950\/60 {
       background-color: #F1F5F9 !important;
       color: #0F172A !important;
       border-color: rgba(15, 23, 42, 0.10) !important;
     }
 
-    html.light .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
-      border-color: rgba(15, 23, 42, 0.08) !important;
-    }
-
-    html.light .border-white\/10,
-    html.light .border-white\/15,
-    html.light .border-white\/5 {
-      border-color: rgba(15, 23, 42, 0.10) !important;
-    }
-
-    html.light input,
-    html.light select,
-    html.light textarea {
-      background-color: #F8FAFC !important;
-      color: #0F172A !important;
-      border-color: rgba(15, 23, 42, 0.16) !important;
-    }
-
-    html.light input::placeholder,
-    html.light textarea::placeholder {
-      color: #64748B !important;
-    }
-
-    html.light #modalPanel,
-    html.light #uploadGuidePanel,
-    html.light .modal-surface {
+    html.light input, html.light select, html.light textarea {
       background-color: #FFFFFF !important;
       color: #0F172A !important;
-      border-top-color: rgba(15, 23, 42, 0.12) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    html.light input:focus, html.light select:focus, html.light textarea:focus {
+      border-color: #2563EB !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
     }
 
-    html.light .prof-setting-row:hover {
-      background-color: rgba(241, 245, 249, 0.9);
+    html.light .sort-chip:not(.bg-blue-600),
+    html.light .guide-pill:not(.guide-pill-active) {
+      background-color: #FFFFFF !important;
+      color: #334155 !important;
+      border-color: rgba(15, 23, 42, 0.11) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html.light .sort-chip.bg-blue-600 {
+      background: linear-gradient(135deg, #2563EB, #4F46E5) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
     }
 
-    .prof-setting-row {
-      transition: background-color 0.18s ease;
+    html.light .pay-method-btn:not([data-pay="bKash"].border-pink-500\/60) {
+      background-color: #F8FAFC !important;
+      color: #1E293B !important;
+      border-color: rgba(15, 23, 42, 0.11) !important;
     }
-    .prof-setting-row:hover {
-      background-color: rgba(255, 255, 255, 0.03);
+    html.light .pay-method-btn[data-pay="bKash"].border-pink-500\/60 {
+      background-color: #FDF2F8 !important;
+      color: #BE185D !important;
+      border-color: rgba(219, 39, 119, 0.38) !important;
     }
-
-    .glass-card:active { transform: scale(0.985); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .sheet-backdrop { transition: opacity 0.26s ease; }
-    .sheet-panel { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    @keyframes toastIn {
-      from { transform: translateY(14px) scale(0.96); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+    html.light .pay-method-btn[data-pay="Nagad"].border-orange-500\/60 {
+      background-color: #FFF7ED !important;
+      color: #C2410C !important;
+      border-color: rgba(234, 88, 12, 0.38) !important;
     }
-    .toast-anim { animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .pop-in { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    .hero-gradient {
-      background: linear-gradient(135deg, #1E3A8A 0%, #4338CA 45%, #6D28D9 100%);
+    html.light .pay-method-btn[data-pay="Rocket"].border-purple-500\/60 {
+      background-color: #F5F3FF !important;
+      color: #6D28D9 !important;
+      border-color: rgba(124, 58, 237, 0.38) !important;
     }
 
-    @keyframes heroShimmerSweep {
-      0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
-      35% { opacity: 0.22; }
-      100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+    html.light .nav-btn.text-blue-500 {
+      color: #1D4ED8 !important;
+      position: relative;
     }
-
-    .hero-shimmer::after {
+    html.light .nav-btn.text-blue-500::after {
       content: "";
       position: absolute;
-      inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      animation: heroShimmerSweep 4.8s ease-in-out infinite;
-      pointer-events: none;
+      bottom: 5px;
+      width: 18px;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #2563EB, #4F46E5);
     }
 
-    @keyframes heroSlideFadeIn {
-      0% { opacity: 0; transform: translateX(28px) scale(0.985); }
-      100% { opacity: 1; transform: translateX(0) scale(1); }
-    }
-
-    .hero-slide-anim {
-      animation: heroSlideFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes heroBannerCollapse {
-      0% { opacity: 1; transform: translateY(0) scale(1); max-height: 240px; }
-      100% { opacity: 0; transform: translateY(-10px) scale(0.96); max-height: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
-    }
-
-    .hero-banner-closing {
-      animation: heroBannerCollapse 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
-      overflow: hidden;
-    }
-
-    .hero-fixed-frame {
-      height: 226px;
-      min-height: 226px;
-      max-height: 226px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-      padding-top: 18px;
-      padding-bottom: 16px;
-      overflow: hidden;
-    }
-
-    .hero-slide-stage {
-      height: 126px;
-      min-height: 126px;
-      max-height: 126px;
+    .pro-google-btn {
+      width: 100%;
       display: flex;
       align-items: center;
-      overflow: hidden;
-      padding: 6px 0;
-    }
-
-    #heroSlideTitle {
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.55 !important;
-      padding-top: 0.18em;
-      padding-bottom: 0.06em;
-      margin-top: -0.1em;
-    }
-
-    #heroSlideDesc {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.55 !important;
-      padding-top: 0.12em;
-      padding-bottom: 0.05em;
-      height: 3.35em;
-      min-height: 3.35em;
-      max-height: 3.35em;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .pro-toggle {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      border-radius: 9999px;
-      background: rgba(100, 116, 139, 0.35);
-      transition: background 0.22s ease;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .pro-toggle.on {
-      background: linear-gradient(135deg, #2563EB, #4F46E5);
-    }
-    .pro-toggle-knob {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .pro-toggle.on .pro-toggle-knob {
-      transform: translateX(20px);
-    }
-
-    .ps-shot-strip {
-      display: flex;
+      justify-content: space-between;
       gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 2px 8px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .ps-shot-card {
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    .pro-google-btn:hover {
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.2);
     }
-    .ps-shot-card:active {
-      transform: scale(0.96);
-    }
-
-    #screenshotLightbox {
-      background: radial-gradient(circle at 50% 40%, rgba(15, 23, 42, 0.96) 0%, rgba(2, 6, 23, 0.99) 100%);
-      transition: opacity 0.25s ease;
-    }
-    .lightbox-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .lightbox-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
+    .pro-google-btn:active { transform: scale(0.985); }
+    .pro-google-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 12px;
-      overflow: hidden;
-    }
-    .lightbox-zoom-img {
-      max-height: 100%;
-      max-width: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: center center;
-      will-change: transform;
-      cursor: zoom-in;
-      touch-action: none;
-    }
-    .lightbox-zoom-img.is-zoomed {
-      cursor: zoom-out;
-    }
-    .lightbox-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      opacity: 0.45;
-      transition: all 0.22s ease;
       flex-shrink: 0;
     }
-    .lightbox-thumb.active {
-      border-color: #3B82F6;
-      opacity: 1;
-      transform: scale(1.06);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    html.dark .pro-google-btn {
+      background: #111827;
+      color: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    html.dark .pro-google-icon-badge {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.1);
     }
 
-    .mode-seg-active {
-      background: linear-gradient(135deg, #2563EB, #4F46E5);
-      color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    .section-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
-    html.light .mode-seg-inactive {
-      color: #475569 !important;
-    }
-
     .smart-field-label {
       display: flex;
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      font-weight: 600;
-      color: #94A3B8;
-      margin-bottom: 5px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
-    html.light .smart-field-label {
-      color: #475569;
-    }
-
-    @keyframes googleBorderGlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .pro-google-btn-wrap {
-      padding: 1.5px;
-      border-radius: 18px;
-      background: linear-gradient(120deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4);
-      background-size: 300% 300%;
-      animation: googleBorderGlow 6s ease infinite;
-      box-shadow: 0 10px 28px -8px rgba(66, 133, 244, 0.45);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-    }
-    .pro-google-btn-wrap:hover {
-      box-shadow: 0 14px 32px -6px rgba(66, 133, 244, 0.55);
-      transform: translateY(-1px);
-    }
-    .pro-google-btn-wrap:active {
-      transform: scale(0.985);
-    }
-    .pro-google-btn {
-      width: 100%;
-      border-radius: 16.5px;
-      background: rgba(15, 23, 42, 0.96);
-      color: #F8FAFC;
-      padding: 11px 14px;
+    .ps-shot-strip {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: background-color 0.2s ease;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
-    .pro-google-btn:hover {
-      background: rgba(30, 41, 59, 0.98);
-    }
-    html.light .pro-google-btn {
-      background: #FFFFFF;
-      color: #0F172A;
-    }
-    html.light .pro-google-btn:hover {
-      background: #F8FAFC;
-    }
-    .pro-google-icon-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-    }
+    .sheet-backdrop { transition: opacity 0.28s ease; }
+    .sheet-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .lightbox-track { display: flex; width: 100%; height: 100%; }
+    .lightbox-slide { flex: 0 0 100%; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .lightbox-zoom-img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 18px; transition: transform 0.25s ease; }
+    .lightbox-thumb { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; opacity: 0.6; flex-shrink: 0; }
+    .lightbox-thumb.active { border-color: #3B82F6; opacity: 1; }
+    html.modal-open, html.modal-open body { overflow: hidden; }
+    .hero-slide-anim { animation: heroFadeIn 0.32s ease; }
+    @keyframes heroFadeIn { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-banner-closing { opacity: 0; transform: scale(0.96); transition: opacity 0.32s ease, transform 0.32s ease; }
+    .pop-in { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .toast-anim { animation: toastUp 0.22s ease; }
+    @keyframes toastUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .guide-pill-active {
-      background: linear-gradient(135deg, #2563EB, #4F46E5);
+  
+    /* ==================== PRO HIGH-CONTRAST LIGHT MODE FIXES (v3.3.4) ==================== */
+    html.light .bg-emerald-500\/15, html.light .bg-emerald-500\/20 {
+      background-color: #D1FAE5 !important;
+      color: #065F46 !important;
+      border-color: rgba(4, 120, 87, 0.28) !important;
+    }
+    html.light .bg-blue-500\/15, html.light .bg-blue-500\/20 {
+      background-color: #DBEAFE !important;
+      color: #1E3A8A !important;
+      border-color: rgba(29, 78, 216, 0.28) !important;
+    }
+    html.light .bg-amber-500\/15, html.light .bg-amber-500\/20 {
+      background-color: #FEF3C7 !important;
+      color: #92400E !important;
+      border-color: rgba(180, 83, 9, 0.30) !important;
+    }
+    html.light .bg-rose-500\/15, html.light .bg-rose-500\/20 {
+      background-color: #FFE4E6 !important;
+      color: #9F1239 !important;
+      border-color: rgba(190, 18, 60, 0.28) !important;
+    }
+    html.light .bg-indigo-500\/15, html.light .bg-indigo-500\/20 {
+      background-color: #E0E7FF !important;
+      color: #3730A3 !important;
+      border-color: rgba(55, 48, 163, 0.28) !important;
+    }
+    html.light .bg-purple-500\/15, html.light .bg-purple-500\/20 {
+      background-color: #F3E8FF !important;
+      color: #6B21A8 !important;
+      border-color: rgba(107, 33, 168, 0.28) !important;
+    }
+    html.light .bg-cyan-500\/15, html.light .bg-cyan-500\/20 {
+      background-color: #CFFAFE !important;
+      color: #155E75 !important;
+      border-color: rgba(14, 116, 144, 0.28) !important;
+    }
+    html.light #uploadGuidePanel .text-amber-300,
+    html.light #uploadGuidePanel .font-mono.text-amber-300 {
+      color: #92400E !important;
+      font-weight: 700 !important;
+    }
+    html.light #categoryChipsBar button:not(.from-blue-600) {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border: 1px solid rgba(15, 23, 42, 0.16) !important;
+    }
+    html.light .bg-gradient-to-br.from-blue-600,
+    html.light .bg-gradient-to-br.from-blue-600 *,
+    html.light #submitPublicBtn,
+    html.light #submitPublicBtn *,
+    html.light #copyPayBtn,
+    html.light #copyPayBtn * {
       color: #FFFFFF !important;
-      border-color: transparent !important;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
-    html.modal-open, html.modal-open body {
-      overflow: hidden !important;
-      touch-action: none;
+    html.light .bg-gradient-to-br.from-blue-600 .text-amber-300 {
+      color: #FDE68A !important;
     }
-    header.glass {
-      padding-top: env(safe-area-inset-top, 0px);
+    html.light .bg-gradient-to-br.from-blue-600 .text-emerald-200 {
+      color: #A7F3D0 !important;
     }
-    body {
-      padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+    html.light #uploadGuidePanel code, html.light #modalContent code {
+      background-color: #E2E8F0 !important;
+      color: #0F172A !important;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
     }
+
+
+    /* v3.3.5 Smart Contrast & Selection Guards */
+    .masked-phone-display, .hidden-badge {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+    html.light .masked-phone-display { color: #0F172A !important; }
+    html.light .hidden-badge {
+      background-color: #E2E8F0 !important;
+      color: #0F172A !important;
+      border: 1px solid rgba(15, 23, 42, 0.20) !important;
+    }
+    html.light .hero-gradient .bg-emerald-500\/20 {
+      background-color: rgba(16, 185, 129, 0.35) !important;
+      border-color: rgba(167, 243, 208, 0.55) !important;
+    }
+    html.light .hero-gradient .bg-emerald-500\/20 p,
+    html.light .hero-gradient .bg-emerald-500\/20 span {
+      color: #FFFFFF !important;
+    }
+    html.light .bg-gradient-to-br.from-blue-600 .bg-emerald-500\/20 p,
+    html.light .bg-gradient-to-br.from-blue-600 .bg-emerald-500\/20 span {
+      color: #FFFFFF !important;
+    }
+    html.light #uploadGuidePanel summary,
+    html.light #uploadGuidePanel summary span {
+      color: #0F172A !important;
+    }
+    html.light #proSettingsPanel .text-xs.font-semibold {
+      color: #0F172A !important;
+    }
+    html.light .glass-card .text-slate-400 {
+      color: #475569 !important;
+    }
+
+
+    /* High-Contrast Text Selection (Light & Dark) */
+    ::selection {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+    ::-moz-selection {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+    html.light ::selection {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+    html.light ::-moz-selection {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+    /* Fix Live card / gradient banner contrast & selection legibility */
+    .hero-gradient ::selection,
+    .bg-gradient-to-br.from-blue-600 ::selection,
+    .bg-gradient-to-r.from-blue-600 ::selection {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+    html.light .bg-emerald-500\/20,
+    html.light .bg-emerald-500\/20 * {
+      color: #064E3B !important;
+    }
+    html.light .bg-gradient-to-br.from-blue-600 .bg-emerald-500\/20,
+    html.light .bg-gradient-to-br.from-blue-600 .bg-emerald-500\/20 * {
+      color: #FFFFFF !important;
+      background-color: rgba(5, 150, 105, 0.72) !important;
+      border-color: rgba(167, 243, 208, 0.65) !important;
+    }
+    /* Make top-left logo crisp & clean */
+    header img[alt="BD App Store Icon"] {
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
   </style>
   <script>
     (function() {
@@ -521,7 +575,7 @@
     <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="dismissPwaBanner()"></div>
     <div class="relative glass-card modal-surface bg-[#0F172A] border border-white/15 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl pop-in">
       <div id="pwaPopupIconWrap" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30 overflow-hidden border border-white/15">
-        <img id="pwaPopupIconImg" src="bd apps icon.png" class="w-full h-full object-cover" alt="BD App Store Icon">
+        <img id="pwaPopupIconImg" src="bd apps icon.png" onerror="this.onerror=null;this.src='bd apps icon.png';" class="w-full h-full object-cover" alt="BD App Store Icon">
         <svg id="pwaPopupIconSvg" class="hidden w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
       </div>
       <div>
@@ -607,7 +661,7 @@
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="switchTab('store')" class="flex items-center gap-2 shrink-0 focus:outline-none group" aria-label="BD App Store Home">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30 overflow-hidden">
-            <img src="bd apps icon.png" class="w-full h-full object-cover" alt="BD App Store Icon">
+            <img src="bd apps icon.png" onerror="this.onerror=null;this.src='bd apps icon.png';" class="w-full h-full object-cover" alt="BD App Store Icon">
           </div>
         </button>
 
@@ -777,10 +831,10 @@
               <p class="text-[11px] font-bold leading-none">তথ্য দিন</p>
               <p class="text-[9px] text-white/75 mt-0.5">TrxID ও ফর্ম</p>
             </div>
-            <div class="bg-emerald-500/20 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-emerald-300/30">
+            <div class="bg-slate-950/55 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-emerald-300/45 shadow-sm">
               <div class="w-5 h-5 mx-auto rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center mb-1">✓</div>
-              <p class="text-[11px] font-bold text-emerald-200 leading-none">লাইভ</p>
-              <p class="text-[9px] text-emerald-100/80 mt-0.5">অ্যাডমিন যাচাই</p>
+              <p class="text-[11px] font-extrabold text-white leading-none">লাইভ</p>
+              <p class="text-[9px] text-emerald-200 font-medium mt-0.5">অ্যাডমিন যাচাই</p>
             </div>
           </div>
         </div>
@@ -841,8 +895,8 @@
           <div class="min-w-0">
             <p class="text-[10px] text-slate-400 font-medium" id="payMethodLabel">bKash পার্সোনাল (Send Money • ৳2,000)</p>
             <div class="flex items-center gap-2 mt-0.5">
-              <p class="text-base font-mono font-extrabold tracking-wider" id="payNumberDisplay">019••••4756</p>
-              <span class="text-[10px] text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded font-semibold border border-white/10">Hidden</span>
+              <p class="masked-phone-display text-base font-mono font-extrabold tracking-wider" id="payNumberDisplay">019••••4756</p>
+              <span class="hidden-badge text-[10px] px-1.5 py-0.5 rounded font-semibold">Hidden</span>
             </div>
           </div>
           <button type="button" id="copyPayBtn" onclick="copyPayNumber()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md active:scale-95 transition flex items-center gap-1.5">
@@ -1141,7 +1195,7 @@
                 <p class="text-[11px] text-slate-400">হোম স্ক্রিনে অ্যাপ হিসেবে যোগ করুন</p>
               </div>
             </div>
-            <button type="button" onclick="triggerPwaInstall()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-500 text-xs font-bold border border-cyan-500/25 active:scale-95 transition">ইনস্টল</button>
+            <button type="button" onclick="openPwaInstallPopup()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-500 text-xs font-bold border border-cyan-500/25 active:scale-95 transition">ইনস্টল</button>
           </div>
 
           <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
@@ -1185,7 +1239,7 @@
                 <p class="text-[11px] text-slate-400">BD App Store • Firebase Live</p>
               </div>
             </div>
-            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v5.9 APK-Ready</span>
+            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v5.10 Smart Nav</span>
           </div>
         </div>
       </div>
@@ -1398,7 +1452,7 @@
             </div>
             <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Live Sync</span>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">এখানে আপনার নিজের স্টোর অ্যাপের আইকন ও ডাইরেক্ট APK ডাউনলোড লিংক সেভ করে রাখুন। অ্যাপ ওপেন হলে যে পপআপটি আসে, সেখানে <strong class="text-white">"ইন্সটল করুন"</strong> বাটনে ক্লিক করলেই এই লিংক থেকে সরাসরি ইনস্টল শুরু হবে।</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">অ্যাপ ওপেন হলে বা <strong class="text-white">Install App (PWA)</strong> চাপলে যে পপআপটি আসে, সেখানে <strong class="text-white">"ইন্সটল করুন"</strong> বাটনে ক্লিক করলে PWA ইনস্টল প্রম্পট চালু হবে; না থাকলে নিচের ডাইরেক্ট APK লিংক ব্যবহার করা যাবে।</p>
           <form onsubmit="handleSaveStoreAppConfig(event)" class="space-y-3">
             <div class="flex items-center gap-3">
               <img id="saIconPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Cpath d='M32 16l14 8v16l-14 8-14-8V24z' fill='none' stroke='%233b82f6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10 shrink-0" alt="Preview">
@@ -1833,7 +1887,7 @@
   </div>
 
   <!-- CLIPPED-PROOF CENTERED TOAST (ABOVE BOTTOM NAV) -->
-  <div id="toastBox" class="fixed bottom-[84px] inset-x-3 z-[95] pointer-events-none hidden flex justify-center">
+  <div id="toastBox" class="fixed bottom-[84px] inset-x-3 z-[100] pointer-events-none hidden flex justify-center">
     <div id="toastMsg" class="toast-anim max-w-[calc(100vw-24px)] sm:max-w-md w-fit bg-slate-900/95 border border-white/15 text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2.5 leading-snug whitespace-normal break-words text-center"></div>
   </div>
 
@@ -2044,85 +2098,206 @@
       return { avg: (sum / count).toFixed(1), count };
     }
 
-    // ==================== SAFE HISTORY / BACK GUARD ====================
+    // ==================== PRO LINEAR HISTORY / BACK STACK (NO PING-PONG) ====================
+    const TAB_HISTORY_STACK = ['store'];
+    const MODAL_STACK = [];
+    let isSyncingHistory = false;
+    let navEntryCounter = 0;
+
+    function getOpenModalIdsInOrder() {
+      const ids = [
+        'appDetailModal',
+        'uploadGuideModal',
+        'proSettingsModal',
+        'editProfileModal',
+        'confirmModal',
+        'logoutConfirmModal',
+        'pwaInstallBanner',
+        'installLoginModal',
+        'legalDocModal',
+        'screenshotLightbox'
+      ];
+      return ids.filter(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    function recordTabInLinearStack(tab) {
+      if (!tab) return;
+      const last = TAB_HISTORY_STACK[TAB_HISTORY_STACK.length - 1];
+      if (last === tab) return;
+      for (let i = TAB_HISTORY_STACK.length - 1; i >= 0; i--) {
+        if (TAB_HISTORY_STACK[i] === tab) {
+          TAB_HISTORY_STACK.splice(i, 1);
+        }
+      }
+      TAB_HISTORY_STACK.push(tab);
+      if (TAB_HISTORY_STACK.length > 12) {
+        TAB_HISTORY_STACK.shift();
+      }
+    }
+
+    function closeModalByIdFromBack(modalId) {
+      switch (modalId) {
+        case 'screenshotLightbox': return window.closeScreenshotLightbox(true);
+        case 'installLoginModal': return window.closeInstallLoginModal(true);
+        case 'pwaInstallBanner': return window.dismissPwaBanner(true);
+        case 'logoutConfirmModal': return window.closeLogoutConfirmModal(true);
+        case 'confirmModal': return window.closeConfirmModal(true);
+        case 'editProfileModal': return window.closeEditProfileModal(true);
+        case 'proSettingsModal': return window.closeProSettingsModal(true);
+        case 'legalDocModal': return window.closeLegalDocModal(true);
+        case 'uploadGuideModal': return window.closeUploadGuideModal(true);
+        case 'appDetailModal': return window.closeAppModal(true);
+      }
+    }
+
     function initHistoryGuard() {
       try {
-        if (!window.history.state || !window.history.state.bdRoot) {
-          window.history.replaceState({ bdRoot: true, tab: 'store' }, '', window.location.href);
-        }
+        navEntryCounter += 1;
+        window.history.replaceState({
+          bdStore: true,
+          kind: 'tab',
+          tab: 'store',
+          stack: ['store'],
+          seq: navEntryCounter
+        }, '', window.location.href);
       } catch {}
 
       window.addEventListener('popstate', (event) => {
-        if (isHandlingPopState) return;
+        if (isHandlingPopState || isSyncingHistory) return;
         isHandlingPopState = true;
         try {
-          if (!document.getElementById('screenshotLightbox')?.classList.contains('hidden')) {
-            window.closeScreenshotLightbox(true);
+          const openModals = getOpenModalIdsInOrder();
+          if (openModals.length > 0) {
+            const topModal = MODAL_STACK.length ? MODAL_STACK.pop() : openModals[openModals.length - 1];
+            closeModalByIdFromBack(topModal || openModals[openModals.length - 1]);
             return;
           }
-          if (!document.getElementById('installLoginModal')?.classList.contains('hidden')) {
-            window.closeInstallLoginModal(true);
+
+          const state = event.state;
+          if (state && state.bdStore && Array.isArray(state.stack) && state.stack.length > 0) {
+            TAB_HISTORY_STACK.length = 0;
+            state.stack.forEach(t => {
+              if (t && !TAB_HISTORY_STACK.includes(t)) TAB_HISTORY_STACK.push(t);
+            });
+            const targetTab = state.tab || TAB_HISTORY_STACK[TAB_HISTORY_STACK.length - 1] || 'store';
+            if (targetTab !== activeTab) {
+              window.switchTab(targetTab, true);
+              return;
+            }
+          }
+
+          if (TAB_HISTORY_STACK.length > 1) {
+            TAB_HISTORY_STACK.pop();
+            const prevTab = TAB_HISTORY_STACK[TAB_HISTORY_STACK.length - 1] || 'store';
+            window.switchTab(prevTab, true);
             return;
           }
-          if (!document.getElementById('pwaInstallBanner')?.classList.contains('hidden')) {
-            window.dismissPwaBanner(true);
-            return;
-          }
-          if (!document.getElementById('logoutConfirmModal')?.classList.contains('hidden')) {
-            window.closeLogoutConfirmModal(true);
-            return;
-          }
-          if (!document.getElementById('confirmModal')?.classList.contains('hidden')) {
-            window.closeConfirmModal(true);
-            return;
-          }
-          if (!document.getElementById('editProfileModal')?.classList.contains('hidden')) {
-            window.closeEditProfileModal(true);
-            return;
-          }
-          if (!document.getElementById('proSettingsModal')?.classList.contains('hidden')) {
-            window.closeProSettingsModal(true);
-            return;
-          }
-          if (!document.getElementById('legalDocModal')?.classList.contains('hidden')) {
-            window.closeLegalDocModal(true);
-            return;
-          }
-          if (!document.getElementById('uploadGuideModal')?.classList.contains('hidden')) {
-            window.closeUploadGuideModal(true);
-            return;
-          }
-          if (!document.getElementById('appDetailModal')?.classList.contains('hidden')) {
-            window.closeAppModal(true);
-            return;
-          }
-          const st = event.state;
-          if (st && st.tab && st.tab !== activeTab) {
-            window.switchTab(st.tab, true);
-            return;
-          }
+
           if (activeTab !== 'store') {
+            TAB_HISTORY_STACK.length = 0;
+            TAB_HISTORY_STACK.push('store');
             window.switchTab('store', true);
             return;
           }
+
           const now = Date.now();
           if (now - lastExitBackTs < 1800) {
             // Allow natural exit on double back
           } else {
             lastExitBackTs = now;
             showToast('বের হতে চাইলে আবার ব্যাক চাপুন', 'info');
-            try { window.history.pushState({ bdRoot: true, tab: 'store' }, '', window.location.href); } catch {}
+            try {
+              isSyncingHistory = true;
+              navEntryCounter += 1;
+              window.history.pushState({
+                bdStore: true,
+                kind: 'tab',
+                tab: 'store',
+                stack: ['store'],
+                seq: navEntryCounter
+              }, '', window.location.href);
+            } catch {} finally {
+              setTimeout(() => { isSyncingHistory = false; }, 50);
+            }
           }
         } finally {
-          setTimeout(() => { isHandlingPopState = false; }, 60);
+          setTimeout(() => { isHandlingPopState = false; }, 80);
         }
       });
     }
 
-    function pushNavState(stateObj) {
+    function pushNavState(stateObj = {}) {
+      if (isHandlingPopState || isSyncingHistory) return;
       try {
-        window.history.pushState({ bdRoot: true, ...stateObj }, '', window.location.href);
+        if (stateObj.modal) {
+          const modalMap = {
+            appDetail: 'appDetailModal',
+            lightbox: 'screenshotLightbox',
+            installLogin: 'installLoginModal',
+            pwaBanner: 'pwaInstallBanner',
+            logoutConfirm: 'logoutConfirmModal',
+            confirmDelete: 'confirmModal',
+            editProfile: 'editProfileModal',
+            proSettings: 'proSettingsModal',
+            legalDoc: 'legalDocModal',
+            uploadGuide: 'uploadGuideModal'
+          };
+          const modalDomId = modalMap[stateObj.modal];
+          if (modalDomId) {
+            const idx = MODAL_STACK.indexOf(modalDomId);
+            if (idx !== -1) MODAL_STACK.splice(idx, 1);
+            MODAL_STACK.push(modalDomId);
+          }
+          navEntryCounter += 1;
+          window.history.pushState({
+            bdStore: true,
+            kind: 'modal',
+            modal: stateObj.modal,
+            appId: stateObj.appId || null,
+            tab: activeTab,
+            stack: [...TAB_HISTORY_STACK],
+            seq: navEntryCounter
+          }, '', window.location.href);
+          return;
+        }
+
+        if (stateObj.tab) {
+          recordTabInLinearStack(stateObj.tab);
+          navEntryCounter += 1;
+          const nextState = {
+            bdStore: true,
+            kind: 'tab',
+            tab: stateObj.tab,
+            stack: [...TAB_HISTORY_STACK],
+            seq: navEntryCounter
+          };
+          const curState = window.history.state;
+          if (stateObj.tab === 'store' && TAB_HISTORY_STACK.length === 1) {
+            window.history.replaceState(nextState, '', window.location.href);
+          } else if (curState && curState.kind === 'tab' && curState.tab === stateObj.tab) {
+            window.history.replaceState(nextState, '', window.location.href);
+          } else {
+            window.history.pushState(nextState, '', window.location.href);
+          }
+        }
       } catch {}
+    }
+
+    function cleanupModalHistoryEntry(modalDomId) {
+      const idx = MODAL_STACK.indexOf(modalDomId);
+      if (idx !== -1) MODAL_STACK.splice(idx, 1);
+      try {
+        if (window.history.state && window.history.state.kind === 'modal') {
+          isSyncingHistory = true;
+          window.history.back();
+          setTimeout(() => { isSyncingHistory = false; }, 120);
+        }
+      } catch {
+        isSyncingHistory = false;
+      }
     }
 
     // ==================== SMART HYBRID DEVICE DETECTION & AUTO-RESET ====================
@@ -2321,7 +2496,7 @@
       const modal = document.getElementById('installLoginModal');
       modal.classList.add('hidden'); modal.classList.remove('flex');
       syncBodyScrollLock();
-      if (!fromPopState && window.history.state?.modal === 'installLogin') { try { window.history.back(); } catch {} }
+      if (!fromPopState) cleanupModalHistoryEntry('installLoginModal');
     };
 
     window.goToProfileFromInstallModal = () => { window.closeInstallLoginModal(); window.switchTab('profile'); showToast('প্রোফাইল থেকে Google একাউন্টে লগইন করুন', 'info'); };
@@ -2572,24 +2747,74 @@
     };
 
     window.triggerPwaInstall = async () => {
-      const customDl = sanitizeHttpUrl(storeAppConfig.downloadUrl || '');
-      if (customDl) {
-        const a = document.createElement('a');
-        a.href = customDl;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        showToast('অফিসিয়াল অ্যাপ ডাউনলোড শুরু হয়েছে!', 'success');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        showToast('BD App Store ইতিমধ্যেই অ্যাপ হিসেবে ইনস্টল করা আছে!', 'success');
         window.dismissPwaBanner();
         return;
       }
-      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
-      else showToast('ব্রাউজার মেনু (⋮) থেকে "Add to Home Screen" চাপুন', 'info');
-      window.dismissPwaBanner();
+
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.installPwa === 'function') {
+          window.AndroidBridge.installPwa();
+          showToast('সরাসরি ইনস্টল প্রক্রিয়া শুরু হয়েছে...', 'success');
+          window.dismissPwaBanner();
+          return;
+        }
+        if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === 'function') {
+          window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'INSTALL_PWA' }));
+          showToast('সরাসরি ইনস্টল অনুরোধ পাঠানো হয়েছে...', 'success');
+          window.dismissPwaBanner();
+          return;
+        }
+      } catch {}
+
+      if (deferredPrompt) {
+        try {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('BD App Store সফলভাবে ইনস্টল হচ্ছে!', 'success');
+            window.dismissPwaBanner();
+            return;
+          }
+          showToast('ইনস্টল বাতিল করা হয়েছে', 'info');
+          return;
+        } catch {}
+      }
+
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (isIOS) {
+        showToast('Safari-তে Share (↑) বাটনে চেপে "Add to Home Screen" সিলেক্ট করুন', 'info');
+        return;
+      }
+
+      showToast('ব্রাউজারের মেনু (⋮) থেকে "Install app" বা "Add to Home screen" চাপুন', 'info');
     };
-    window.dismissPwaBanner = (fromPopState = false) => { sessionStorage.setItem('bd_pwa_dismissed', '1'); const b = document.getElementById('pwaInstallBanner'); if (!b) return; b.classList.add('hidden'); b.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'pwaBanner') { try { window.history.back(); } catch {} } };
+    window.openPwaInstallPopup = () => {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        showToast('BD App Store ইতিমধ্যেই অ্যাপ হিসেবে ইনস্টল করা আছে!', 'success');
+        return;
+      }
+      applyStoreAppConfigUI();
+      const b = document.getElementById('pwaInstallBanner');
+      if (!b) return;
+      b.classList.remove('hidden');
+      b.classList.add('flex');
+      syncBodyScrollLock();
+      pushNavState({ modal: 'pwaBanner' });
+    };
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      window.dismissPwaBanner();
+      showToast('BD App Store সফলভাবে ইনস্টল হয়েছে!', 'success');
+    });
+
+    window.dismissPwaBanner = (fromPopState = false) => { sessionStorage.setItem('bd_pwa_dismissed', '1'); const b = document.getElementById('pwaInstallBanner'); if (!b) return; b.classList.add('hidden'); b.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('pwaInstallBanner'); };
 
     // ==================== STORE BUTTONS & CARDS ====================
     function getDlButtonHTML(a) {
@@ -2666,7 +2891,7 @@
       const filtered = allApps
         .filter(a => (selectedCategory === 'সব' || a.category === selectedCategory) && (!searchQuery || (a.name || '').toLowerCase().includes(searchQuery.toLowerCase()) || (a.category || '').toLowerCase().includes(searchQuery.toLowerCase())))
         .sort((a, b) => {
-          if (storeSortMode === 'rating') return (Number(b.ratingSum || 0) / Math.max(1, Number(b.ratingCount || 0))) - (Number(a.ratingSum || 0) / Math.max(1, Number(a.ratingCount || 0)));
+          if (storeSortMode === 'rating') return (Number(b.ratingCount || 0) ? Number(b.ratingSum || 0) / Number(b.ratingCount || 0) : 0) - (Number(a.ratingCount || 0) ? Number(a.ratingSum || 0) / Number(a.ratingCount || 0) : 0);
           if (storeSortMode === 'size') return parseSizeMB(a.size) - parseSizeMB(b.size);
           if (storeSortMode === 'newest') return (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0);
           return (Number(b.downloads || 0) - Number(a.downloads || 0));
@@ -2916,7 +3141,7 @@
       currentOpenModalId = null;
       syncBodyScrollLock();
       setTimeout(() => { modal.classList.add('hidden'); syncBodyScrollLock(); }, 280);
-      if (!fromPopState && window.history.state?.modal === 'appDetail') { try { window.history.back(); } catch {} }
+      if (!fromPopState) cleanupModalHistoryEntry('appDetailModal');
     };
 
     window.toggleDescription = () => { isDescriptionExpanded = !isDescriptionExpanded; if (currentOpenModalId) window.openAppModal(currentOpenModalId, true); };
@@ -2954,7 +3179,7 @@
       lightboxShots = rawShots.map(s => normalizeImageUrl(s) || FALLBACK_ICON); lightboxIndex = Math.max(0, Math.min(idx, lightboxShots.length - 1)); lightboxAppName = a?.name || 'অ্যাপ প্রিভিউ গ্যালারি'; lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0;
       renderLightboxTrack(); const lb = document.getElementById('screenshotLightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); updateLightboxUI(false); syncBodyScrollLock(); pushNavState({ modal: 'lightbox' });
     };
-    window.closeScreenshotLightbox = (fromPopState = false) => { const lb = document.getElementById('screenshotLightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'lightbox') { try { window.history.back(); } catch {} } };
+    window.closeScreenshotLightbox = (fromPopState = false) => { const lb = document.getElementById('screenshotLightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('screenshotLightbox'); };
 
     // ==================== DOWNLOAD ENGINE (WITH LOGIN GUARD) ====================
     window.downloadApp = (encodedId) => {
@@ -3069,8 +3294,23 @@
     };
     window.toggleSave = (encId) => { const id = decodeURIComponent(encId); savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id]; localStorage.setItem('bd_app_store_saved_ids', JSON.stringify(savedIds)); if (currentOpenModalId === id) window.openAppModal(id, true); if (activeTab === 'saved') renderSaved(); renderProfile(); };
     window.clearDownloadHistory = () => { downloadHistory = []; localStorage.setItem('bd_app_store_dl_history', '[]'); renderProfile(); showToast('ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে', 'info'); };
-    window.shareStore = async () => { if (navigator.share) { try { await navigator.share({ title: 'BD App Store', url: window.location.href }); return; } catch {} } await navigator.clipboard?.writeText(window.location.href); showToast('স্টোর লিংক কপি হয়েছে!', 'success'); };
-    window.copyUserUid = async () => { if (currentUser?.uid) { await navigator.clipboard?.writeText(currentUser.uid); showToast('UID কপি হয়েছে!', 'success'); } };
+    window.shareStore = async () => { if (navigator.share) { try { await navigator.share({ title: 'BD App Store', url: window.location.href }); return; } catch {} } await copyTextSafe(window.location.href); showToast('স্টোর লিংক কপি হয়েছে!', 'success'); };
+    async function copyTextSafe(txt) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(txt);
+        return true;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }
+    window.copyUserUid = async () => { if (currentUser?.uid) { await copyTextSafe(currentUser.uid); showToast('UID কপি হয়েছে!', 'success'); } };
 
     // ==================== GUIDE MODAL & CHECKLIST ====================
     function updateGuideProgressUI() {
@@ -3145,7 +3385,7 @@
       panel?.classList.add('translate-y-full');
       syncBodyScrollLock();
       setTimeout(() => { modal.classList.add('hidden'); syncBodyScrollLock(); }, 280);
-      if (!fromPopState && window.history.state?.modal === 'uploadGuide') { try { window.history.back(); } catch {} }
+      if (!fromPopState) cleanupModalHistoryEntry('uploadGuideModal');
     };
 
     window.scrollToPublishForm = () => {
@@ -3173,7 +3413,7 @@
       const fullNum = PAYMENT_CONFIG.numbers[selectedPayMethod];
       const lbl = document.getElementById('copyPayBtnLabel');
       try {
-        await navigator.clipboard?.writeText(fullNum);
+        await copyTextSafe(fullNum);
         showToast(`${selectedPayMethod} পূর্ণ নম্বর কপি হয়েছে!`, 'success');
         if (lbl) { lbl.textContent = 'কপি হয়েছে ✓'; setTimeout(() => { lbl.textContent = 'কপি নম্বর'; }, 1800); }
       } catch {
@@ -3258,7 +3498,7 @@
       const m = document.getElementById('logoutConfirmModal');
       m.classList.add('hidden'); m.classList.remove('flex');
       syncBodyScrollLock();
-      if (!fromPopState && window.history.state?.modal === 'logoutConfirm') { try { window.history.back(); } catch {} }
+      if (!fromPopState) cleanupModalHistoryEntry('logoutConfirmModal');
     };
     window.confirmLogout = async () => {
       window.closeLogoutConfirmModal(true);
@@ -3269,7 +3509,7 @@
     window.handleLogout = () => window.openLogoutConfirmModal();
 
     window.openEditProfileModal = () => { if (!currentUser) return; document.getElementById('editProfName').value = currentUser.displayName || ''; document.getElementById('editProfPhoto').value = currentUser.photoURL || ''; const m = document.getElementById('editProfileModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'editProfile' }); };
-    window.closeEditProfileModal = (fromPopState = false) => { const m = document.getElementById('editProfileModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'editProfile') { try { window.history.back(); } catch {} } };
+    window.closeEditProfileModal = (fromPopState = false) => { const m = document.getElementById('editProfileModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('editProfileModal'); };
     window.saveProfileDetails = async (e) => { e.preventDefault(); try { await updateProfile(auth.currentUser, { displayName: document.getElementById('editProfName').value.trim(), photoURL: sanitizeHttpUrl(document.getElementById('editProfPhoto').value.trim()) || auth.currentUser.photoURL }); currentUser = auth.currentUser; renderProfile(); window.closeEditProfileModal(); showToast('প্রোফাইল আপডেট হয়েছে!', 'success'); } catch { showToast('আপডেট ব্যর্থ হয়েছে', 'error'); } };
 
     // ==================== ADMIN CRUD ====================
@@ -3284,11 +3524,15 @@
         screenshots: document.getElementById('fScreenshots').value.split(',').map(s => s.trim()).filter(Boolean),
         description: document.getElementById('fDescription').value.trim(), featured: document.getElementById('fFeatured').checked
       };
+      const saveBtn = document.getElementById('saveAppBtn');
+      const prevBtnText = saveBtn ? saveBtn.textContent : 'পাবলিশ করুন';
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'সেভ হচ্ছে...'; }
       try {
         if (editId) await updateDoc(doc(db, 'apps', editId), payload);
         else await addDoc(collection(db, 'apps'), { ...payload, downloads: 0, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
         window.resetAdminForm(); showToast(editId ? 'অ্যাপ আপডেট হয়েছে!' : 'অ্যাপ পাবলিশ হয়েছে!', 'success'); window.switchAdminSubTab('manage');
       } catch { showToast('সেভ করতে সমস্যা হয়েছে', 'error'); }
+      finally { if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = prevBtnText; } }
     };
 
     window.editApp = (encId) => {
@@ -3300,7 +3544,7 @@
 
     window.resetAdminForm = () => { document.getElementById('appForm').reset(); document.getElementById('editAppId').value = ''; window.updateAdminIconPreview(''); document.getElementById('formHeading').textContent = 'নতুন অ্যাপ আপলোড করুন'; document.getElementById('saveAppBtn').textContent = 'পাবলিশ করুন'; document.getElementById('cancelEditBtn').classList.add('hidden'); };
     window.askDelete = (encId) => { pendingDeleteId = decodeURIComponent(encId); const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'confirmDelete' }); };
-    window.closeConfirmModal = (fromPopState = false) => { pendingDeleteId = null; const m = document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'confirmDelete') { try { window.history.back(); } catch {} } };
+    window.closeConfirmModal = (fromPopState = false) => { pendingDeleteId = null; const m = document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('confirmModal'); };
     document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; try { await deleteDoc(doc(db, 'apps', pendingDeleteId)); showToast('অ্যাপ ডিলিট হয়েছে', 'info'); } catch { showToast('ডিলিট ব্যর্থ', 'error'); } window.closeConfirmModal(); });
 
     // ==================== STORE SORT, REPORTS, SETTINGS & LEGAL ====================
@@ -3320,7 +3564,7 @@
       const a = allApps.find(x => x.id === id);
       const url = `${window.location.origin}${window.location.pathname}?app=${encodeURIComponent(id)}`;
       if (navigator.share) { try { await navigator.share({ title: a?.name || 'BD App Store', url }); return; } catch {} }
-      try { await navigator.clipboard?.writeText(url); showToast('অ্যাপের লিংক কপি হয়েছে!', 'success'); }
+      try { await copyTextSafe(url); showToast('অ্যাপের লিংক কপি হয়েছে!', 'success'); }
       catch { showToast('লিংক কপি করা যায়নি', 'error'); }
     };
 
@@ -3345,7 +3589,7 @@
       panel?.classList.add('translate-y-full');
       syncBodyScrollLock();
       setTimeout(() => { modal.classList.add('hidden'); syncBodyScrollLock(); }, 280);
-      if (!fromPopState && window.history.state?.modal === 'proSettings') { try { window.history.back(); } catch {} }
+      if (!fromPopState) cleanupModalHistoryEntry('proSettingsModal');
     };
 
     window.clearAppCaches = () => {
@@ -3362,7 +3606,7 @@
     };
 
     window.copySupportContact = async () => {
-      try { await navigator.clipboard?.writeText('01906684756'); showToast('সাপোর্ট নম্বর কপি হয়েছে!', 'success'); }
+      try { await copyTextSafe('01906684756'); showToast('সাপোর্ট নম্বর কপি হয়েছে!', 'success'); }
       catch { showToast('নম্বর কপি করা যায়নি', 'error'); }
     };
 
@@ -3385,7 +3629,7 @@
       const m = document.getElementById('legalDocModal');
       m.classList.add('hidden'); m.classList.remove('flex');
       syncBodyScrollLock();
-      if (!fromPopState && window.history.state?.modal === 'legalDoc') { try { window.history.back(); } catch {} }
+      if (!fromPopState) cleanupModalHistoryEntry('legalDocModal');
     };
 
     window.openReportAppModal = async (encId) => {
@@ -3466,12 +3710,20 @@
       } else { pendingSubmissions = []; adminReports = []; renderAdminReports(); }
     });
 
+    let deepLinkOpened = false;
     onSnapshot(collection(db, 'apps'), (snap) => {
       document.getElementById('loadingState').classList.add('hidden');
       allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderStore(true); renderHeroSlide(heroSlideIndex);
       if (activeTab === 'saved') renderSaved(); if (activeTab === 'admin') renderAdminDashboard();
       window.syncInstalledAppsStatus(false);
+      if (!deepLinkOpened) {
+        const deepAppId = new URLSearchParams(window.location.search).get('app');
+        if (deepAppId && allApps.some(a => a.id === deepAppId)) {
+          deepLinkOpened = true;
+          setTimeout(() => window.openAppModal(deepAppId, true), 180);
+        }
+      }
     }, () => { document.getElementById('loadingState').classList.add('hidden'); });
 
     // ==================== FULL PAGE BN <-> EN TRANSLATOR ====================
