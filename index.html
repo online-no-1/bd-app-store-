@@ -248,20 +248,54 @@
     }
 
     .hero-fixed-frame {
-      min-height: 186px;
+      height: 226px;
+      min-height: 226px;
+      max-height: 226px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
+      padding-top: 18px;
+      padding-bottom: 16px;
+      overflow: hidden;
     }
 
     .hero-slide-stage {
-      height: 86px;
+      height: 126px;
+      min-height: 126px;
+      max-height: 126px;
       display: flex;
       align-items: center;
       overflow: hidden;
+      padding: 6px 0;
+    }
+
+    #heroSlideTitle {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.55 !important;
+      padding-top: 0.18em;
+      padding-bottom: 0.06em;
+      margin-top: -0.1em;
+    }
+
+    #heroSlideDesc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.55 !important;
+      padding-top: 0.12em;
+      padding-bottom: 0.05em;
+      height: 3.35em;
+      min-height: 3.35em;
+      max-height: 3.35em;
     }
 
     .section-label {
@@ -474,16 +508,17 @@
   <div id="pwaInstallBanner" class="hidden fixed inset-0 z-[80] items-center justify-center p-4">
     <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="dismissPwaBanner()"></div>
     <div class="relative glass-card modal-surface bg-[#0F172A] border border-white/15 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl pop-in">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-        <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <div id="pwaPopupIconWrap" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30 overflow-hidden border border-white/15">
+        <img id="pwaPopupIconImg" src="" class="hidden w-full h-full object-cover" alt="App Icon">
+        <svg id="pwaPopupIconSvg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
       </div>
       <div>
-        <h3 class="text-lg font-bold">BD App Store ইনস্টল করুন</h3>
-        <p class="text-xs text-slate-400 mt-1 leading-relaxed">আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।</p>
+        <h3 id="pwaPopupTitle" class="text-lg font-bold">BD App Store ইনস্টল করুন</h3>
+        <p id="pwaPopupSubtitle" class="text-xs text-slate-400 mt-1 leading-relaxed">আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।</p>
       </div>
       <div class="space-y-2">
         <button type="button" onclick="triggerPwaInstall()" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-bold shadow-lg active:scale-[0.98] transition">
-          অ্যাপ ইনস্টল করুন
+          ইন্সটল করুন
         </button>
         <button type="button" onclick="dismissPwaBanner()" class="w-full py-2.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs font-semibold">
           পরে করবো
@@ -603,7 +638,7 @@
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="event.stopPropagation(); jumpHeroSlide(heroSlideIndex - 1)" aria-label="আগের স্লাইড" class="w-6 h-6 rounded-full bg-black/25 hover:bg-black/45 text-white text-[11px] font-bold flex items-center justify-center transition active:scale-90">‹</button>
-            <span id="heroSlideCounter" class="text-[10px] font-mono font-bold text-white bg-black/25 px-2 py-0.5 rounded-full">1 / 12</span>
+            <span id="heroSlideCounter" class="text-[10px] font-mono font-bold text-white bg-black/25 px-2 py-0.5 rounded-full">1 / 8</span>
             <button type="button" onclick="event.stopPropagation(); jumpHeroSlide(heroSlideIndex + 1)" aria-label="পরের স্লাইড" class="w-6 h-6 rounded-full bg-black/25 hover:bg-black/45 text-white text-[11px] font-bold flex items-center justify-center transition active:scale-90">›</button>
             <button type="button" onclick="event.stopPropagation(); dismissHeroCarousel()" aria-label="ব্যানার বন্ধ করুন" class="w-6 h-6 rounded-full bg-black/35 hover:bg-red-500/70 text-white text-xs font-bold flex items-center justify-center transition active:scale-90">✕</button>
           </div>
@@ -612,8 +647,8 @@
         <div class="hero-slide-stage relative z-10">
           <div id="heroSlideTrack" onclick="handleHeroSlideAction()" class="hero-slide-anim w-full flex items-center justify-between gap-4 cursor-pointer select-none transition-transform duration-150">
             <div class="space-y-1.5 min-w-0 flex-1">
-              <h2 id="heroSlideTitle" class="text-lg font-extrabold text-white leading-tight drop-shadow-sm truncate">BD App Store</h2>
-              <p id="heroSlideDesc" class="text-xs text-white/90 leading-snug line-clamp-2 h-[34px]">নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।</p>
+              <h2 id="heroSlideTitle" class="text-lg font-extrabold text-white drop-shadow-sm">BD App Store</h2>
+              <p id="heroSlideDesc" class="text-xs text-white/90">নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।</p>
               <div class="pt-0.5 flex items-center gap-2">
                 <span id="heroSlideCta" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-950 bg-white hover:bg-blue-50 px-3.5 py-1 rounded-full shadow-md transition whitespace-nowrap">বিস্তারিত দেখুন →</span>
                 <span id="heroSlideTag" class="text-[10px] font-semibold text-white/90 bg-white/15 px-2 py-0.5 rounded-full whitespace-nowrap">Trending</span>
@@ -627,7 +662,7 @@
 
         <div class="relative z-10 mt-3 space-y-2">
           <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
-            <div id="heroProgressBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 8.33%;"></div>
+            <div id="heroProgressBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 12.5%;"></div>
           </div>
           <div id="heroSlideDots" class="flex items-center justify-center gap-1.5"></div>
         </div>
@@ -657,7 +692,6 @@
         <p class="text-xs text-slate-400">অ্যাপস লোড হচ্ছে...</p>
       </div>
 
-      
       <div id="sortChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button type="button" data-sort="downloads" onclick="setStoreSort('downloads')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0">সর্বাধিক ডাউনলোড</button>
         <button type="button" data-sort="rating" onclick="setStoreSort('rating')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">সর্বোচ্চ রেটিং</button>
@@ -878,18 +912,18 @@
               </div>
               <div>
                 <label class="smart-field-label" for="sVersion">ভার্সন *</label>
-                <input type="text" id="sVersion" required placeholder="v1.0.0" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                <input type="text" id="sVersion" required placeholder="v1.0.0" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="smart-field-label" for="sSize">সাইজ *</label>
-                <input type="text" id="sSize" required placeholder="15 MB" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                <input type="text" id="sSize" required placeholder="15 MB" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
               </div>
               <div>
                 <label class="smart-field-label" for="sIcon">আইকন URL *</label>
-                <input type="url" id="sIcon" required placeholder="https://..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                <input type="url" id="sIcon" required placeholder="https://..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
               </div>
             </div>
 
@@ -1081,65 +1115,8 @@
       </button>
 
       <div class="space-y-2">
-        <p class="section-label text-slate-400 px-1">অ্যাপ সেটিংস ও প্রিফারেন্স</p>
+        <p class="section-label text-slate-400 px-1">কুইক টুলস</p>
         <div class="glass-card rounded-3xl divide-y divide-white/10 overflow-hidden">
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">অ্যাপ থিম</p>
-                <p class="text-[11px] text-slate-400">ডার্ক বা লাইট মোড পরিবর্তন করুন</p>
-              </div>
-            </div>
-            <button type="button" onclick="toggleTheme()" id="themeToggleBtn" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-blue-500/15 text-blue-500 text-xs font-bold border border-blue-500/25 active:scale-95 transition">ডার্ক</button>
-          </div>
-
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">নতুন অ্যাপ অ্যালার্ট</p>
-                <p class="text-[11px] text-slate-400">নতুন অ্যাপ পাবলিশ হলে জানাবে</p>
-              </div>
-            </div>
-            <button type="button" id="prefNotifToggle" onclick="togglePreference('notif')" class="pro-toggle on" aria-label="নতুন অ্যাপ অ্যালার্ট"><span class="pro-toggle-knob"></span></button>
-          </div>
-
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">অটো আপডেট চেক</p>
-                <p class="text-[11px] text-slate-400">ইনস্টলকৃত অ্যাপের নতুন ভার্সন খুঁজুন</p>
-              </div>
-            </div>
-            <button type="button" id="prefAutoUpdateToggle" onclick="togglePreference('autoUpdate')" class="pro-toggle on" aria-label="অটো আপডেট চেক"><span class="pro-toggle-knob"></span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="space-y-2">
-        <p class="section-label text-slate-400 px-1">স্টোর টুলস ও ডাটা ম্যানেজমেন্ট</p>
-        <div class="glass-card rounded-3xl divide-y divide-white/10 overflow-hidden">
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">ইনস্টল স্ট্যাটাস রি-সিঙ্ক</p>
-                <p class="text-[11px] text-slate-400">মোবাইলে আনইন্সটল করা অ্যাপ যাচাই করুন</p>
-              </div>
-            </div>
-            <button type="button" onclick="syncInstalledAppsStatus(true)" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-xs font-bold border border-emerald-500/25 active:scale-95 transition">সিঙ্ক</button>
-          </div>
-
           <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0">
@@ -1164,19 +1141,6 @@
               </div>
             </div>
             <button type="button" onclick="shareStore()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-indigo-500/15 text-indigo-500 text-xs font-bold border border-indigo-500/25 active:scale-95 transition">শেয়ার</button>
-          </div>
-
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold leading-tight">সেভড অ্যাপস রিসেট</p>
-                <p class="text-[11px] text-slate-400">বুকমার্ক করা তালিকা মুছে ফেলুন</p>
-              </div>
-            </div>
-            <button type="button" onclick="clearAllSaved()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-slate-800/80 text-slate-300 text-xs font-bold border border-white/10 active:scale-95 transition">ক্লিয়ার</button>
           </div>
         </div>
       </div>
@@ -1212,17 +1176,12 @@
         </div>
       </div>
 
-      
       <div class="glass-card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h3 class="text-sm font-bold">সোশ্যাল ও যোগাযোগ</h3>
             <p class="text-[10px] text-slate-400">সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট</p>
           </div>
-          <button type="button" onclick="openProSettingsModal()" class="text-[11px] font-bold text-blue-400 bg-blue-500/15 border border-blue-500/25 px-2.5 py-1 rounded-xl flex items-center gap-1">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            সেটিংস
-          </button>
         </div>
         <div class="grid grid-cols-5 gap-2">
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="flex flex-col items-center justify-center gap-1 py-2.5 rounded-2xl bg-blue-600/15 border border-blue-500/25 text-blue-400 hover:bg-blue-600/25 transition">
@@ -1252,7 +1211,6 @@
             <button type="button" onclick="openLegalDoc('dmca')" class="hover:underline">DMCA</button>
             <button type="button" onclick="openLegalDoc('terms')" class="hover:underline">Terms</button>
           </div>
-          <button type="button" onclick="clearAppCaches()" class="text-amber-400 font-bold hover:underline">ক্যাশ ক্লিয়ার</button>
         </div>
       </div>
 
@@ -1309,16 +1267,19 @@
           </div>
         </div>
 
-        <div class="bg-slate-900/70 p-1 rounded-2xl grid grid-cols-3 gap-1 border border-white/10">
+        <div class="bg-slate-900/70 p-1 rounded-2xl grid grid-cols-4 gap-1 border border-white/10">
           <button type="button" id="adminTabBtnPending" onclick="switchAdminSubTab('pending')" class="mode-seg-active py-2.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1">
             <span>পেন্ডিং</span>
             <span id="adminPendingPill" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] leading-none">0</span>
           </button>
           <button type="button" id="adminTabBtnUpload" onclick="switchAdminSubTab('upload')" class="mode-seg-inactive py-2.5 rounded-xl text-[11px] font-bold text-slate-300 transition flex items-center justify-center gap-1">
-            <span>আপলোড / এডিট</span>
+            <span>আপলোড</span>
           </button>
           <button type="button" id="adminTabBtnManage" onclick="switchAdminSubTab('manage')" class="mode-seg-inactive py-2.5 rounded-xl text-[11px] font-bold text-slate-300 transition flex items-center justify-center gap-1">
             <span>সব অ্যাপস</span>
+          </button>
+          <button type="button" id="adminTabBtnStoreApp" onclick="switchAdminSubTab('storeapp')" class="mode-seg-inactive py-2.5 rounded-xl text-[11px] font-bold text-slate-300 transition flex items-center justify-center gap-1">
+            <span>স্টোর অ্যাপ</span>
           </button>
         </div>
 
@@ -1401,10 +1362,52 @@
           <div id="adminAppsList" class="space-y-2.5"></div>
           <p id="adminEmptyMsg" class="hidden text-xs text-slate-400 text-center py-8 glass-card rounded-2xl">কোনো অ্যাপ পাওয়া যায়নি।</p>
         </div>
-      </div>
 
-      
-
+        <div id="adminSubStoreApp" class="hidden glass-card rounded-3xl p-4 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div>
+              <span class="section-label text-emerald-400">Official App Popup</span>
+              <h3 class="text-sm font-bold">স্টোর অ্যাপ ও ইনস্টল পপআপ সেটিংস</h3>
+            </div>
+            <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Live Sync</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">এখানে আপনার নিজের স্টোর অ্যাপের আইকন ও ডাইরেক্ট APK ডাউনলোড লিংক সেভ করে রাখুন। অ্যাপ ওপেন হলে যে পপআপটি আসে, সেখানে <strong class="text-white">"ইন্সটল করুন"</strong> বাটনে ক্লিক করলেই এই লিংক থেকে সরাসরি ইনস্টল শুরু হবে।</p>
+          <form onsubmit="handleSaveStoreAppConfig(event)" class="space-y-3">
+            <div class="flex items-center gap-3">
+              <img id="saIconPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Cpath d='M32 16l14 8v16l-14 8-14-8V24z' fill='none' stroke='%233b82f6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10 shrink-0" alt="Preview">
+              <div class="flex-1 min-w-0 space-y-1">
+                <label class="text-[10px] font-bold text-slate-400 uppercase">অ্যাপ আইকন URL</label>
+                <input type="url" id="saIconUrl" oninput="updateStoreAppIconPreview(this.value)" placeholder="https://.../icon.png" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-400 uppercase">পপআপ শিরোনাম (Title)</label>
+              <input type="text" id="saTitle" placeholder="BD App Store ইনস্টল করুন" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-400 uppercase">পপআপ বিবরণ (Subtitle)</label>
+              <textarea id="saSubtitle" rows="2" placeholder="আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি দ্রুত ব্যবহার করতে পারবেন।" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white resize-none focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-slate-400 uppercase">ডাইরেক্ট APK ডাউনলোড লিংক *</label>
+              <input type="url" id="saDownloadUrl" required placeholder="https://.../bd-app-store.apk" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold text-slate-400 uppercase">ভার্সন (ঐচ্ছিক)</label>
+                <input type="text" id="saVersion" placeholder="v1.0.0" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] font-bold text-slate-400 uppercase">পপআপ চালু রাখুন</label>
+                <label class="flex items-center justify-between bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2 cursor-pointer">
+                  <span class="text-xs font-semibold text-slate-200">Active</span>
+                  <input type="checkbox" id="saEnabled" checked class="w-4 h-4 accent-emerald-500 rounded">
+                </label>
+              </div>
+            </div>
+            <button type="submit" id="saveStoreAppBtn" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-[0.98] transition text-sm">সেভ ও আপডেট করুন</button>
+          </form>
+        </div>
 
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -1413,7 +1416,9 @@
           </div>
           <div id="adminReportsList" class="space-y-2 text-xs text-slate-400"></div>
         </div>
-            <div id="adminUnauthorizedView" class="hidden glass-card rounded-3xl p-6 text-center space-y-4">
+      </div>
+
+      <div id="adminUnauthorizedView" class="hidden glass-card rounded-3xl p-6 text-center space-y-4">
         <h3 class="text-base font-bold">অ্যাডমিন অ্যাক্সেস নেই</h3>
         <button type="button" onclick="switchTab('store')" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">অ্যাপস স্টোরে ফিরে যান</button>
       </div>
@@ -1702,7 +1707,6 @@
     </div>
   </div>
 
-
   <!-- MASTER PRO SETTINGS CONTROL CENTER MODAL -->
   <div id="proSettingsModal" class="fixed inset-0 z-[88] hidden">
     <div id="proSettingsBackdrop" onclick="closeProSettingsModal()" class="sheet-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
@@ -1828,7 +1832,8 @@
     let dlStates = {};
     let deferredPrompt = null;
     let lastStoreRenderTs = 0;
-
+    let storeSortMode = 'downloads';
+    let adminReports = [];
     let pendingInstallAppId = null;
 
     let guideChecks = {};
@@ -1968,6 +1973,14 @@
           }
           if (!document.getElementById('editProfileModal')?.classList.contains('hidden')) {
             window.closeEditProfileModal(true);
+            return;
+          }
+          if (!document.getElementById('proSettingsModal')?.classList.contains('hidden')) {
+            window.closeProSettingsModal(true);
+            return;
+          }
+          if (!document.getElementById('legalDocModal')?.classList.contains('hidden')) {
+            window.closeLegalDocModal(true);
             return;
           }
           if (!document.getElementById('uploadGuideModal')?.classList.contains('hidden')) {
@@ -2195,12 +2208,14 @@
       document.getElementById('pendingInstallMeta').textContent = `${appObj.version || 'v1.0.0'} • ${appObj.size || 'APK'}`;
       const modal = document.getElementById('installLoginModal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
+      syncBodyScrollLock();
       pushNavState({ modal: 'installLogin' });
     }
 
     window.closeInstallLoginModal = (fromPopState = false) => {
       const modal = document.getElementById('installLoginModal');
       modal.classList.add('hidden'); modal.classList.remove('flex');
+      syncBodyScrollLock();
       if (!fromPopState && window.history.state?.modal === 'installLogin') { try { window.history.back(); } catch {} }
     };
 
@@ -2369,14 +2384,101 @@
 
     setTimeout(() => {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (!isStandalone && !sessionStorage.getItem('bd_pwa_dismissed')) {
+      if (storeAppConfig.enabled !== false && !isStandalone && !sessionStorage.getItem('bd_pwa_dismissed')) {
         const b = document.getElementById('pwaInstallBanner');
-        if (b) { b.classList.remove('hidden'); b.classList.add('flex'); pushNavState({ modal: 'pwaBanner' }); }
+        if (b) { b.classList.remove('hidden'); b.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'pwaBanner' }); }
       }
     }, 1800);
 
-    window.triggerPwaInstall = async () => { if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; } else showToast('ব্রাউজার মেনু (⋮) থেকে "Add to Home Screen" চাপুন', 'info'); window.dismissPwaBanner(); };
-    window.dismissPwaBanner = (fromPopState = false) => { sessionStorage.setItem('bd_pwa_dismissed', '1'); const b = document.getElementById('pwaInstallBanner'); if (!b) return; b.classList.add('hidden'); b.classList.remove('flex'); if (!fromPopState && window.history.state?.modal === 'pwaBanner') { try { window.history.back(); } catch {} } };
+    let storeAppConfig = {
+      title: 'BD App Store ইনস্টল করুন',
+      subtitle: 'আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।',
+      iconUrl: '',
+      downloadUrl: '',
+      version: 'v1.0.0',
+      enabled: true
+    };
+
+    function applyStoreAppConfigUI() {
+      const iconImg = document.getElementById('pwaPopupIconImg');
+      const iconSvg = document.getElementById('pwaPopupIconSvg');
+      const titleEl = document.getElementById('pwaPopupTitle');
+      const subEl = document.getElementById('pwaPopupSubtitle');
+      const cleanIcon = normalizeImageUrl(storeAppConfig.iconUrl || '');
+      if (iconImg && iconSvg) {
+        if (cleanIcon) { iconImg.src = cleanIcon; iconImg.classList.remove('hidden'); iconSvg.classList.add('hidden'); }
+        else { iconImg.classList.add('hidden'); iconSvg.classList.remove('hidden'); }
+      }
+      if (titleEl) titleEl.textContent = storeAppConfig.title || 'BD App Store ইনস্টল করুন';
+      if (subEl) subEl.textContent = storeAppConfig.subtitle || 'আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।';
+      const fIcon = document.getElementById('saIconUrl');
+      const fTitle = document.getElementById('saTitle');
+      const fSub = document.getElementById('saSubtitle');
+      const fDl = document.getElementById('saDownloadUrl');
+      const fVer = document.getElementById('saVersion');
+      const fEn = document.getElementById('saEnabled');
+      const fPrev = document.getElementById('saIconPreview');
+      if (fIcon) fIcon.value = storeAppConfig.iconUrl || '';
+      if (fTitle) fTitle.value = storeAppConfig.title || '';
+      if (fSub) fSub.value = storeAppConfig.subtitle || '';
+      if (fDl) fDl.value = storeAppConfig.downloadUrl || '';
+      if (fVer) fVer.value = storeAppConfig.version || '';
+      if (fEn) fEn.checked = storeAppConfig.enabled !== false;
+      if (fPrev) fPrev.src = cleanIcon || FALLBACK_ICON;
+    }
+
+    window.updateStoreAppIconPreview = (val) => {
+      const img = document.getElementById('saIconPreview');
+      if (img) img.src = normalizeImageUrl(val || '') || FALLBACK_ICON;
+    };
+
+    window.handleSaveStoreAppConfig = async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন এটি পরিবর্তন করতে পারবেন', 'error');
+      const btn = document.getElementById('saveStoreAppBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...'; }
+      try {
+        const dlUrl = sanitizeHttpUrl(document.getElementById('saDownloadUrl').value.trim());
+        if (!dlUrl) { showToast('সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন', 'error'); return; }
+        const payload = {
+          iconUrl: normalizeImageUrl(document.getElementById('saIconUrl').value.trim()),
+          title: document.getElementById('saTitle').value.trim() || 'BD App Store ইনস্টল করুন',
+          subtitle: document.getElementById('saSubtitle').value.trim() || 'আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি দ্রুত ব্যবহার করতে পারবেন।',
+          downloadUrl: dlUrl,
+          version: document.getElementById('saVersion').value.trim() || 'v1.0.0',
+          enabled: document.getElementById('saEnabled').checked,
+          updatedAt: serverTimestamp()
+        };
+        await setDoc(doc(db, 'store_config', 'official_app'), payload, { merge: true });
+        storeAppConfig = { ...storeAppConfig, ...payload };
+        applyStoreAppConfigUI();
+        showToast('স্টোর অ্যাপ ও ইনস্টল পপআপ আপডেট হয়েছে!', 'success');
+      } catch {
+        showToast('সেভ করতে সমস্যা হয়েছে', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'সেভ ও আপডেট করুন'; }
+      }
+    };
+
+    window.triggerPwaInstall = async () => {
+      const customDl = sanitizeHttpUrl(storeAppConfig.downloadUrl || '');
+      if (customDl) {
+        const a = document.createElement('a');
+        a.href = customDl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('অফিসিয়াল অ্যাপ ডাউনলোড শুরু হয়েছে!', 'success');
+        window.dismissPwaBanner();
+        return;
+      }
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+      else showToast('ব্রাউজার মেনু (⋮) থেকে "Add to Home Screen" চাপুন', 'info');
+      window.dismissPwaBanner();
+    };
+    window.dismissPwaBanner = (fromPopState = false) => { sessionStorage.setItem('bd_pwa_dismissed', '1'); const b = document.getElementById('pwaInstallBanner'); if (!b) return; b.classList.add('hidden'); b.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'pwaBanner') { try { window.history.back(); } catch {} } };
 
     // ==================== STORE BUTTONS & CARDS ====================
     function getDlButtonHTML(a) {
@@ -2509,7 +2611,6 @@
         if (changed) {
           localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions));
           renderMySubmissions();
-    refreshMySubmissionsStatus();
         }
       } catch {}
     }
@@ -2532,7 +2633,7 @@
     // ==================== ADMIN PANEL ====================
     window.switchAdminSubTab = (sub) => {
       adminSubTab = sub;
-      const map = { pending: ['adminTabBtnPending', 'adminSubPending'], upload: ['adminTabBtnUpload', 'adminSubUpload'], manage: ['adminTabBtnManage', 'adminSubManage'] };
+      const map = { pending: ['adminTabBtnPending', 'adminSubPending'], upload: ['adminTabBtnUpload', 'adminSubUpload'], manage: ['adminTabBtnManage', 'adminSubManage'], storeapp: ['adminTabBtnStoreApp', 'adminSubStoreApp'] };
       Object.entries(map).forEach(([key, [btnId, panelId]]) => {
         const active = key === sub;
         document.getElementById(btnId).className = `${active ? 'mode-seg-active' : 'mode-seg-inactive text-slate-300'} py-2.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1`;
@@ -2587,7 +2688,7 @@
         await setDoc(reviewRef, { uid: currentUser.uid, email: currentUser.email || '', userName: displayName, userPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || generateInitialAvatar(displayName), rating: selectedReviewStars, comment, createdAt: serverTimestamp() });
         await updateDoc(doc(db, 'apps', appId), { ratingSum: increment(selectedReviewStars), ratingCount: increment(1) });
         allApps = allApps.map(a => a.id === appId ? { ...a, ratingSum: Number(a.ratingSum || 0) + selectedReviewStars, ratingCount: Number(a.ratingCount || 0) + 1 } : a);
-        selectedReviewStars = 0; renderStore(true); if (activeTab === 'saved') renderSaved();
+        selectedReviewStars = 0; renderStore(true); if (activeTab === 'saved') renderSaved(); if (currentOpenModalId === appId) renderReviewsSection(appId);
         showToast('আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!', 'success');
       } catch { showToast('রিভিউ পোস্ট করতে সমস্যা হয়েছে', 'error'); }
       finally { if (btn) { btn.disabled = false; btn.textContent = 'রিভিউ পোস্ট করুন'; } }
@@ -2644,7 +2745,6 @@
       const rawShots = Array.isArray(a.screenshots) ? a.screenshots : (typeof a.screenshots === 'string' && a.screenshots.trim() ? a.screenshots.split(',').map(s => s.trim()).filter(Boolean) : []);
       const shotsHTML = rawShots.length ? `<div class="space-y-2"><div class="flex items-center justify-between"><h4 class="text-xs font-bold text-slate-400 uppercase">স্ক্রিনশট গ্যালারি (${rawShots.length})</h4><span class="text-[10px] text-slate-400">ট্যাপ করে ফুল-স্ক্রিন ও জুম করুন</span></div><div class="ps-shot-strip no-scrollbar">${rawShots.map((shot, idx) => `<button type="button" onclick="openScreenshotLightboxByIndex(${idx}, '${safeId}')" class="ps-shot-card shrink-0 relative w-[160px] h-[256px] rounded-2xl overflow-hidden border border-white/15 bg-slate-900/90 shadow-lg flex items-center justify-center"><img src="${escapeHTML(normalizeImageUrl(shot) || FALLBACK_ICON)}" loading="eager" onerror="this.onerror=null;this.src='${FALLBACK_ICON}';" class="w-full h-full object-cover" alt=""></button>`).join('')}</div></div>` : '';
 
-      
       const similarApps = allApps.filter(x => x.id !== a.id && x.category === a.category).slice(0, 4);
       const similarHTML = similarApps.length ? `
         <div class="space-y-2 pt-2 border-t border-white/10">
@@ -2667,375 +2767,559 @@
             <button type="button" onclick="closeAppModal()" class="p-2.5 rounded-xl border border-white/10 bg-slate-800/80 text-slate-300">✕</button>
           </div>
         </div>
-        <div class="grid grid-cols-4 gap-2 py-3 border-y border-white/10 text-center">
-          <div><div class="text-sm font-bold text-amber-400">${rInfo.count > 0 ? rInfo.avg + ' ★' : 'নতুন'}</div><div class="text-[10px] text-slate-400">${rInfo.count} রিভিউ</div></div>
-          <div><div class="text-sm font-bold">${escapeHTML(a.version)}</div><div class="text-[10px] text-slate-400">ভার্সন</div></div>
-          <div><div class="text-sm font-bold">${escapeHTML(a.size)}</div><div class="text-[10px] text-slate-400">সাইজ</div></div>
-          <div><div class="text-sm font-bold">${formatNumber(a.downloads || 0)}</div><div class="text-[10px] text-slate-400">ডাউনলোড</div></div>
-        </div>
         ${dlActionHTML}
-        
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="shareAppDirectLink('${safeId}')" class="py-2.5 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/25 text-xs font-bold">শেয়ার লিংক কপি</button>
-          <button type="button" onclick="reportBrokenApp('${safeId}')" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/25 text-xs font-bold">ব্রোকেন লিংক রিপোর্ট</button>
+        <button type="button" onclick="shareAppLink('${safeId}')" class="w-full py-2 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 text-xs font-bold">অ্যাপের লিংক শেয়ার করুন</button>
+        <div class="grid grid-cols-4 gap-2 text-center bg-slate-900/60 border border-white/10 rounded-2xl p-3">
+          <div><div class="text-xs font-bold">${escapeHTML(a.version)}</div><div class="text-[10px] text-slate-400">ভার্সন</div></div>
+          <div><div class="text-xs font-bold">${escapeHTML(a.size)}</div><div class="text-[10px] text-slate-400">সাইজ</div></div>
+          <div><div class="text-xs font-bold text-amber-400">${rInfo.count > 0 ? rInfo.avg + ' ★' : 'নতুন'}</div><div class="text-[10px] text-slate-400">${rInfo.count} রিভিউ</div></div>
+          <div><div class="text-xs font-bold">${formatNumber(a.downloads || 0)}</div><div class="text-[10px] text-slate-400">ডাউনলোড</div></div>
         </div>
-        <div class="bg-slate-900/60 border border-emerald-500/20 rounded-2xl p-3 flex items-center justify-between text-[11px]">
-          <span class="text-emerald-400 font-bold">✓ APK Security Summary</span>
-          <span class="text-slate-300 font-mono">${escapeHTML(a.version)} • ${escapeHTML(a.size)}</span>
-        </div>
-
         ${shotsHTML}
-        <div><h4 class="text-xs font-bold text-slate-400 uppercase mb-1.5">বিস্তারিত বিবরণ</h4><p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line ${!isDescriptionExpanded && shouldTruncate ? 'line-clamp-5' : ''}">${escapeHTML(rawDesc)}</p>${shouldTruncate ? `<button type="button" onclick="toggleAppDescription()" class="mt-2 text-xs font-bold text-blue-400">${isDescriptionExpanded ? 'কম দেখুন ↑' : 'আরও দেখুন ↓'}</button>` : ''}</div>
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold text-slate-400 uppercase">অ্যাপ সম্পর্কে</h4>
+          <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line break-words">${escapeHTML(shouldTruncate && !isDescriptionExpanded ? rawDesc.slice(0, 220).trim() + '...' : rawDesc)}</p>
+          ${shouldTruncate ? `<button type="button" onclick="toggleDescription()" class="text-xs font-bold text-blue-400">${isDescriptionExpanded ? 'সংক্ষেপ করুন ▲' : 'আরও পড়ুন ▼'}</button>` : ''}
+        </div>
+        <button type="button" onclick="openReportAppModal('${safeId}')" class="w-full py-2.5 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/25 text-xs font-bold">রিপোর্ট করুন (লিংক নষ্ট / সমস্যা)</button>
         ${similarHTML}
-        <div class="space-y-3 pt-3 border-t border-white/10"><h4 class="text-xs font-bold text-slate-400 uppercase">ইউজার রিভিউ ও কমেন্ট (${rInfo.count})</h4><div id="appReviewFormWrapper"></div><div id="appReviewsContainer" class="space-y-2.5"></div></div>`;
+        <div class="space-y-3 pt-2 border-t border-white/10">
+          <div class="flex items-center justify-between"><h4 class="text-xs font-bold text-slate-400 uppercase">রিভিউ ও মতামত</h4><span class="text-[11px] font-bold text-amber-400">${rInfo.count > 0 ? rInfo.avg + ' ★ (' + rInfo.count + ')' : 'নতুন'}</span></div>
+          <div id="appReviewFormWrapper"></div>
+          <div id="appReviewsContainer" class="space-y-2.5"></div>
+        </div>`;
 
-      const modal = document.getElementById('appDetailModal');
+      const modal = document.getElementById('appDetailModal'), backdrop = document.getElementById('modalBackdrop'), panel = document.getElementById('modalPanel');
       modal.classList.remove('hidden');
-      requestAnimationFrame(() => { document.getElementById('modalBackdrop').classList.remove('opacity-0'); document.getElementById('modalPanel').classList.remove('translate-y-full'); });
-      if (isNewOpen) subscribeAppReviews(id); else renderReviewsSection(id);
       syncBodyScrollLock();
+      if (isNewOpen) {
+        requestAnimationFrame(() => { backdrop.classList.remove('opacity-0'); panel.classList.remove('translate-y-full'); });
+        subscribeAppReviews(a.id);
+      } else renderReviewsSection(a.id);
     };
 
-    window.toggleAppDescription = () => { isDescriptionExpanded = !isDescriptionExpanded; if (currentOpenModalId) window.openAppModal(currentOpenModalId, true); };
     window.closeAppModal = (fromPopState = false) => {
-      currentOpenModalId = null; isDescriptionExpanded = false; selectedReviewStars = 0;
+      const modal = document.getElementById('appDetailModal'), backdrop = document.getElementById('modalBackdrop'), panel = document.getElementById('modalPanel');
       if (activeReviewsUnsub) { activeReviewsUnsub(); activeReviewsUnsub = null; }
-      const modal = document.getElementById('appDetailModal');
-      if (!modal) return;
-      document.getElementById('modalBackdrop').classList.add('opacity-0'); document.getElementById('modalPanel').classList.add('translate-y-full');
-      setTimeout(() => modal.classList.add('hidden'), 280);
-      if (!fromPopState && window.history.state?.modal === 'appDetail') { try { window.history.back(); } catch {} }
+      backdrop.classList.add('opacity-0'); panel.classList.add('translate-y-full');
+      currentOpenModalId = null;
       syncBodyScrollLock();
+      setTimeout(() => { modal.classList.add('hidden'); syncBodyScrollLock(); }, 280);
+      if (!fromPopState && window.history.state?.modal === 'appDetail') { try { window.history.back(); } catch {} }
     };
 
-    // ==================== LIGHTBOX & ZOOM ====================
-    function applyLightboxZoomTransform(animate = true) {
-      const img = document.getElementById('lightboxTrack')?.querySelector(`.lightbox-slide[data-idx="${lightboxIndex}"] .lightbox-zoom-img`);
-      const zoomed = lightboxZoom > 1;
-      document.querySelectorAll('.lightbox-zoom-img').forEach(el => { if (el !== img) { el.style.transform = 'translate3d(0px,0px,0px) scale(1)'; el.classList.remove('is-zoomed'); } });
-      if (img) { img.style.transition = animate ? 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)' : 'none'; img.style.transform = `translate3d(${lightboxPanX}px,${lightboxPanY}px,0px) scale(${lightboxZoom})`; img.classList.toggle('is-zoomed', zoomed); }
-      document.getElementById('lightboxZoomLabel').textContent = zoomed ? 'রিসেট' : 'জুম ইন';
-      document.getElementById('lightboxPrevBtn')?.classList.toggle('hidden', lightboxShots.length <= 1 || zoomed);
-      document.getElementById('lightboxNextBtn')?.classList.toggle('hidden', lightboxShots.length <= 1 || zoomed);
+    window.toggleDescription = () => { isDescriptionExpanded = !isDescriptionExpanded; if (currentOpenModalId) window.openAppModal(currentOpenModalId, true); };
+
+    // ==================== LIGHTBOX ====================
+    function renderLightboxTrack() { const track = document.getElementById('lightboxTrack'); if (!track) return; track.innerHTML = lightboxShots.map((url, idx) => `<div class="lightbox-slide"><img src="${escapeHTML(url)}" data-lb-idx="${idx}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}';" class="lightbox-zoom-img" draggable="false" alt=""></div>`).join(''); }
+    function updateLightboxUI(animateTrack = true) {
+      const track = document.getElementById('lightboxTrack'), total = lightboxShots.length;
+      if (track) { track.style.transition = animateTrack ? 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)' : 'none'; track.style.transform = `translate3d(-${lightboxIndex * 100}%, 0, 0)`; }
+      document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${total}`;
+      document.getElementById('lightboxAppTitle').textContent = lightboxAppName || 'অ্যাপ প্রিভিউ গ্যালারি';
+      const multi = total > 1;
+      document.getElementById('lightboxPrevBtn').classList.toggle('hidden', !multi); document.getElementById('lightboxNextBtn').classList.toggle('hidden', !multi);
+      document.getElementById('lightboxThumbs').innerHTML = multi ? lightboxShots.map((url, i) => `<button type="button" onclick="jumpLightboxSlide(${i})" class="lightbox-thumb ${i === lightboxIndex ? 'active' : ''}"><img src="${escapeHTML(url)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}';" class="w-full h-full object-cover" alt=""></button>`).join('') : '';
+      document.getElementById('lightboxDots').innerHTML = multi ? lightboxShots.map((_, i) => `<button type="button" onclick="jumpLightboxSlide(${i})" class="h-1.5 rounded-full transition-all ${i === lightboxIndex ? 'w-5 bg-blue-500' : 'w-1.5 bg-white/35'}"></button>`).join('') : '';
+      applyLightboxZoomTransform();
     }
-    function resetLightboxZoom(animate = false) { lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; applyLightboxZoomTransform(animate); }
-    window.toggleLightboxZoom = () => { if (lightboxZoom > 1) resetLightboxZoom(true); else { lightboxZoom = 2.3; lightboxPanX = 0; lightboxPanY = 0; applyLightboxZoomTransform(true); } };
-
-    function updateLightboxPosition(animate = true) {
-      if (!lightboxShots.length) return;
-      lightboxIndex = ((lightboxIndex % lightboxShots.length) + lightboxShots.length) % lightboxShots.length;
-      const track = document.getElementById('lightboxTrack');
-      track.style.transition = animate ? 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-      track.style.transform = `translate3d(-${lightboxIndex * 100}%,0,0)`;
-      document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${lightboxShots.length}`;
-      document.querySelectorAll('#lightboxThumbs .lightbox-thumb').forEach((b, i) => b.classList.toggle('active', i === lightboxIndex));
-      const dots = document.getElementById('lightboxDots');
-      if (dots) dots.innerHTML = lightboxShots.map((_, i) => `<span class="h-1.5 rounded-full transition-all ${i === lightboxIndex ? 'w-4 bg-blue-400' : 'w-1.5 bg-white/30'}"></span>`).join('');
+    function applyLightboxZoomTransform() {
+      const isZoomed = lightboxZoom > 1.05;
+      document.querySelectorAll('.lightbox-zoom-img').forEach((img, idx) => {
+        if (idx === lightboxIndex) { img.style.transform = `translate3d(${lightboxPanX}px, ${lightboxPanY}px, 0) scale(${lightboxZoom})`; img.classList.toggle('is-zoomed', isZoomed); }
+        else { img.style.transform = 'translate3d(0,0,0) scale(1)'; img.classList.remove('is-zoomed'); }
+      });
+      document.getElementById('lightboxZoomLabel').textContent = isZoomed ? 'রিসেট' : 'জুম ইন';
+      document.getElementById('lightboxZoomIconPath').setAttribute('d', isZoomed ? 'M8 11h6' : 'M11 8v6M8 11h6');
     }
-
-    window.prevLightboxSlide = () => { resetLightboxZoom(false); lightboxIndex -= 1; updateLightboxPosition(true); };
-    window.nextLightboxSlide = () => { resetLightboxZoom(false); lightboxIndex += 1; updateLightboxPosition(true); };
-
+    window.toggleLightboxZoom = () => { if (lightboxZoom > 1.05) { lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; } else { lightboxZoom = 2.15; lightboxPanX = 0; lightboxPanY = 0; } applyLightboxZoomTransform(); };
+    window.jumpLightboxSlide = (i) => { if (!lightboxShots.length) return; lightboxIndex = ((i % lightboxShots.length) + lightboxShots.length) % lightboxShots.length; lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; updateLightboxUI(true); };
+    window.prevLightboxSlide = () => window.jumpLightboxSlide(lightboxIndex - 1);
+    window.nextLightboxSlide = () => window.jumpLightboxSlide(lightboxIndex + 1);
     window.openScreenshotLightboxByIndex = (idx, encodedId) => {
       const a = allApps.find(x => x.id === decodeURIComponent(encodedId));
-      if (!a) return;
-      const rawShots = Array.isArray(a.screenshots) ? a.screenshots : [];
-      lightboxShots = rawShots.map(normalizeImageUrl).filter(Boolean);
-      if (!lightboxShots.length) return;
-      lightboxAppName = a.name || 'অ্যাপ প্রিভিউ'; lightboxIndex = idx;
-      document.getElementById('lightboxAppTitle').textContent = lightboxAppName;
-      document.getElementById('lightboxTrack').innerHTML = lightboxShots.map((url, i) => `<div class="lightbox-slide" data-idx="${i}"><img src="${escapeHTML(url)}" onclick="toggleLightboxZoom()" onerror="this.onerror=null;this.src='${FALLBACK_ICON}'" class="lightbox-zoom-img select-none" alt="" draggable="false"></div>`).join('');
-      document.getElementById('lightboxThumbs').innerHTML = lightboxShots.length > 1 ? lightboxShots.map((url, i) => `<button type="button" onclick="lightboxIndex=${i};resetLightboxZoom(false);updateLightboxPosition(true)" class="lightbox-thumb ${i === lightboxIndex ? 'active' : ''}"><img src="${escapeHTML(url)}" class="w-full h-full object-cover" alt=""></button>`).join('') : '';
-      resetLightboxZoom(false); updateLightboxPosition(false);
-      const box = document.getElementById('screenshotLightbox'); box.classList.remove('hidden'); box.classList.add('flex');
-      pushNavState({ modal: 'lightbox' });
+      const rawShots = Array.isArray(a?.screenshots) ? a.screenshots : (typeof a?.screenshots === 'string' && a.screenshots.trim() ? a.screenshots.split(',').map(s => s.trim()).filter(Boolean) : []);
+      if (!rawShots.length) return;
+      lightboxShots = rawShots.map(s => normalizeImageUrl(s) || FALLBACK_ICON); lightboxIndex = Math.max(0, Math.min(idx, lightboxShots.length - 1)); lightboxAppName = a?.name || 'অ্যাপ প্রিভিউ গ্যালারি'; lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0;
+      renderLightboxTrack(); const lb = document.getElementById('screenshotLightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); updateLightboxUI(false); syncBodyScrollLock(); pushNavState({ modal: 'lightbox' });
     };
+    window.closeScreenshotLightbox = (fromPopState = false) => { const lb = document.getElementById('screenshotLightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'lightbox') { try { window.history.back(); } catch {} } };
 
-    window.closeScreenshotLightbox = (fromPopState = false) => {
-      resetLightboxZoom(false);
-      const box = document.getElementById('screenshotLightbox');
-      if (!box) return;
-      box.classList.add('hidden'); box.classList.remove('flex');
-      if (!fromPopState && window.history.state?.modal === 'lightbox') { try { window.history.back(); } catch {} }
-    };
-
-    // ==================== GUIDE MODAL ====================
-    function updateGuideProgressUI() {
-      const done = Object.values(guideChecks).filter(Boolean).length, pct = Math.round((done / 6) * 100);
-      document.getElementById('guideChecklistBadge').textContent = `${done} / 6 Ready`;
-      document.getElementById('guideProgressPct').textContent = `${pct}%`;
-      document.getElementById('guideProgressBar').style.width = `${pct}%`;
-      document.querySelectorAll('.guide-check').forEach((chk, i) => { chk.checked = !!guideChecks[i + 1]; });
-    }
-    window.toggleGuideCheck = (n, checked) => { guideChecks[n] = !!checked; localStorage.setItem('bd_guide_checks', JSON.stringify(guideChecks)); updateGuideProgressUI(); };
-    window.filterUploadGuide = (cat) => {
-      document.querySelectorAll('.guide-pill').forEach(b => b.classList.toggle('guide-pill-active', b.dataset.guideFilter === cat));
-      document.querySelectorAll('#uploadGuideModal details[data-guide-cat]').forEach(el => el.classList.toggle('hidden', cat !== 'all' && el.dataset.guideCat !== cat));
-    };
-    window.copyGuideSample = (text, label) => { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); showToast(`${label} কপি হয়েছে: ${text}`, 'success'); };
-    window.quickSwitchUploadMode = (mode) => { window.toggleSubmitMode(mode); window.closeUploadGuideModal(); document.getElementById('publicSubmitForm')?.scrollIntoView({ behavior: 'smooth' }); };
-    window.openUploadGuideModal = () => { updateGuideProgressUI(); const m = document.getElementById('uploadGuideModal'); m.classList.remove('hidden'); requestAnimationFrame(() => { document.getElementById('uploadGuideBackdrop').classList.remove('opacity-0'); document.getElementById('uploadGuidePanel').classList.remove('translate-y-full'); }); pushNavState({ modal: 'uploadGuide' }); };
-    window.closeUploadGuideModal = (fromPopState = false) => { const m = document.getElementById('uploadGuideModal'); if (!m || m.classList.contains('hidden')) return; document.getElementById('uploadGuideBackdrop').classList.add('opacity-0'); document.getElementById('uploadGuidePanel').classList.add('translate-y-full'); setTimeout(() => m.classList.add('hidden'), 280); if (!fromPopState && window.history.state?.modal === 'uploadGuide') { try { window.history.back(); } catch {} } };
-    window.scrollToPublishForm = () => { window.closeUploadGuideModal(); setTimeout(() => document.getElementById('publicSubmitForm')?.scrollIntoView({ behavior: 'smooth' }), 220); };
-
-    // ==================== DOWNLOAD WITH GUARD ====================
-    window.downloadApp = async (encodedId) => {
+    // ==================== DOWNLOAD ENGINE (WITH LOGIN GUARD) ====================
+    window.downloadApp = (encodedId) => {
       const id = decodeURIComponent(encodedId);
       const a = allApps.find(x => x.id === id);
       if (!a) return;
-      if (!currentUser) { openInstallLoginModal(a); return; }
-      const status = getAppInstallStatus(a);
-      if (status === 'installed_latest') { showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info'); return; }
-      const dlUrl = sanitizeHttpUrl(a.downloadUrl || '');
-      if (!dlUrl) { showToast('ডাউনলোড লিংক পাওয়া যায়নি', 'error'); return; }
+
+      if (!currentUser) {
+        openInstallLoginModal(a);
+        return;
+      }
+
+      if (getAppInstallStatus(a) === 'installed_latest') {
+        showToast('এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!', 'info');
+        return;
+      }
       if (dlStates[id]) return;
 
       const totalMB = parseSizeMB(a.size);
       dlStates[id] = { phase: 'downloading', pct: 0, doneMB: 0, totalMB };
-      renderStore(true); if (activeTab === 'saved') renderSaved(); if (currentOpenModalId === id) window.openAppModal(id, true);
-      try { await updateDoc(doc(db, 'apps', id), { downloads: increment(1) }); allApps = allApps.map(x => x.id === id ? { ...x, downloads: (x.downloads || 0) + 1 } : x); } catch {}
+      renderStore(true);
 
-      const timer = setInterval(() => {
-        const cur = dlStates[id]; if (!cur) return clearInterval(timer);
-        cur.pct += Math.random() * 14 + 9;
-        if (cur.pct >= 100) {
-          cur.pct = 100; cur.doneMB = totalMB; cur.phase = 'installing'; clearInterval(timer);
-          renderStore(true); if (currentOpenModalId === id) window.openAppModal(id, true);
-          setTimeout(() => {
-            dlStates[id] = { phase: 'done', pct: 100, doneMB: totalMB, totalMB };
+      let pct = 0;
+      const timer = setInterval(async () => {
+        pct += Math.random() * 14 + 8;
+        if (pct >= 100) {
+          clearInterval(timer);
+          dlStates[id] = { phase: 'installing', pct: 100, doneMB: totalMB, totalMB };
+          renderStore(true);
+          if (currentOpenModalId === id) window.openAppModal(id, true);
+
+          setTimeout(async () => {
             if (!installedIds.includes(id)) installedIds.push(id);
             installedVersions[id] = String(a.version || 'installed').trim();
             persistInstallState();
-            downloadHistory.unshift({ id, name: a.name, version: a.version, time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) });
-            downloadHistory = downloadHistory.slice(0, 20);
+            downloadHistory = [{ id: a.id, name: a.name, version: a.version, time: new Date().toLocaleDateString('bn-BD') }, ...downloadHistory.filter(x => x.id !== a.id)].slice(0, 15);
             localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory));
-            renderStore(true); if (activeTab === 'saved') renderSaved(); renderProfile(); if (currentOpenModalId === id) window.openAppModal(id, true);
-            const link = document.createElement('a'); link.href = dlUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; document.body.appendChild(link); link.click(); link.remove();
-            showToast(status === 'update_available' ? `"${a.name}" আপডেট ও ইনস্টল সম্পন্ন!` : `"${a.name}" ডাউনলোড ও ইনস্টল সম্পন্ন!`, 'success');
+            delete dlStates[id];
+            renderStore(true); renderProfile();
+            if (currentOpenModalId === id) window.openAppModal(id, true);
+            showToast(`"${a.name}" ডাউনলোড ও ইনস্টল শুরু হয়েছে!`, 'success');
+            try { await updateDoc(doc(db, 'apps', id), { downloads: increment(1) }); } catch {}
+            const safeUrl = sanitizeHttpUrl(a.downloadUrl);
+            if (safeUrl) { const link = document.createElement('a'); link.href = safeUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; document.body.appendChild(link); link.click(); link.remove(); }
           }, 900);
-        } else { cur.doneMB = (cur.pct / 100) * totalMB; renderStore(true); if (currentOpenModalId === id) window.openAppModal(id, true); }
-      }, 220);
+        } else {
+          dlStates[id] = { phase: 'downloading', pct, doneMB: (totalMB * pct) / 100, totalMB };
+          renderStore();
+        }
+      }, 240);
     };
 
-    // ==================== PAYMENT, SUBMIT, AUTH, CRUD, NAV ====================
-    window.selectPayMethod = (m) => { selectedPayMethod = m; document.querySelectorAll('.pay-method-btn').forEach(b => { const active = b.dataset.pay === m; b.className = `pay-method-btn py-2.5 rounded-2xl text-xs font-bold border transition flex items-center justify-center gap-1.5 ${active ? 'border-pink-500/70 bg-pink-500/20 text-pink-300' : 'border-white/10 bg-slate-800/60 text-slate-300'}`; }); document.getElementById('payMethodLabel').textContent = `${m} পার্সোনাল (Send Money • ৳${PAYMENT_CONFIG.fee.toLocaleString()})`; document.getElementById('payNumberDisplay').textContent = maskPhoneNumber(PAYMENT_CONFIG.numbers[m] || ''); };
-    window.copyPayNumber = () => { const ta = document.createElement('textarea'); ta.value = PAYMENT_CONFIG.numbers[selectedPayMethod] || ''; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); showToast(`${selectedPayMethod} পূর্ণ নম্বর কপি হয়েছে`, 'success'); };
-    window.toggleSubmitMode = (mode) => { document.getElementById('sMode').value = mode; const isAssisted = mode === 'assisted'; document.getElementById('selfUploadFields').classList.toggle('hidden', isAssisted); ['sName', 'sVersion', 'sSize', 'sIcon', 'sDownloadUrl'].forEach(id => { const el = document.getElementById(id); if (el) el.required = !isAssisted; }); };
+    // ==================== NAVIGATION, THEME & PAYMENT ====================
+    window.switchTab = (tab, fromPopState = false) => {
+      if (tab === 'admin' && !isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন এই পেজ দেখতে পারবেন', 'error');
+      const changed = tab !== activeTab; activeTab = tab;
+      ['store','saved','submit','profile','admin'].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.toggle('text-blue-500', btn.dataset.tab === tab); btn.classList.toggle('text-slate-400', btn.dataset.tab !== tab); });
+      document.getElementById('categoryChipsBar').classList.toggle('hidden', tab !== 'store');
+      document.querySelector('main').classList.toggle('pt-[132px]', tab === 'store'); document.querySelector('main').classList.toggle('pt-[86px]', tab !== 'store');
+      if (tab === 'saved') renderSaved(); if (tab === 'profile') renderProfile(); if (tab === 'submit') { renderMySubmissions(); refreshMySubmissionsStatus(); } if (tab === 'admin') renderAdminDashboard();
+      if (changed && !fromPopState) pushNavState({ tab });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('light', mode === 'light');
+      document.documentElement.classList.toggle('dark', mode !== 'light');
+      localStorage.setItem('bd_theme', mode);
+      const tLbl = document.getElementById('proModalThemeLabel');
+      if (tLbl) tLbl.textContent = mode === 'light' ? 'লাইট মোড' : 'ডার্ক মোড';
+    }
+    window.toggleTheme = () => {
+      const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+      applyTheme(next);
+      showToast(next === 'light' ? 'লাইট মোড চালু হয়েছে' : 'ডার্ক মোড চালু হয়েছে', 'info');
+    };
+    window.selectCategoryByIndex = (i) => { selectedCategory = CATEGORIES[i] || 'সব'; renderCategoryChips(); renderStore(true); };
+    window.handleSearch = (v) => { searchQuery = v.trim(); document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery); renderStore(true); };
+    window.clearSearch = () => { document.getElementById('searchInput').value = ''; window.handleSearch(''); };
+    window.toggleSave = (encId) => { const id = decodeURIComponent(encId); savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id]; localStorage.setItem('bd_app_store_saved_ids', JSON.stringify(savedIds)); if (currentOpenModalId === id) window.openAppModal(id, true); if (activeTab === 'saved') renderSaved(); renderProfile(); };
+    window.clearDownloadHistory = () => { downloadHistory = []; localStorage.setItem('bd_app_store_dl_history', '[]'); renderProfile(); showToast('ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে', 'info'); };
+    window.shareStore = async () => { if (navigator.share) { try { await navigator.share({ title: 'BD App Store', url: window.location.href }); return; } catch {} } await navigator.clipboard?.writeText(window.location.href); showToast('স্টোর লিংক কপি হয়েছে!', 'success'); };
+    window.copyUserUid = async () => { if (currentUser?.uid) { await navigator.clipboard?.writeText(currentUser.uid); showToast('UID কপি হয়েছে!', 'success'); } };
+
+    // ==================== GUIDE MODAL & CHECKLIST ====================
+    function updateGuideProgressUI() {
+      const total = 6;
+      let done = 0;
+      document.querySelectorAll('.guide-check').forEach((cb, idx) => {
+        const checked = !!guideChecks[idx + 1];
+        cb.checked = checked;
+        if (checked) done++;
+      });
+      const pct = Math.round((done / total) * 100);
+      const badge = document.getElementById('guideChecklistBadge');
+      const pctEl = document.getElementById('guideProgressPct');
+      const bar = document.getElementById('guideProgressBar');
+      if (badge) badge.textContent = `${done} / ${total} Ready`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    window.toggleGuideCheck = (stepNum, isChecked) => {
+      guideChecks[stepNum] = !!isChecked;
+      localStorage.setItem('bd_guide_checks', JSON.stringify(guideChecks));
+      updateGuideProgressUI();
+      if (Object.values(guideChecks).filter(Boolean).length === 6) {
+        showToast('চমৎকার! আপনার সব ধাপ প্রস্তুত—এখন অ্যাপ সাবমিট করুন।', 'success');
+      }
+    };
+
+    window.filterUploadGuide = (cat) => {
+      document.querySelectorAll('.guide-pill').forEach(btn => {
+        const active = btn.dataset.guideFilter === cat;
+        btn.classList.toggle('guide-pill-active', active);
+        btn.classList.toggle('bg-slate-800/70', !active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+      document.querySelectorAll('#uploadGuidePanel details[data-guide-cat]').forEach(d => {
+        d.classList.toggle('hidden', cat !== 'all' && d.dataset.guideCat !== cat);
+      });
+    };
+
+    window.copyGuideSample = async (txt, label) => {
+      try { await navigator.clipboard?.writeText(txt); showToast(`${label} কপি হয়েছে!`, 'success'); }
+      catch { showToast('কপি করা যায়নি', 'error'); }
+    };
+
+    window.quickSwitchUploadMode = (mode) => {
+      window.closeUploadGuideModal();
+      window.toggleSubmitMode(mode);
+      setTimeout(() => {
+        document.getElementById('publicSubmitForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 280);
+    };
+
+    window.openUploadGuideModal = () => {
+      updateGuideProgressUI();
+      const modal = document.getElementById('uploadGuideModal');
+      const backdrop = document.getElementById('uploadGuideBackdrop');
+      const panel = document.getElementById('uploadGuidePanel');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      syncBodyScrollLock();
+      requestAnimationFrame(() => { backdrop?.classList.remove('opacity-0'); panel?.classList.remove('translate-y-full'); });
+      pushNavState({ modal: 'uploadGuide' });
+    };
+
+    window.closeUploadGuideModal = (fromPopState = false) => {
+      const modal = document.getElementById('uploadGuideModal');
+      const backdrop = document.getElementById('uploadGuideBackdrop');
+      const panel = document.getElementById('uploadGuidePanel');
+      if (!modal) return;
+      backdrop?.classList.add('opacity-0');
+      panel?.classList.add('translate-y-full');
+      syncBodyScrollLock();
+      setTimeout(() => { modal.classList.add('hidden'); syncBodyScrollLock(); }, 280);
+      if (!fromPopState && window.history.state?.modal === 'uploadGuide') { try { window.history.back(); } catch {} }
+    };
+
+    window.scrollToPublishForm = () => {
+      window.closeUploadGuideModal();
+      setTimeout(() => {
+        document.getElementById('publicSubmitForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 260);
+    };
+
+    // ==================== PAYMENT & SUBMIT ====================
+    window.selectPayMethod = (m) => {
+      selectedPayMethod = m;
+      const styles = { bKash: 'border-pink-500/60 bg-pink-500/15 text-pink-400', Nagad: 'border-orange-500/60 bg-orange-500/15 text-orange-400', Rocket: 'border-purple-500/60 bg-purple-500/15 text-purple-400' };
+      const dots = { bKash: 'bg-pink-500', Nagad: 'bg-orange-500', Rocket: 'bg-purple-500' };
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        const pay = btn.dataset.pay, active = pay === m;
+        btn.className = `pay-method-btn py-2.5 rounded-2xl text-xs font-bold border transition flex items-center justify-center gap-1.5 ${active ? styles[pay] : 'border-white/10 bg-slate-800/60 text-slate-300'}`;
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full ${dots[pay]}"></span> ${pay === 'bKash' ? 'বিকাশ' : pay === 'Nagad' ? 'নগদ' : 'রকেট'}`;
+      });
+      document.getElementById('payMethodLabel').textContent = `${m} পার্সোনাল (Send Money • ৳${PAYMENT_CONFIG.fee.toLocaleString()})`;
+      document.getElementById('payNumberDisplay').textContent = maskPhoneNumber(PAYMENT_CONFIG.numbers[m]);
+    };
+
+    window.copyPayNumber = async () => {
+      const fullNum = PAYMENT_CONFIG.numbers[selectedPayMethod];
+      const lbl = document.getElementById('copyPayBtnLabel');
+      try {
+        await navigator.clipboard?.writeText(fullNum);
+        showToast(`${selectedPayMethod} পূর্ণ নম্বর কপি হয়েছে!`, 'success');
+        if (lbl) { lbl.textContent = 'কপি হয়েছে ✓'; setTimeout(() => { lbl.textContent = 'কপি নম্বর'; }, 1800); }
+      } catch {
+        showToast('নম্বর কপি করা যায়নি—আবার চেষ্টা করুন', 'error');
+      }
+    };
+
+    window.toggleSubmitMode = (mode) => {
+      document.getElementById('sMode').value = mode;
+      const isSelf = mode === 'self';
+      document.getElementById('modeBtnSelf').className = `${isSelf ? 'mode-seg-active' : 'mode-seg-inactive text-slate-300'} py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5`;
+      document.getElementById('modeBtnAssisted').className = `${!isSelf ? 'mode-seg-active' : 'mode-seg-inactive text-slate-300'} py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5`;
+      document.getElementById('selfUploadFields').classList.toggle('hidden', !isSelf);
+      ['sName','sCategory','sVersion','sSize','sIcon','sDownloadUrl'].forEach(id => { const el = document.getElementById(id); if (el) el.required = isSelf; });
+    };
 
     window.handlePublicSubmit = async (e) => {
-      e.preventDefault(); const btn = document.getElementById('submitPublicBtn'); btn.disabled = true; btn.textContent = 'সাবমিট হচ্ছে...';
+      e.preventDefault();
+      const mode = document.getElementById('sMode').value;
+      const btn = document.getElementById('submitPublicBtn'); btn.disabled = true; btn.textContent = 'সাবমিট হচ্ছে...';
       try {
-        const mode = document.getElementById('sMode').value, trxId = document.getElementById('sTrxId').value.trim().toUpperCase(), sender = document.getElementById('sSender').value.trim(), devName = document.getElementById('sDevName').value.trim(), desc = document.getElementById('sDesc').value.trim();
-        if (!(await getDocs(query(collection(db, 'app_submissions'), where('trxId', '==', trxId)))).empty) { showToast('এই Transaction ID দিয়ে ইতিমধ্যে সাবমিট করা হয়েছে!', 'error'); return; }
-        const payload = { mode, amount: PAYMENT_CONFIG.fee, originalFee: PAYMENT_CONFIG.originalFee, payMethod: selectedPayMethod, sender, trxId, devName, name: mode === 'assisted' ? `${devName} (অ্যাডমিন সহায়তা)` : document.getElementById('sName').value.trim(), category: mode === 'assisted' ? 'টুলস' : document.getElementById('sCategory').value, version: mode === 'assisted' ? 'v1.0.0' : document.getElementById('sVersion').value.trim(), size: mode === 'assisted' ? 'APK' : document.getElementById('sSize').value.trim(), icon: mode === 'assisted' ? FALLBACK_ICON : normalizeImageUrl(document.getElementById('sIcon').value.trim()), downloadUrl: mode === 'assisted' ? '' : sanitizeHttpUrl(document.getElementById('sDownloadUrl').value.trim()), screenshots: mode === 'assisted' ? [] : document.getElementById('sScreenshots').value.split(',').map(s => normalizeImageUrl(s.trim())).filter(Boolean), description: desc, status: 'pending', submittedByUid: currentUser?.uid || null, createdAt: serverTimestamp() };
-        await addDoc(collection(db, 'app_submissions'), payload);
-        mySubmissions.unshift({ name: payload.name, trxId, time: new Date().toLocaleDateString('bn-BD') }); mySubmissions = mySubmissions.slice(0, 10); localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions));
-        renderMySubmissions(); document.getElementById('publicSubmitForm').reset(); window.toggleSubmitMode('self'); showToast('পেমেন্ট ও অ্যাপ তথ্য জমা হয়েছে!', 'success');
+        const trxId = document.getElementById('sTrxId').value.trim().toUpperCase();
+        const dup = await getDocs(query(collection(db, 'app_submissions'), where('trxId', '==', trxId)));
+        if (!dup.empty) { showToast('এই TrxID টি ইতিমধ্যেই ব্যবহার করা হয়েছে!', 'error'); return; }
+        const name = mode === 'self' ? document.getElementById('sName').value.trim() : `অ্যাডমিন সহায়তা (${document.getElementById('sDevName').value.trim()})`;
+        await addDoc(collection(db, 'app_submissions'), {
+          mode, devName: document.getElementById('sDevName').value.trim(), payMethod: selectedPayMethod, amount: PAYMENT_CONFIG.fee,
+          sender: document.getElementById('sSender').value.trim(), trxId, name,
+          category: mode === 'self' ? document.getElementById('sCategory').value : 'টুলস',
+          version: mode === 'self' ? document.getElementById('sVersion').value.trim() : 'v1.0.0',
+          size: mode === 'self' ? document.getElementById('sSize').value.trim() : 'TBD',
+          icon: mode === 'self' ? document.getElementById('sIcon').value.trim() : '',
+          downloadUrl: mode === 'self' ? sanitizeHttpUrl(document.getElementById('sDownloadUrl').value.trim()) : '',
+          screenshots: mode === 'self' ? document.getElementById('sScreenshots').value.split(',').map(s => s.trim()).filter(Boolean) : [],
+          description: document.getElementById('sDesc').value.trim(), status: 'pending', createdAt: serverTimestamp()
+        });
+        mySubmissions = [{ name, trxId, status: 'pending', time: new Date().toLocaleDateString('bn-BD') }, ...mySubmissions].slice(0, 10);
+        localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions)); renderMySubmissions();
+        document.getElementById('publicSubmitForm').reset(); window.toggleSubmitMode('self');
+        showToast('সাবমিশন সফল! অ্যাডমিন যাচাই করে লাইভ করবেন।', 'success');
       } catch { showToast('সাবমিট করতে সমস্যা হয়েছে', 'error'); }
       finally { btn.disabled = false; btn.innerHTML = `<span class="text-white/60 line-through text-xs font-mono">৳5,000</span><span class="text-sm font-extrabold font-mono">৳2,000</span><span class="text-xs sm:text-sm">পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন</span>`; }
     };
 
-    window.handleGoogleLogin = async () => { try { await signInWithPopup(auth, googleProvider); showToast('Google দিয়ে সফলভাবে লগইন হয়েছে!', 'success'); } catch { showToast('Google লগইন ব্যর্থ হয়েছে', 'error'); } };
-    window.openLogoutConfirmModal = () => { const m = document.getElementById('logoutConfirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); pushNavState({ modal: 'logoutConfirm' }); };
-    window.closeLogoutConfirmModal = (fromPopState = false) => { const m = document.getElementById('logoutConfirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); if (!fromPopState && window.history.state?.modal === 'logoutConfirm') { try { window.history.back(); } catch {} } };
-    window.confirmLogout = async () => { window.closeLogoutConfirmModal(true); await signOut(auth); showToast('লগআউট সম্পন্ন হয়েছে', 'info'); };
-    window.openEditProfileModal = () => { if (!currentUser) return; document.getElementById('editProfName').value = currentUser.displayName || ''; document.getElementById('editProfPhoto').value = currentUser.photoURL || ''; const m = document.getElementById('editProfileModal'); m.classList.remove('hidden'); m.classList.add('flex'); pushNavState({ modal: 'editProfile' }); };
-    window.closeEditProfileModal = (fromPopState = false) => { const m = document.getElementById('editProfileModal'); m.classList.add('hidden'); m.classList.remove('flex'); if (!fromPopState && window.history.state?.modal === 'editProfile') { try { window.history.back(); } catch {} } };
-    window.saveProfileDetails = async (e) => { e.preventDefault(); if (!currentUser) return; try { await updateProfile(currentUser, { displayName: document.getElementById('editProfName').value.trim(), photoURL: sanitizeHttpUrl(document.getElementById('editProfPhoto').value.trim()) || currentUser.photoURL || '' }); renderProfile(); window.closeEditProfileModal(); showToast('প্রোফাইল আপডেট হয়েছে!', 'success'); } catch { showToast('আপডেট ব্যর্থ হয়েছে', 'error'); } };
-    window.copyUserUid = () => { if (!currentUser?.uid) return; const ta = document.createElement('textarea'); ta.value = currentUser.uid; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); showToast('UID কপি হয়েছে', 'success'); };
-    window.clearDownloadHistory = () => { downloadHistory = []; localStorage.removeItem('bd_app_store_dl_history'); renderProfile(); showToast('হিস্ট্রি মুছে ফেলা হয়েছে', 'info'); };
-    window.clearAllSaved = () => { savedIds = []; localStorage.removeItem('bd_app_store_saved_ids'); renderSaved(); renderProfile(); showToast('সেভড অ্যাপস ক্লিয়ার হয়েছে', 'info'); };
-    window.shareStore = () => { if (navigator.share) navigator.share({ title: 'BD App Store', url: location.href }).catch(() => {}); else showToast('লিংক কপি হয়েছে', 'success'); };
-    window.handleAdminLogin = async (e) => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); showToast('অ্যাডমিন লগইন সফল!', 'success'); } catch { showToast('ইমেইল বা পাসওয়ার্ড সঠিক নয়', 'error'); } };
+    window.approveSubmission = async (encId) => {
+      const id = decodeURIComponent(encId);
+      const s = pendingSubmissions.find(x => x.id === id);
+      if (!s) return;
+      try {
+        await addDoc(collection(db, 'apps'), {
+          name: s.name, category: s.category || 'টুলস', version: s.version || 'v1.0.0', size: s.size || '10 MB',
+          icon: s.icon || '', downloadUrl: s.downloadUrl || '', screenshots: s.screenshots || [], description: s.description || '',
+          downloads: 0, ratingSum: 0, ratingCount: 0, featured: false, createdAt: serverTimestamp()
+        });
+        await updateDoc(doc(db, 'app_submissions', id), { status: 'approved' });
+        showToast('অ্যাপটি অনুমোদিত ও লাইভ হয়েছে!', 'success');
+      } catch { showToast('অনুমোদন ব্যর্থ হয়েছে', 'error'); }
+    };
 
+    window.rejectSubmission = async (encId) => { try { await updateDoc(doc(db, 'app_submissions', decodeURIComponent(encId)), { status: 'rejected' }); showToast('রিকোয়েস্ট বাতিল করা হয়েছে', 'info'); } catch {} };
+
+    // ==================== AUTH & LOGOUT CONFIRMATION ====================
+    window.handleGoogleLogin = async () => { try { await signInWithPopup(auth, googleProvider); showToast('Google লগইন সফল!', 'success'); } catch { showToast('লগইন ব্যর্থ হয়েছে', 'error'); } };
+    window.handleAdminLogin = async (e) => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); showToast('অ্যাডমিন লগইন সফল!', 'success'); } catch { showToast('ইমেইল বা পাসওয়ার্ড ভুল!', 'error'); } };
+
+    window.openLogoutConfirmModal = () => {
+      const m = document.getElementById('logoutConfirmModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      syncBodyScrollLock();
+      pushNavState({ modal: 'logoutConfirm' });
+    };
+    window.closeLogoutConfirmModal = (fromPopState = false) => {
+      const m = document.getElementById('logoutConfirmModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      syncBodyScrollLock();
+      if (!fromPopState && window.history.state?.modal === 'logoutConfirm') { try { window.history.back(); } catch {} }
+    };
+    window.confirmLogout = async () => {
+      window.closeLogoutConfirmModal(true);
+      await signOut(auth);
+      if (activeTab === 'admin') window.switchTab('store');
+      showToast('লগআউট সম্পন্ন হয়েছে', 'info');
+    };
+    window.handleLogout = () => window.openLogoutConfirmModal();
+
+    window.openEditProfileModal = () => { if (!currentUser) return; document.getElementById('editProfName').value = currentUser.displayName || ''; document.getElementById('editProfPhoto').value = currentUser.photoURL || ''; const m = document.getElementById('editProfileModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'editProfile' }); };
+    window.closeEditProfileModal = (fromPopState = false) => { const m = document.getElementById('editProfileModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'editProfile') { try { window.history.back(); } catch {} } };
+    window.saveProfileDetails = async (e) => { e.preventDefault(); try { await updateProfile(auth.currentUser, { displayName: document.getElementById('editProfName').value.trim(), photoURL: sanitizeHttpUrl(document.getElementById('editProfPhoto').value.trim()) || auth.currentUser.photoURL }); currentUser = auth.currentUser; renderProfile(); window.closeEditProfileModal(); showToast('প্রোফাইল আপডেট হয়েছে!', 'success'); } catch { showToast('আপডেট ব্যর্থ হয়েছে', 'error'); } };
+
+    // ==================== ADMIN CRUD ====================
     window.handleSaveApp = async (e) => {
       e.preventDefault(); if (!isAdminUser(currentUser)) return;
       const editId = document.getElementById('editAppId').value;
-      const payload = { name: document.getElementById('fName').value.trim(), packageId: document.getElementById('fPackageId').value.trim(), category: document.getElementById('fCategory').value, version: document.getElementById('fVersion').value.trim(), size: document.getElementById('fSize').value.trim(), icon: normalizeImageUrl(document.getElementById('fIcon').value.trim()), downloadUrl: sanitizeHttpUrl(document.getElementById('fDownloadUrl').value.trim()), screenshots: document.getElementById('fScreenshots').value.split(',').map(s => normalizeImageUrl(s.trim())).filter(Boolean), description: document.getElementById('fDescription').value.trim(), featured: document.getElementById('fFeatured').checked };
-      try { if (editId) await updateDoc(doc(db, 'apps', editId), payload); else await addDoc(collection(db, 'apps'), { ...payload, downloads: 0, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() }); window.resetAdminForm(); window.switchAdminSubTab('manage'); showToast('অ্যাপ সংরক্ষিত হয়েছে!', 'success'); } catch { showToast('সেভ করতে সমস্যা হয়েছে', 'error'); }
+      const payload = {
+        name: document.getElementById('fName').value.trim(), category: document.getElementById('fCategory').value,
+        version: document.getElementById('fVersion').value.trim(), size: document.getElementById('fSize').value.trim(),
+        packageId: document.getElementById('fPackageId').value.trim(), icon: document.getElementById('fIcon').value.trim(),
+        downloadUrl: sanitizeHttpUrl(document.getElementById('fDownloadUrl').value.trim()),
+        screenshots: document.getElementById('fScreenshots').value.split(',').map(s => s.trim()).filter(Boolean),
+        description: document.getElementById('fDescription').value.trim(), featured: document.getElementById('fFeatured').checked
+      };
+      try {
+        if (editId) await updateDoc(doc(db, 'apps', editId), payload);
+        else await addDoc(collection(db, 'apps'), { ...payload, downloads: 0, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
+        window.resetAdminForm(); showToast(editId ? 'অ্যাপ আপডেট হয়েছে!' : 'অ্যাপ পাবলিশ হয়েছে!', 'success'); window.switchAdminSubTab('manage');
+      } catch { showToast('সেভ করতে সমস্যা হয়েছে', 'error'); }
     };
 
-    window.editApp = (encodedId) => { const a = allApps.find(x => x.id === decodeURIComponent(encodedId)); if (!a) return; document.getElementById('editAppId').value = a.id; document.getElementById('fName').value = a.name || ''; document.getElementById('fPackageId').value = a.packageId || ''; document.getElementById('fCategory').value = a.category || 'টুলস'; document.getElementById('fVersion').value = a.version || ''; document.getElementById('fSize').value = a.size || ''; document.getElementById('fIcon').value = a.icon || ''; window.updateAdminIconPreview(a.icon || ''); document.getElementById('fDownloadUrl').value = a.downloadUrl || ''; document.getElementById('fScreenshots').value = Array.isArray(a.screenshots) ? a.screenshots.join(', ') : ''; document.getElementById('fDescription').value = a.description || ''; document.getElementById('fFeatured').checked = !!a.featured; document.getElementById('formHeading').textContent = 'অ্যাপ এডিট করুন'; document.getElementById('cancelEditBtn').classList.remove('hidden'); window.switchAdminSubTab('upload'); };
-    window.resetAdminForm = () => { document.getElementById('appForm').reset(); document.getElementById('editAppId').value = ''; window.updateAdminIconPreview(''); document.getElementById('formHeading').textContent = 'নতুন অ্যাপ আপলোড করুন'; document.getElementById('cancelEditBtn').classList.add('hidden'); };
-    window.askDelete = (encodedId) => { pendingDeleteId = decodeURIComponent(encodedId); const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); pushNavState({ modal: 'confirmDelete' }); };
-    window.closeConfirmModal = (fromPopState = false) => { pendingDeleteId = null; const m = document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); if (!fromPopState && window.history.state?.modal === 'confirmDelete') { try { window.history.back(); } catch {} } };
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; try { await deleteDoc(doc(db, 'apps', pendingDeleteId)); showToast('অ্যাপ ডিলিট হয়েছে', 'success'); } catch { showToast('ডিলিট ব্যর্থ হয়েছে', 'error'); } window.closeConfirmModal(); });
-    window.approveSubmission = async (encodedId) => { const s = pendingSubmissions.find(x => x.id === decodeURIComponent(encodedId)); if (!s) return; try { await addDoc(collection(db, 'apps'), { name: s.name, category: s.category || 'টুলস', version: s.version || 'v1.0.0', size: s.size || 'APK', icon: normalizeImageUrl(s.icon || '') || FALLBACK_ICON, downloadUrl: sanitizeHttpUrl(s.downloadUrl || ''), screenshots: Array.isArray(s.screenshots) ? s.screenshots.map(normalizeImageUrl).filter(Boolean) : [], description: s.description || '', featured: false, downloads: 0, ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() }); await updateDoc(doc(db, 'app_submissions', s.id), { status: 'approved' }); showToast('সাবমিশন অনুমোদিত!', 'success'); } catch { showToast('অনুমোদন ব্যর্থ হয়েছে', 'error'); } };
-    window.rejectSubmission = async (encodedId) => { try { await updateDoc(doc(db, 'app_submissions', decodeURIComponent(encodedId)), { status: 'rejected' }); showToast('সাবমিশন বাতিল করা হয়েছে', 'info'); } catch { showToast('বাতিল করতে ব্যর্থ', 'error'); } };
+    window.editApp = (encId) => {
+      const a = allApps.find(x => x.id === decodeURIComponent(encId)); if (!a) return;
+      window.switchAdminSubTab('upload');
+      document.getElementById('editAppId').value = a.id; document.getElementById('fName').value = a.name || ''; document.getElementById('fCategory').value = a.category || 'টুলস'; document.getElementById('fVersion').value = a.version || ''; document.getElementById('fSize').value = a.size || ''; document.getElementById('fPackageId').value = a.packageId || ''; document.getElementById('fIcon').value = a.icon || ''; window.updateAdminIconPreview(a.icon || ''); document.getElementById('fDownloadUrl').value = a.downloadUrl || ''; document.getElementById('fScreenshots').value = Array.isArray(a.screenshots) ? a.screenshots.join(', ') : (a.screenshots || ''); document.getElementById('fDescription').value = a.description || ''; document.getElementById('fFeatured').checked = !!a.featured;
+      document.getElementById('formHeading').textContent = 'অ্যাপ এডিট করুন'; document.getElementById('saveAppBtn').textContent = 'আপডেট করুন'; document.getElementById('cancelEditBtn').classList.remove('hidden');
+    };
 
-    window.switchTab = (tab, fromPopState = false) => { const prev = activeTab; activeTab = tab; ['store', 'saved', 'submit', 'profile', 'admin'].forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab)); document.querySelectorAll('.nav-btn').forEach(b => { const active = b.dataset.tab === tab; b.classList.toggle('text-blue-500', active); b.classList.toggle('text-slate-400', !active); }); if (tab === 'saved') renderSaved(); if (tab === 'profile') renderProfile(); if (tab === 'admin') renderAdminDashboard(); if (!fromPopState && prev !== tab) pushNavState({ tab }); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-    window.selectCategoryByIndex = (idx) => { selectedCategory = CATEGORIES[idx] || 'সব'; renderCategoryChips(); renderStore(true); };
-    window.handleSearch = (v) => { searchQuery = v.trim(); document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery); renderStore(true); };
-    window.clearSearch = () => { document.getElementById('searchInput').value = ''; window.handleSearch(''); };
-    window.toggleSave = (encodedId) => { const id = decodeURIComponent(encodedId); if (savedIds.includes(id)) { savedIds = savedIds.filter(x => x !== id); showToast('সেভড থেকে সরানো হয়েছে', 'info'); } else { savedIds.push(id); showToast('সেভড অ্যাপসে যোগ হয়েছে', 'success'); } localStorage.setItem('bd_app_store_saved_ids', JSON.stringify(savedIds)); renderSaved(); renderProfile(); if (currentOpenModalId === id) window.openAppModal(id, true); };
+    window.resetAdminForm = () => { document.getElementById('appForm').reset(); document.getElementById('editAppId').value = ''; window.updateAdminIconPreview(''); document.getElementById('formHeading').textContent = 'নতুন অ্যাপ আপলোড করুন'; document.getElementById('saveAppBtn').textContent = 'পাবলিশ করুন'; document.getElementById('cancelEditBtn').classList.add('hidden'); };
+    window.askDelete = (encId) => { pendingDeleteId = decodeURIComponent(encId); const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'confirmDelete' }); };
+    window.closeConfirmModal = (fromPopState = false) => { pendingDeleteId = null; const m = document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState && window.history.state?.modal === 'confirmDelete') { try { window.history.back(); } catch {} } };
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; try { await deleteDoc(doc(db, 'apps', pendingDeleteId)); showToast('অ্যাপ ডিলিট হয়েছে', 'info'); } catch { showToast('ডিলিট ব্যর্থ', 'error'); } window.closeConfirmModal(); });
 
-    function applyTheme(mode) { const isLight = mode === 'light'; document.documentElement.classList.toggle('light', isLight); document.documentElement.classList.toggle('dark', !isLight); const btn = document.getElementById('themeToggleBtn'); if (btn) btn.textContent = isLight ? 'লাইট' : 'ডার্ক'; localStorage.setItem('bd_app_store_theme', mode); }
-    window.toggleTheme = () => applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
-
-    onAuthStateChanged(auth, (user) => { currentUser = user; renderProfile(); renderAdminDashboard(); if (currentOpenModalId && !document.getElementById('appDetailModal').classList.contains('hidden')) renderReviewsSection(currentOpenModalId); });
-    let _appsSnapInitialized = false;
-    onSnapshot(collection(db, 'apps'), (snap) => {
-      const nextApps = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
-      if (_appsSnapInitialized && userPrefs.notif && nextApps.length > allApps.length) {
-        const newest = nextApps.find(na => !allApps.some(oa => oa.id === na.id));
-        if (newest) showToast(`নতুন অ্যাপ যুক্ত হয়েছে: ${newest.name}`, 'success');
-      }
-      _appsSnapInitialized = true;
-      allApps = nextApps;
-      document.getElementById('loadingState').classList.add('hidden');
-      renderStore(true); renderSaved(); renderAdminDashboard(); renderHeroSlide(heroSlideIndex); window.syncInstalledAppsStatus(false);
-    }, () => { document.getElementById('loadingState').classList.add('hidden'); renderStore(true); });
-    onSnapshot(query(collection(db, 'app_submissions'), where('status', '==', 'pending')), (snap) => { pendingSubmissions = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminDashboard(); }, () => {});
-    onSnapshot(collection(db, 'app_reports'), (snap) => { adminReports = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminReportsInbox(); }, () => {});
-
-    
-    let storeSortMode = 'downloads';
-    let adminReports = [];
-
+    // ==================== STORE SORT, REPORTS, SETTINGS & LEGAL ====================
     window.setStoreSort = (mode) => {
       storeSortMode = mode;
       document.querySelectorAll('.sort-chip').forEach(btn => {
         const active = btn.dataset.sort === mode;
-        btn.className = `sort-chip px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 transition ${active ? 'bg-blue-600 text-white' : 'bg-slate-800/80 text-slate-300 border border-white/10'}`;
+        btn.className = active
+          ? 'sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0'
+          : 'sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0';
       });
       renderStore(true);
     };
 
-    window.shareAppDirectLink = (encodedId) => {
-      const id = decodeURIComponent(encodedId);
+    window.shareAppLink = async (encId) => {
+      const id = decodeURIComponent(encId);
+      const a = allApps.find(x => x.id === id);
       const url = `${window.location.origin}${window.location.pathname}?app=${encodeURIComponent(id)}`;
-      const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch {}
-      ta.remove();
-      if (navigator.share) navigator.share({ title: 'BD App Store', url }).catch(() => {});
-      showToast('অ্যাপ শেয়ার লিংক কপি হয়েছে!', 'success');
+      if (navigator.share) { try { await navigator.share({ title: a?.name || 'BD App Store', url }); return; } catch {} }
+      try { await navigator.clipboard?.writeText(url); showToast('অ্যাপের লিংক কপি হয়েছে!', 'success'); }
+      catch { showToast('লিংক কপি করা যায়নি', 'error'); }
     };
 
-    window.reportBrokenApp = async (encodedId) => {
-      const id = decodeURIComponent(encodedId);
+    window.openProSettingsModal = () => {
+      applyPreferencesUI();
+      const modal = document.getElementById('proSettingsModal');
+      const backdrop = document.getElementById('proSettingsBackdrop');
+      const panel = document.getElementById('proSettingsPanel');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      syncBodyScrollLock();
+      requestAnimationFrame(() => { backdrop?.classList.remove('opacity-0'); panel?.classList.remove('translate-y-full'); });
+      pushNavState({ modal: 'proSettings' });
+    };
+
+    window.closeProSettingsModal = (fromPopState = false) => {
+      const modal = document.getElementById('proSettingsModal');
+      const backdrop = document.getElementById('proSettingsBackdrop');
+      const panel = document.getElementById('proSettingsPanel');
+      if (!modal) return;
+      backdrop?.classList.add('opacity-0');
+      panel?.classList.add('translate-y-full');
+      syncBodyScrollLock();
+      setTimeout(() => { modal.classList.add('hidden'); syncBodyScrollLock(); }, 280);
+      if (!fromPopState && window.history.state?.modal === 'proSettings') { try { window.history.back(); } catch {} }
+    };
+
+    window.clearAppCaches = () => {
+      sessionStorage.clear();
+      showToast('অ্যাপের ক্যাশ পরিষ্কার হয়েছে!', 'success');
+    };
+
+    window.clearAllSaved = () => {
+      savedIds = [];
+      localStorage.setItem('bd_app_store_saved_ids', '[]');
+      renderSaved();
+      renderProfile();
+      showToast('সব সেভড অ্যাপ মুছে ফেলা হয়েছে', 'info');
+    };
+
+    window.copySupportContact = async () => {
+      try { await navigator.clipboard?.writeText('01906684756'); showToast('সাপোর্ট নম্বর কপি হয়েছে!', 'success'); }
+      catch { showToast('নম্বর কপি করা যায়নি', 'error'); }
+    };
+
+    window.openLegalDoc = (type) => {
+      const docs = {
+        privacy: { title: 'Privacy Policy', body: 'BD App Store আপনার ব্যক্তিগত তথ্য সুরক্ষিত রাখে। শুধুমাত্র লগইন, রিভিউ ও নিরাপদ ডাউনলোড অভিজ্ঞতা নিশ্চিত করতে প্রয়োজনীয় তথ্য ব্যবহৃত হয়।' },
+        dmca: { title: 'DMCA Notice', body: 'কোনো অ্যাপ কপিরাইট লঙ্ঘন করে থাকলে আমাদের ইমেইল (sobuj.islam.ofc@gmail.com) বা WhatsApp-এ প্রমাণসহ জানান। আমরা দ্রুত ব্যবস্থা নেব।' },
+        terms: { title: 'Terms of Service', body: 'BD App Store থেকে ডাউনলোড করা প্রতিটি অ্যাপ ডেভেলপারদের মাধ্যমে সরবরাহকৃত। ম্যালওয়্যার বা ক্ষতিকর অ্যাপ সম্পূর্ণ নিষিদ্ধ।' }
+      };
+      const d = docs[type] || docs.privacy;
+      document.getElementById('legalDocTitle').textContent = d.title;
+      document.getElementById('legalDocBody').textContent = d.body;
+      const m = document.getElementById('legalDocModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      syncBodyScrollLock();
+      pushNavState({ modal: 'legalDoc' });
+    };
+
+    window.closeLegalDocModal = (fromPopState = false) => {
+      const m = document.getElementById('legalDocModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      syncBodyScrollLock();
+      if (!fromPopState && window.history.state?.modal === 'legalDoc') { try { window.history.back(); } catch {} }
+    };
+
+    window.openReportAppModal = async (encId) => {
+      const id = decodeURIComponent(encId);
       const a = allApps.find(x => x.id === id);
       if (!a) return;
+      const reason = prompt(`"${a.name}" অ্যাপের সমস্যা লিখুন (যেমন: লিংক কাজ করে না):`);
+      if (!reason || !reason.trim()) return;
       try {
         await addDoc(collection(db, 'app_reports'), {
-          appId: id,
-          appName: a.name || id,
-          reason: 'broken_link_or_issue',
-          status: 'open',
-          reportedByUid: currentUser?.uid || 'guest',
+          appId: a.id,
+          appName: a.name || 'App',
+          reason: reason.trim(),
+          reporter: currentUser?.email || 'Guest',
           createdAt: serverTimestamp()
         });
-        showToast(`"${a.name}"-এর রিপোর্ট অ্যাডমিন ইনবক্সে পাঠানো হয়েছে`, 'success');
+        showToast('রিপোর্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করবেন।', 'success');
       } catch {
         showToast('রিপোর্ট পাঠাতে সমস্যা হয়েছে', 'error');
       }
     };
 
-    window.resolveAppReport = async (encodedReportId) => {
-      if (!isAdminUser(currentUser)) return;
-      const reportId = decodeURIComponent(encodedReportId);
-      try {
-        await updateDoc(doc(db, 'app_reports', reportId), { status: 'resolved' });
-        showToast('রিপোর্ট সমাধান হয়েছে', 'success');
-      } catch {
-        showToast('আপডেট ব্যর্থ হয়েছে', 'error');
-      }
-    };
-
-    
-    window.copySupportContact = () => {
-      const num = '01906684756';
-      const ta = document.createElement('textarea'); ta.value = num; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch {}
-      ta.remove();
-      showToast('সাপোর্ট নম্বর কপি হয়েছে: ' + num, 'success');
-    };
-
-    window.openLegalDoc = (type) => {
-      const docs = {
-        privacy: { title: 'Privacy Policy', body: 'BD App Store (Firebase bd-app-stor): লগইন করলে আপনার UID ও Email শুধুমাত্র রিভিউ, প্রোফাইল এবং ইনস্টল পারমিশনের জন্য ব্যবহৃত হয়।' },
-        dmca: { title: 'DMCA নীতিমালা', body: 'কপিরাইট বা মালিকানা সংক্রান্ত অভিযোগ পেলে sobuj.islam.ofc@gmail.com-এ যাচাই করে দ্রুত ব্যবস্থা নেওয়া হয়।' },
-        terms: { title: 'ব্যবহারের শর্তাবলি', body: 'শুধুমাত্র যাচাইকৃত APK লিংক ব্যবহার করুন। ডুপ্লিকেট TrxID, ম্যালওয়্যার বা বিভ্রান্তিকর তথ্য গ্রহণযোগ্য নয়।' }
-      };
-      const item = docs[type] || docs.terms;
-      document.getElementById('legalDocTitle').textContent = item.title;
-      document.getElementById('legalDocBody').textContent = item.body;
-      const m = document.getElementById('legalDocModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-      pushNavState({ modal: 'legalDoc' });
-    };
-    window.closeLegalDocModal = (fromPopState = false) => {
-      const m = document.getElementById('legalDocModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-      if (!fromPopState && window.history.state?.modal === 'legalDoc') { try { window.history.back(); } catch {} }
-      syncBodyScrollLock();
-    };
-    window.openProSettingsModal = () => {
-      const m = document.getElementById('proSettingsModal');
-      m.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        document.getElementById('proSettingsBackdrop').classList.remove('opacity-0');
-        document.getElementById('proSettingsPanel').classList.remove('translate-y-full');
-      });
-      pushNavState({ modal: 'proSettings' });
-    };
-    window.closeProSettingsModal = (fromPopState = false) => {
-      const m = document.getElementById('proSettingsModal');
-      if (!m || m.classList.contains('hidden')) return;
-      document.getElementById('proSettingsBackdrop').classList.add('opacity-0');
-      document.getElementById('proSettingsPanel').classList.add('translate-y-full');
-      setTimeout(() => m.classList.add('hidden'), 280);
-      if (!fromPopState && window.history.state?.modal === 'proSettings') { try { window.history.back(); } catch {} }
-      syncBodyScrollLock();
-    };
-
-    window.clearAppCaches = async () => {
-      if ('caches' in window) {
-        const keys = await caches.keys();
-        await Promise.all(keys.map(k => caches.delete(k)));
-      }
-      showToast('অ্যাপ ক্যাশ ক্লিয়ার হয়েছে', 'success');
-    };
-
-    function renderAdminReportsInbox() {
-      const box = document.getElementById('adminReportsList');
-      const badge = document.getElementById('adminReportsCount');
-      if (!box || !badge) return;
-      badge.textContent = String(adminReports.length);
-      if (!adminReports.length) {
-        box.innerHTML = '<p class="text-center py-3">কোনো রিপোর্ট নেই।</p>';
-        return;
-      }
-      box.innerHTML = adminReports.map(r => `
-        <div class="bg-slate-900/60 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="font-bold text-white truncate">${escapeHTML(r.appName || r.appId)}</p>
-            <p class="text-[10px] text-slate-400">${escapeHTML(r.reason || 'issue')} • ${escapeHTML(r.status || 'open')}</p>
-          </div>
-          ${r.status !== 'resolved' ? `<button type="button" onclick="resolveAppReport('${encodeURIComponent(r.id)}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[10px] font-bold shrink-0">Resolve</button>` : '<span class="text-[10px] text-emerald-400 font-bold">Done</span>'}
-        </div>
-      `).join('');
+    function renderAdminReports() {
+      const listEl = document.getElementById('adminReportsList');
+      const countEl = document.getElementById('adminReportsCount');
+      if (countEl) countEl.textContent = String(adminReports.length);
+      if (!listEl) return;
+      listEl.innerHTML = !adminReports.length
+        ? `<p class="text-center py-4 text-slate-400">কোনো রিপোর্ট নেই</p>`
+        : adminReports.map(r => `
+          <div class="bg-slate-900/60 border border-white/10 rounded-2xl p-3 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-white truncate">${escapeHTML(r.appName || 'App')}</p>
+              <p class="text-[11px] text-rose-300 mt-0.5 break-words">${escapeHTML(r.reason || '')}</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">By: ${escapeHTML(r.reporter || 'Guest')}</p>
+            </div>
+            <button type="button" onclick="deleteAdminReport('${encodeURIComponent(r.id)}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-bold">মুছুন</button>
+          </div>`).join('');
     }
 
+    window.deleteAdminReport = async (encId) => {
+      try { await deleteDoc(doc(db, 'app_reports', decodeURIComponent(encId))); showToast('রিপোর্ট মুছে ফেলা হয়েছে', 'info'); }
+      catch { showToast('মুছতে সমস্যা হয়েছে', 'error'); }
+    };
+
+    // ==================== BOOTSTRAP & REALTIME ====================
     initHistoryGuard();
-    applyTheme(localStorage.getItem('bd_app_store_theme') || 'dark');
+    applyTheme(localStorage.getItem('bd_theme') || 'dark');
     renderCategoryChips();
-    window.selectPayMethod('bKash');
-    renderMySubmissions();
+    renderHeroSlide(0);
+    initHeroSwipe();
+    restartHeroCarousel();
     renderProfile();
+    renderMySubmissions();
     updateGuideProgressUI();
-    heroDismissedThisSession = sessionStorage.getItem('bd_hero_dismissed') === '1';
-    if (!heroDismissedThisSession) { renderHeroSlide(0); initHeroSwipe(); restartHeroCarousel(); }
-    else document.getElementById('heroCarouselWrapper')?.remove();
-    const sharedAppId = new URLSearchParams(window.location.search).get('app');
-    if (sharedAppId) {
-      const tryOpenShared = setInterval(() => {
-        if (allApps.some(x => x.id === sharedAppId)) {
-          clearInterval(tryOpenShared);
-          window.openAppModal(sharedAppId, true);
-        }
-      }, 300);
-      setTimeout(() => clearInterval(tryOpenShared), 6000);
-    }
+
+    onSnapshot(doc(db, 'store_config', 'official_app'), (snap) => {
+      if (snap.exists()) {
+        storeAppConfig = { ...storeAppConfig, ...snap.data() };
+        applyStoreAppConfigUI();
+      }
+    }, () => {});
+
+    let pendingUnsub = null;
+    let reportsUnsub = null;
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user; renderProfile(); renderAdminDashboard();
+      if (pendingUnsub) { pendingUnsub(); pendingUnsub = null; }
+      if (reportsUnsub) { reportsUnsub(); reportsUnsub = null; }
+      if (isAdminUser(user)) {
+        pendingUnsub = onSnapshot(query(collection(db, 'app_submissions'), where('status', '==', 'pending')), (snap) => {
+          pendingSubmissions = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminDashboard();
+        }, () => {});
+        reportsUnsub = onSnapshot(collection(db, 'app_reports'), (snap) => {
+          adminReports = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminReports();
+        }, () => {});
+      } else { pendingSubmissions = []; adminReports = []; renderAdminReports(); }
+    });
+
+    onSnapshot(collection(db, 'apps'), (snap) => {
+      document.getElementById('loadingState').classList.add('hidden');
+      allApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderStore(true); renderHeroSlide(heroSlideIndex);
+      if (activeTab === 'saved') renderSaved(); if (activeTab === 'admin') renderAdminDashboard();
+      window.syncInstalledAppsStatus(false);
+    }, () => { document.getElementById('loadingState').classList.add('hidden'); });
   </script>
 </body>
 </html>
