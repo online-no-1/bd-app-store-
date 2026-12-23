@@ -402,6 +402,37 @@
     .lightbox-thumb.active { border-color: #3B82F6; opacity: 1; }
     html.modal-open, html.modal-open body { overflow: hidden; }
     .hero-slide-anim { animation: heroFadeIn 0.32s ease; }
+    .hero-fixed-frame {
+      height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-slide-stage {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    #heroSlideTitle {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #heroSlideDesc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.4;
+      min-height: 2.8em;
+      max-height: 2.8em;
+      word-break: break-word;
+    }
     @keyframes heroFadeIn { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .hero-banner-closing { opacity: 0; transform: scale(0.96); transition: opacity 0.32s ease, transform 0.32s ease; }
     .pop-in { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -715,8 +746,8 @@
         <div class="hero-slide-stage relative z-10">
           <div id="heroSlideTrack" onclick="handleHeroSlideAction()" class="hero-slide-anim w-full flex items-center justify-between gap-4 cursor-pointer select-none transition-transform duration-150">
             <div class="space-y-1.5 min-w-0 flex-1">
-              <h2 id="heroSlideTitle" class="text-lg font-extrabold text-white drop-shadow-sm">BD App Store</h2>
-              <p id="heroSlideDesc" class="text-xs text-white/90">নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।</p>
+              <h2 id="heroSlideTitle" class="text-lg font-extrabold text-white drop-shadow-sm truncate">BD App Store</h2>
+              <p id="heroSlideDesc" class="text-xs text-white/90 line-clamp-2">নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।</p>
               <div class="pt-0.5 flex items-center gap-2">
                 <span id="heroSlideCta" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-950 bg-white hover:bg-blue-50 px-3.5 py-1 rounded-full shadow-md transition whitespace-nowrap">বিস্তারিত দেখুন →</span>
                 <span id="heroSlideTag" class="text-[10px] font-semibold text-white/90 bg-white/15 px-2 py-0.5 rounded-full whitespace-nowrap">Trending</span>
@@ -2604,7 +2635,11 @@
           badge: appItem.featured ? 'Featured App' : `Trending #${idx + 1}`,
           tag: `${appItem.category || 'অ্যাপ'} • ${appItem.size || 'APK'}`,
           title: appItem.name,
-          desc: `${rInfo.count > 0 ? rInfo.avg + ' ★' : 'নতুন'} • ${formatNumber(appItem.downloads || 0)} ডাউনলোড • ${String(appItem.description || '').trim() || 'জনপ্রিয় অ্যাপ।'}`,
+          desc: (() => {
+            const cleanDesc = String(appItem.description || '').replace(/\s+/g, ' ').trim() || 'জনপ্রিয় অ্যাপ।';
+            const shortDesc = cleanDesc.length > 85 ? cleanDesc.slice(0, 82).trim() + '…' : cleanDesc;
+            return `${rInfo.count > 0 ? rInfo.avg + ' ★' : 'নতুন'} • ${formatNumber(appItem.downloads || 0)} ডাউনলোড • ${shortDesc}`;
+          })(),
           cta: 'অ্যাপ খুলুন →',
           appId: appItem.id,
           iconUrl: normalizeImageUrl(appItem.icon || '') || FALLBACK_ICON,
