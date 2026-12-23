@@ -1171,7 +1171,7 @@
                 <p class="text-[11px] text-slate-400">BD App Store • Firebase Live</p>
               </div>
             </div>
-            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v5.8 Clean</span>
+            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v5.9 APK-Ready</span>
           </div>
         </div>
       </div>
@@ -1788,7 +1788,7 @@
   <!-- FIREBASE v10 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1805,6 +1805,57 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    getRedirectResult(auth)
+      .then((result) => {
+        if (result && result.user) {
+          showToast('Google লগইন সফল!', 'success');
+          const pendingId = localStorage.getItem('pendingInstallAppId');
+          if (pendingId) {
+            localStorage.removeItem('pendingInstallAppId');
+            setTimeout(() => window.downloadApp(encodeURIComponent(pendingId)), 300);
+          }
+        }
+      })
+      .catch((err) => {
+        console.error('Redirect auth error:', err);
+      });
+
+    async function smartGoogleSignIn() {
+      if (location.protocol === 'file:') {
+        showToast('লোকাল ফাইল (file://) থেকে Google লগইন ব্লক হয়। লাইভ লিংকে খুলুন…', 'warning');
+        setTimeout(() => {
+          try { window.open(LIVE_STORE_URL, '_blank', 'noopener,noreferrer'); } catch {}
+        }, 700);
+        return null;
+      }
+      try {
+        return await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        const code = err?.code || '';
+        if (
+          code === 'auth/popup-blocked' ||
+          code === 'auth/popup-closed-by-user' ||
+          code === 'auth/operation-not-supported-in-this-environment' ||
+          isAndroidWebViewEnv()
+        ) {
+          await signInWithRedirect(auth, googleProvider);
+          return null;
+        }
+        throw err;
+      }
+    }
+
+    const LIVE_STORE_URL = "https://sobujislamofc-beep.github.io/bd-app-store-live/";
+    function isAndroidWebViewEnv() {
+      const ua = navigator.userAgent || '';
+      const isProtocolFileOrLocal = location.protocol === 'file:' || location.protocol === 'capacitor:' || location.protocol === 'ionic:';
+      const isWv = /; wv\)|WebView|HopWeb/i.test(ua);
+      return isProtocolFileOrLocal || isWv;
+    }
 
     const ADMIN_EMAILS = ["sobuj.islam.ofc@gmail.com", "sobujislamofc@gmail.com"];
     const PAYMENT_CONFIG = {
@@ -2225,9 +2276,14 @@
       const btn = document.getElementById('installModalGoogleBtn');
       if (btn) btn.disabled = true;
       try {
-        await signInWithPopup(auth, googleProvider);
-        const resumeId = pendingInstallAppId;
+        if (pendingInstallAppId) {
+          localStorage.setItem('pendingInstallAppId', pendingInstallAppId);
+        }
+        const res = await smartGoogleSignIn();
+        if (!res) return;
+        const resumeId = pendingInstallAppId || localStorage.getItem('pendingInstallAppId');
         pendingInstallAppId = null;
+        localStorage.removeItem('pendingInstallAppId');
         window.closeInstallLoginModal(true);
         showToast('লগইন সফল! ইনস্টল পারমিশন দেওয়া হয়েছে।', 'success');
         if (resumeId) setTimeout(() => window.downloadApp(encodeURIComponent(resumeId)), 250);
@@ -3093,7 +3149,16 @@
     window.rejectSubmission = async (encId) => { try { await updateDoc(doc(db, 'app_submissions', decodeURIComponent(encId)), { status: 'rejected' }); showToast('রিকোয়েস্ট বাতিল করা হয়েছে', 'info'); } catch {} };
 
     // ==================== AUTH & LOGOUT CONFIRMATION ====================
-    window.handleGoogleLogin = async () => { try { await signInWithPopup(auth, googleProvider); showToast('Google লগইন সফল!', 'success'); } catch { showToast('লগইন ব্যর্থ হয়েছে', 'error'); } };
+    window.handleGoogleLogin = async () => {
+      try {
+        const res = await smartGoogleSignIn();
+        if (res) {
+          showToast('Google লগইন সফল!', 'success');
+        }
+      } catch {
+        showToast('লগইন ব্যর্থ হয়েছে', 'error');
+      }
+    };
     window.handleAdminLogin = async (e) => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); showToast('অ্যাডমিন লগইন সফল!', 'success'); } catch { showToast('ইমেইল বা পাসওয়ার্ড ভুল!', 'error'); } };
 
     window.openLogoutConfirmModal = () => {
