@@ -1919,13 +1919,16 @@
   <!-- LEGAL POLICY MODAL -->
   <div id="legalDocModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4">
     <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeLegalDocModal()"></div>
-    <div class="relative glass-card modal-surface bg-[#0F172A] border border-white/15 rounded-3xl p-5 max-w-sm w-full space-y-3 shadow-2xl pop-in">
-      <div class="flex items-center justify-between">
-        <h3 id="legalDocTitle" class="text-base font-extrabold">নীতিমালা</h3>
-        <button type="button" onclick="closeLegalDocModal()" class="text-slate-400 p-1">✕</button>
+    <div class="relative glass-card modal-surface bg-[#0F172A] border border-white/15 rounded-3xl p-5 max-w-md w-full max-h-[85vh] flex flex-col space-y-3 shadow-2xl pop-in">
+      <div class="flex items-center justify-between shrink-0 pb-2 border-b border-white/10">
+        <div>
+          <h3 id="legalDocTitle" class="text-base font-extrabold">নীতিমালা</h3>
+          <p id="legalDocUpdated" class="text-[10px] text-slate-400 mt-0.5">সর্বশেষ আপডেট: ডিসেম্বর ২০২৬</p>
+        </div>
+        <button type="button" onclick="closeLegalDocModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center hover:text-white transition">✕</button>
       </div>
-      <p id="legalDocBody" class="text-xs text-slate-300 leading-relaxed"></p>
-      <button type="button" onclick="closeLegalDocModal()" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">ঠিক আছে</button>
+      <div id="legalDocBody" class="text-xs text-slate-300 leading-relaxed overflow-y-auto pr-1 space-y-3 flex-1"></div>
+      <button type="button" id="legalDocOkBtn" onclick="closeLegalDocModal()" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold shrink-0 active:scale-[0.98] transition">ঠিক আছে</button>
     </div>
   </div>
 
@@ -2510,8 +2513,11 @@
       const box = document.getElementById('toastBox');
       const msg = document.getElementById('toastMsg');
       if (!box || !msg) return;
+      const displayMsg = (typeof translateTextValue === 'function')
+        ? translateTextValue(String(message || ''), currentLang)
+        : String(message || '');
       const dot = type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-red-400' : type === 'warning' ? 'bg-amber-400' : 'bg-blue-400';
-      msg.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span class="break-words">${escapeHTML(message)}</span>`;
+      msg.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span class="break-words">${escapeHTML(displayMsg)}</span>`;
       box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
@@ -2529,6 +2535,7 @@
       document.getElementById('pendingInstallIcon').src = normalizeImageUrl(appObj.icon || '') || FALLBACK_ICON;
       document.getElementById('pendingInstallName').textContent = appObj.name || 'অ্যাপ';
       document.getElementById('pendingInstallMeta').textContent = `${appObj.version || 'v1.0.0'} • ${appObj.size || 'APK'}`;
+      if (typeof applyLanguageToDOM === 'function') applyLanguageToDOM(currentLang);
       const modal = document.getElementById('installLoginModal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
       syncBodyScrollLock();
@@ -2718,7 +2725,11 @@
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (storeAppConfig.enabled !== false && !isStandalone && !sessionStorage.getItem('bd_pwa_dismissed')) {
         const b = document.getElementById('pwaInstallBanner');
-        if (b) { b.classList.remove('hidden'); b.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'pwaBanner' }); }
+        if (b) {
+          applyStoreAppConfigUI();
+          if (typeof applyLanguageToDOM === 'function') applyLanguageToDOM(currentLang);
+          b.classList.remove('hidden'); b.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'pwaBanner' });
+        }
       }
     }, 1800);
 
@@ -2742,8 +2753,10 @@
         iconImg.classList.remove('hidden');
         iconSvg.classList.add('hidden');
       }
-      if (titleEl) titleEl.textContent = storeAppConfig.title || 'BD App Store ইনস্টল করুন';
-      if (subEl) subEl.textContent = storeAppConfig.subtitle || 'আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।';
+      const _rawTitle = storeAppConfig.title || 'BD App Store ইনস্টল করুন';
+      const _rawSub = storeAppConfig.subtitle || 'আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।';
+      if (titleEl) titleEl.textContent = (typeof translateTextValue === 'function') ? translateTextValue(_rawTitle, currentLang) : _rawTitle;
+      if (subEl) subEl.textContent = (typeof translateTextValue === 'function') ? translateTextValue(_rawSub, currentLang) : _rawSub;
       const fIcon = document.getElementById('saIconUrl');
       const fTitle = document.getElementById('saTitle');
       const fSub = document.getElementById('saSubtitle');
@@ -2870,6 +2883,7 @@
         return;
       }
       applyStoreAppConfigUI();
+      if (typeof applyLanguageToDOM === 'function') applyLanguageToDOM(currentLang);
       const b = document.getElementById('pwaInstallBanner');
       if (!b) return;
       b.classList.remove('hidden');
@@ -3681,14 +3695,188 @@
     };
 
     window.openLegalDoc = (type) => {
+      const isEn = currentLang === 'en';
       const docs = {
-        privacy: { title: 'Privacy Policy', body: 'BD App Store আপনার ব্যক্তিগত তথ্য সুরক্ষিত রাখে। শুধুমাত্র লগইন, রিভিউ ও নিরাপদ ডাউনলোড অভিজ্ঞতা নিশ্চিত করতে প্রয়োজনীয় তথ্য ব্যবহৃত হয়।' },
-        dmca: { title: 'DMCA Notice', body: 'কোনো অ্যাপ কপিরাইট লঙ্ঘন করে থাকলে আমাদের ইমেইল (sobuj.islam.ofc@gmail.com) বা WhatsApp-এ প্রমাণসহ জানান। আমরা দ্রুত ব্যবস্থা নেব।' },
-        terms: { title: 'Terms of Service', body: 'BD App Store থেকে ডাউনলোড করা প্রতিটি অ্যাপ ডেভেলপারদের মাধ্যমে সরবরাহকৃত। ম্যালওয়্যার বা ক্ষতিকর অ্যাপ সম্পূর্ণ নিষিদ্ধ।' }
+        privacy: {
+          title: isEn ? 'Privacy Policy' : 'গোপনীয়তা নীতি (Privacy Policy)',
+          updated: isEn ? 'Last updated: December 2026' : 'সর্বশেষ আপডেট: ডিসেম্বর ২০২৬',
+          ok: isEn ? 'OK' : 'ঠিক আছে',
+          body: isEn ? `
+            <p class="leading-relaxed">Welcome to <strong>BD App Store</strong>. Your privacy and data security are important to us. This Privacy Policy explains how we collect, use, store, and protect your information when you browse, download apps, submit reviews, or publish applications on our platform.</p>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">1. Information We Collect</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Account Information:</strong> When you sign in with Google (Firebase Authentication), we receive your display name, email address, profile photo URL, and unique user ID (UID).</li>
+                <li><strong>User Activity &amp; Reviews:</strong> Ratings, comments, bug reports, and app submission details (including payment method, sender number, and TrxID for developer verification).</li>
+                <li><strong>Local Device Storage:</strong> Preferences such as theme (Dark/Light), language (English/Bangla), saved apps, download history, and installed version status are stored locally on your device.</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">2. How We Use Your Information</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>To verify account identity and enable secure app install permissions.</li>
+                <li>To display public reviews and prevent spam or duplicate ratings.</li>
+                <li>To process developer app submissions and verify publishing payments.</li>
+                <li>To improve platform stability, speed, and user experience.</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">3. Data Protection &amp; Third-Party Services</h4>
+              <p>We do <strong>not</strong> sell, rent, or trade your personal data to third parties. Authentication and database services are securely powered by <strong>Google Firebase</strong> with encrypted HTTPS transmission. External APK links provided by developers are governed by those developers' respective privacy practices.</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">4. Your Rights &amp; Contact</h4>
+              <p>You may clear your local history, saved apps, and cache anytime from <strong>Master Settings</strong>, or sign out of your account. For privacy inquiries or account data removal requests, contact us at <strong>sobuj.islam.ofc@gmail.com</strong>.</p>
+            </div>
+          ` : `
+            <p class="leading-relaxed"><strong>BD App Store</strong>-এ আপনাকে স্বাগতম। আপনার ব্যক্তিগত তথ্যের গোপনীয়তা ও নিরাপত্তা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ। আমাদের প্ল্যাটফর্ম ব্যবহার, অ্যাপ ডাউনলোড, রিভিউ প্রদান বা অ্যাপ পাবলিশ করার সময় আমরা কীভাবে তথ্য সংগ্রহ, ব্যবহার ও সুরক্ষিত রাখি, তা এই নীতিমালায় বিস্তারিত উল্লেখ করা হলো।</p>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">১. আমরা যেসব তথ্য সংগ্রহ করি</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>অ্যাকাউন্টের তথ্য:</strong> Google দিয়ে লগইন করলে (Firebase Authentication) আপনার নাম, ইমেইল ঠিকানা, প্রোফাইল ছবির লিংক এবং ইউনিক ইউজার আইডি (UID) ব্যবহৃত হয়।</li>
+                <li><strong>রিভিউ ও সাবমিশন তথ্য:</strong> আপনার দেওয়া রেটিং, মতামত, রিপোর্ট এবং ডেভেলপার হিসেবে অ্যাপ সাবমিট করার সময় প্রদত্ত পেমেন্ট মেথড, নম্বর ও TrxID।</li>
+                <li><strong>লোকাল স্টোরেজ:</strong> থিম (ডার্ক/লাইট), ভাষা (বাংলা/ইংরেজি), সেভড অ্যাপস, ডাউনলোড হিস্ট্রি এবং ইনস্টলকৃত ভার্সনের স্ট্যাটাস আপনার ডিভাইসের লোকাল স্টোরেজে সংরক্ষিত থাকে।</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">২. তথ্যের ব্যবহার</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>অ্যাকাউন্ট যাচাই এবং নিরাপদ অ্যাপ ইনস্টল পারমিশন নিশ্চিত করতে।</li>
+                <li>অ্যাপের রিভিউ প্রদর্শন এবং স্প্যাম বা ডুপ্লিকেট রেটিং প্রতিরোধ করতে।</li>
+                <li>ডেভেলপারদের পেমেন্ট ও অ্যাপ সাবমিশন যাচাই করে স্টোরে লাইভ করতে।</li>
+                <li>প্ল্যাটফর্মের গতি, নিরাপত্তা এবং ব্যবহারকারীর অভিজ্ঞতা উন্নত করতে।</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">৩. তথ্য সুরক্ষা ও থার্ড-পার্টি সেবা</h4>
+              <p>আমরা আপনার কোনো ব্যক্তিগত তথ্য তৃতীয় পক্ষের কাছে বিক্রি বা ভাড়া দিই <strong>না</strong>। অ্যাকাউন্ট ও ডাটাবেজ সেবা <strong>Google Firebase</strong>-এর এনক্রিপ্টেড HTTPS নিরাপত্তায় পরিচালিত হয়। ডেভেলপারদের দেওয়া বাহ্যিক APK লিংকগুলো সংশ্লিষ্ট ডেভেলপারের নিজস্ব নীতিমালা দ্বারা পরিচালিত।</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">৪. আপনার অধিকার ও যোগাযোগ</h4>
+              <p>আপনি চাইলে যেকোনো সময় <strong>মাস্টার সেটিংস</strong> থেকে ডাউনলোড হিস্ট্রি, সেভড অ্যাপ ও ক্যাশ মুছে ফেলতে পারেন অথবা লগআউট করতে পারেন। তথ্য মুছে ফেলার বা গোপনীয়তা সংক্রান্ত যেকোনো প্রশ্নে যোগাযোগ করুন: <strong>sobuj.islam.ofc@gmail.com</strong>।</p>
+            </div>
+          `
+        },
+        dmca: {
+          title: isEn ? 'DMCA Copyright Notice' : 'DMCA কপিরাইট নোটিশ',
+          updated: isEn ? 'Last updated: December 2026' : 'সর্বশেষ আপডেট: ডিসেম্বর ২০২৬',
+          ok: isEn ? 'OK' : 'ঠিক আছে',
+          body: isEn ? `
+            <p class="leading-relaxed"><strong>BD App Store</strong> respects the intellectual property rights of developers, creators, and copyright holders worldwide and complies with the Digital Millennium Copyright Act (DMCA) and applicable copyright laws.</p>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">1. Reporting Copyright Infringement</h4>
+              <p>If you believe that any app, icon, screenshot, description, or download link listed on BD App Store infringes your copyright, please submit a formal takedown notice containing:</p>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Your full legal name, organization (if applicable), and valid contact email or phone number.</li>
+                <li>Exact name and URL/location of the copyrighted work or infringing app listing on BD App Store.</li>
+                <li>Proof of ownership or authorization to act on behalf of the copyright owner.</li>
+                <li>A good-faith statement confirming that the disputed use is unauthorized and that the information provided is accurate.</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">2. Review &amp; Takedown Process</h4>
+              <p>Upon receiving a valid and complete DMCA notice, our admin team will review the claim promptly and remove or disable access to the infringing content—typically within <strong>24–72 business hours</strong>. We may also notify the submitting developer.</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">3. Repeat Infringers</h4>
+              <p>BD App Store reserves the right to permanently reject submissions or restrict access for developers who repeatedly upload unauthorized or infringing content.</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">4. Designated Contact</h4>
+              <p><strong>Email:</strong> sobuj.islam.ofc@gmail.com<br><strong>WhatsApp Support:</strong> +880 1906-684756</p>
+            </div>
+          ` : `
+            <p class="leading-relaxed"><strong>BD App Store</strong> সকল ডেভেলপার, নির্মাতা এবং কপিরাইট মালিকদের মেধাস্বত্ব (Intellectual Property) অধিকারের প্রতি সম্পূর্ণ শ্রদ্ধাশীল এবং প্রযোজ্য কপিরাইট আইন ও DMCA নীতিমালা অনুসরণ করে।</p>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">১. কপিরাইট লঙ্ঘনের অভিযোগ জানানোর নিয়ম</h4>
+              <p>আপনার মনে হলে যে BD App Store-এ প্রকাশিত কোনো অ্যাপ, আইকন, স্ক্রিনশট, বিবরণ বা ডাউনলোড লিংক আপনার কপিরাইট লঙ্ঘন করেছে, তবে নিচের তথ্যসহ আমাদের লিখিতভাবে জানান:</p>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>আপনার পূর্ণ নাম, প্রতিষ্ঠানের নাম (যদি থাকে) এবং সচল ইমেইল বা ফোন নম্বর।</li>
+                <li>BD App Store-এ থাকা সংশ্লিষ্ট অ্যাপের সঠিক নাম ও লিংক।</li>
+                <li>কপিরাইট মালিকানার বৈধ প্রমাণপত্র অথবা মালিকের পক্ষে অভিযোগ করার অনুমতিপত্র।</li>
+                <li>প্রদত্ত তথ্য সঠিক এবং সংশ্লিষ্ট ব্যবহারটি অননুমোদিত মর্মে একটি সরল বিশ্বাসের ঘোষণা।</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">২. যাচাই ও অপসারণ প্রক্রিয়া</h4>
+              <p>বৈধ ও পূর্ণাঙ্গ DMCA নোটিশ পাওয়ার পর আমাদের অ্যাডমিন টিম দ্রুত তা যাচাই করবে এবং সাধারণত <strong>২৪ থেকে ৭২ কর্মঘণ্টার</strong> মধ্যে সংশ্লিষ্ট কন্টেন্ট সরিয়ে ফেলা বা ডাউনলোড লিংক নিষ্ক্রিয় করা হবে।</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">৩. বারবার নিয়ম লঙ্ঘন</h4>
+              <p>কোনো ডেভেলপার বারবার অননুমোদিত বা কপিরাইট লঙ্ঘনকারী অ্যাপ জমা দিলে তার সাবমিশন স্থায়ীভাবে বাতিল এবং প্ল্যাটফর্মে প্রবেশ সীমিত করার অধিকার BD App Store সংরক্ষণ করে।</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">৪. যোগাযোগের মাধ্যম</h4>
+              <p><strong>ইমেইল:</strong> sobuj.islam.ofc@gmail.com<br><strong>WhatsApp সাপোর্ট:</strong> +880 1906-684756</p>
+            </div>
+          `
+        },
+        terms: {
+          title: isEn ? 'Terms of Service' : 'ব্যবহারের শর্তাবলী (Terms of Service)',
+          updated: isEn ? 'Last updated: December 2026' : 'সর্বশেষ আপডেট: ডিসেম্বর ২০২৬',
+          ok: isEn ? 'OK' : 'ঠিক আছে',
+          body: isEn ? `
+            <p class="leading-relaxed">By accessing, browsing, downloading applications from, or submitting content to <strong>BD App Store</strong>, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of the platform.</p>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">1. Platform Role &amp; Downloads</h4>
+              <p>BD App Store operates as an Android APK discovery and distribution portal. Individual apps are created and provided by third-party developers. While we review submissions for basic safety and accuracy, users download and install third-party APKs at their own discretion.</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">2. User Responsibilities</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Maintain accurate account details and keep your Google login credentials secure.</li>
+                <li>Post honest, respectful reviews and avoid spam, abusive language, or false ratings.</li>
+                <li>Do not attempt to exploit, disrupt, or bypass security or authentication systems.</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">3. Developer Submissions &amp; Publishing Fee</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Developers must own or hold valid rights to distribute the apps they submit.</li>
+                <li>Malware, spyware, phishing tools, illegal apps, or fake/duplicate TrxIDs are strictly prohibited and will result in immediate rejection without refund.</li>
+                <li>All published apps are subject to admin review prior to going live on the store.</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">4. Limitation of Liability &amp; Updates</h4>
+              <p>BD App Store is provided on an <em>"as is"</em> basis without warranties of uninterrupted availability. We are not liable for any device damage, data loss, or disputes arising from third-party apps. We reserve the right to modify these terms or remove any listing at any time.</p>
+            </div>
+          ` : `
+            <p class="leading-relaxed"><strong>BD App Store</strong> ব্যবহার, ব্রাউজ, অ্যাপ ডাউনলোড বা অ্যাপ সাবমিট করার মাধ্যমে আপনি নিচের শর্তাবলীতে সম্মত হচ্ছেন। এই শর্তাবলীর কোনো অংশে আপনার আপত্তি থাকলে অনুগ্রহ করে প্ল্যাটফর্মটি ব্যবহার করা থেকে বিরত থাকুন।</p>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">১. প্ল্যাটফর্মের ভূমিকা ও ডাউনলোড</h4>
+              <p>BD App Store একটি অ্যান্ড্রয়েড APK ডিসকভারি ও ডিস্ট্রিবিউশন প্ল্যাটফর্ম। এখানে প্রকাশিত প্রতিটি অ্যাপ সংশ্লিষ্ট ডেভেলপারদের দ্বারা সরবরাহকৃত। আমরা প্রাথমিক নিরাপত্তা ও তথ্য যাচাই করলেও তৃতীয় পক্ষের অ্যাপ ডাউনলোড ও ব্যবহারের দায়ভার ব্যবহারকারীর নিজস্ব।</p>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">২. ব্যবহারকারীর দায়িত্ব</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>সঠিক অ্যাকাউন্ট তথ্য ব্যবহার করা এবং নিজের Google লগইন তথ্য সুরক্ষিত রাখা।</li>
+                <li>সৎ ও শালীন রিভিউ প্রদান করা এবং স্প্যাম, গালিগালাজ বা ভুয়া রেটিং থেকে বিরত থাকা।</li>
+                <li>প্ল্যাটফর্মের নিরাপত্তা, অথেন্টিকেশন বা কারিগরি ব্যবস্থায় বিঘ্ন ঘটানোর চেষ্টা না করা।</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">৩. ডেভেলপার সাবমিশন ও পাবলিশিং ফি</h4>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>সাবমিট করা অ্যাপের মালিকানা অথবা বিতরণের বৈধ অনুমতি ডেভেলপারের থাকতে হবে।</li>
+                <li>ম্যালওয়্যার, স্পাইওয়্যার, ফিশিং, অবৈধ অ্যাপ বা ভুয়া/ডুপ্লিকেট TrxID সম্পূর্ণ নিষিদ্ধ—এ ধরনের সাবমিশন বিনা রিফান্ডে বাতিল করা হবে।</li>
+                <li>স্টোরে লাইভ হওয়ার আগে প্রতিটি অ্যাপ অ্যাডমিন রিভিউয়ের মধ্য দিয়ে যাবে।</li>
+              </ul>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-blue-400">৪. দায়বদ্ধতার সীমা ও শর্ত পরিবর্তন</h4>
+              <p>BD App Store <em>"যেমন আছে"</em> ভিত্তিতে সেবা প্রদান করে। তৃতীয় পক্ষের কোনো অ্যাপ ব্যবহারের ফলে ডিভাইসের ক্ষতি বা ডাটা লসের জন্য প্ল্যাটফর্ম দায়ী থাকবে না। আমরা যেকোনো সময় এই শর্তাবলী পরিবর্তন বা যেকোনো অ্যাপ অপসারণের অধিকার সংরক্ষণ করি।</p>
+            </div>
+          `
+        }
       };
       const d = docs[type] || docs.privacy;
       document.getElementById('legalDocTitle').textContent = d.title;
-      document.getElementById('legalDocBody').textContent = d.body;
+      const updEl = document.getElementById('legalDocUpdated');
+      if (updEl) updEl.textContent = d.updated;
+      const okBtn = document.getElementById('legalDocOkBtn');
+      if (okBtn) okBtn.textContent = d.ok;
+      document.getElementById('legalDocBody').innerHTML = d.body;
       const m = document.getElementById('legalDocModal');
       m.classList.remove('hidden'); m.classList.add('flex');
       syncBodyScrollLock();
@@ -4090,6 +4278,68 @@
       "• অনুমোদনের পর অ্যাপ স্টোরে লাইভ হবে এবং নতুন ভার্সন দিলে ইউজাররা": "• Once approved, your app goes live and future updates will show",
       "\"আপডেট করুন\"": "\"Update\"",
       "পাবেন।": "to users.",
+      "লগইন ব্যর্থ হয়েছে": "Login failed",
+      "Google লগইন সফল!": "Google login successful!",
+      "Google লগইন ব্যর্থ হয়েছে—আবার চেষ্টা করুন": "Google login failed — please try again",
+      "লগইন সফল! ইনস্টল পারমিশন দেওয়া হয়েছে।": "Login successful! Install permission granted.",
+      "অ্যাডমিন লগইন সফল!": "Admin login successful!",
+      "ইমেইল বা পাসওয়ার্ড ভুল!": "Invalid email or password!",
+      "লগআউট সম্পন্ন হয়েছে": "Logged out successfully",
+      "প্রোফাইল আপডেট হয়েছে!": "Profile updated!",
+      "আপডেট ব্যর্থ হয়েছে": "Update failed",
+      "ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে": "Download history cleared",
+      "স্টোর লিংক কপি হয়েছে!": "Store link copied!",
+      "অ্যাপের লিংক কপি হয়েছে!": "App link copied!",
+      "লিংক কপি করা যায়নি": "Could not copy link",
+      "UID কপি হয়েছে!": "UID copied!",
+      "সাপোর্ট নম্বর কপি হয়েছে!": "Support number copied!",
+      "নম্বর কপি করা যায়নি": "Could not copy number",
+      "নম্বর কপি করা যায়নি—আবার চেষ্টা করুন": "Could not copy number — please try again",
+      "অ্যাপের ক্যাশ পরিষ্কার হয়েছে!": "App cache cleared!",
+      "সব সেভড অ্যাপ মুছে ফেলা হয়েছে": "All saved apps cleared",
+      "লাইট মোড চালু হয়েছে": "Light mode enabled",
+      "ডার্ক মোড চালু হয়েছে": "Dark mode enabled",
+      "নতুন অ্যাপ অ্যালার্ট চালু হয়েছে": "New app alerts enabled",
+      "নতুন অ্যাপ অ্যালার্ট বন্ধ করা হয়েছে": "New app alerts disabled",
+      "অটো আপডেট চেক চালু হয়েছে": "Auto-update check enabled",
+      "অটো আপডেট চেক বন্ধ করা হয়েছে": "Auto-update check disabled",
+      "সর্বাধিক ডাউনলোড সক্রিয়": "Sorted by most downloaded",
+      "সর্বোচ্চ রেটিং সক্রিয়": "Sorted by top rated",
+      "সর্বশেষ আপডেট সক্রিয়": "Sorted by latest update",
+      "ছোট সাইজ সক্রিয়": "Sorted by smallest size",
+      "বের হতে চাইলে আবার ব্যাক চাপুন": "Press back again to exit",
+      "এই অ্যাপটি ইতিমধ্যেই ইনস্টল করা আছে!": "This app is already installed!",
+      "রিপোর্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করবেন।": "Report submitted! Admin will review it.",
+      "রিপোর্ট পাঠাতে সমস্যা হয়েছে": "Failed to submit report",
+      "রিপোর্ট মুছে ফেলা হয়েছে": "Report deleted",
+      "অ্যাপ আপডেট হয়েছে!": "App updated!",
+      "অ্যাপ পাবলিশ হয়েছে!": "App published!",
+      "অ্যাপ ডিলিট হয়েছে": "App deleted",
+      "ডিলিট ব্যর্থ": "Delete failed",
+      "সেভ করতে সমস্যা হয়েছে": "Failed to save",
+      "সাবমিশন সফল! অ্যাডমিন যাচাই করে লাইভ করবেন।": "Submission successful! Admin will review and publish it.",
+      "সাবমিট করতে সমস্যা হয়েছে": "Failed to submit",
+      "এই TrxID টি ইতিমধ্যেই ব্যবহার করা হয়েছে!": "This TrxID has already been used!",
+      "অ্যাপটি অনুমোদিত ও লাইভ হয়েছে!": "App approved and live!",
+      "অনুমোদন ব্যর্থ হয়েছে": "Approval failed",
+      "রিকোয়েস্ট বাতিল করা হয়েছে": "Request rejected",
+      "ইনস্টল বাতিল করা হয়েছে": "Installation cancelled",
+      "BD App Store সফলভাবে ইনস্টল হচ্ছে!": "Installing BD App Store...",
+      "BD App Store সফলভাবে ইনস্টল হয়েছে!": "BD App Store installed successfully!",
+      "BD App Store ইতিমধ্যেই অ্যাপ হিসেবে ইনস্টল করা আছে!": "BD App Store is already installed as an app!",
+      "অ্যাপ ডাউনলোড ও ইনস্টল শুরু হয়েছে!": "App download and install started!",
+      "লোকাল ফাইল (file://) থেকে Google লগইন ব্লক হয়। লাইভ লিংকে খুলুন…": "Google login is blocked on local files (file://). Open the live link…",
+      "শুধু অ্যাডমিন এই পেজ দেখতে পারবেন": "Only admins can view this page",
+      "শুধু অ্যাডমিন এটি পরিবর্তন করতে পারবেন": "Only admins can change this",
+      "প্রোফাইল থেকে Google একাউন্টে লগইন করুন": "Sign in with Google from your profile",
+      "রেটিং ও মতামত দিতে আগে Gmail দিয়ে লগইন করুন": "Sign in with Gmail first to rate and review",
+      "মতামত দিতে প্রথমে Google (Gmail) দিয়ে লগইন করুন": "Sign in with Google (Gmail) first to submit a review",
+      "দয়া করে ১ থেকে ৫ স্টার নির্বাচন করুন": "Please select 1 to 5 stars",
+      "আপনি ইতিমধ্যেই এই অ্যাপে রিভিউ দিয়েছেন!": "You have already reviewed this app!",
+      "আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!": "Your review has been posted!",
+      "রিভিউ পোস্ট করতে সমস্যা হয়েছে": "Failed to post review",
+      "সর্বশেষ আপডেট: ডিসেম্বর ২০২৬": "Last updated: December 2026",
+
     };
 
     const FULL_BN_TO_EN = Object.assign({}, I18N_MAP);
@@ -4216,11 +4466,11 @@
       const hasRelevantAdd = mutations.some(m => m.addedNodes && m.addedNodes.length > 0);
       if (!hasRelevantAdd) return;
       clearTimeout(window._i18nObsTimer);
-      window._i18nObsTimer = setTimeout(() => applyLanguageToDOM(currentLang), 180);
+      window._i18nObsTimer = setTimeout(() => applyLanguageToDOM(currentLang), 16);
     });
     langObserver.observe(document.body, { childList: true, subtree: true });
 
-    setTimeout(() => applyLanguageToDOM(currentLang), 120);
+    applyLanguageToDOM(currentLang);
 
   </script>
 </body>
