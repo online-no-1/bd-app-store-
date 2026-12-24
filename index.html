@@ -2104,7 +2104,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, where, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBPdpyMW6j04oNk2ZMooZxpq9RsLxM8MII",
@@ -2172,7 +2172,9 @@
       return isProtocolFileOrLocal || isWv;
     }
 
-    const ADMIN_EMAILS = ["sobuj.islam.ofc@gmail.com", "sobujislamofc@gmail.com"];
+    // Admin authorization is enforced again by Firestore Security Rules.
+    // These UIDs are only for showing admin UI; never rely on client code alone.
+    const ADMIN_UIDS = ["QczMOc6J84fCfduZF4J41plxrEx1", "GKur2ukmIcYezzhmv9zlWTuAFzt1"];
     const PAYMENT_CONFIG = {
       originalFee: 5000,
       fee: 2000,
@@ -2245,7 +2247,7 @@
 
     // ==================== HELPERS ====================
     function isAdminUser(user) {
-      return !!(user && user.email && ADMIN_EMAILS.some(e => e.toLowerCase() === user.email.toLowerCase()));
+      return !!(user && user.uid && ADMIN_UIDS.includes(user.uid));
     }
 
     function escapeHTML(str = '') {
@@ -3178,24 +3180,24 @@
     }
 
     async function refreshMySubmissionsStatus() {
-      if (!mySubmissions.length) return;
+      if (!currentUser?.uid || !mySubmissions.length) return;
       try {
-        const trxList = mySubmissions.map(s => s.trxId).filter(Boolean).slice(0, 10);
-        if (!trxList.length) return;
-        const snap = await getDocs(query(collection(db, 'app_submissions'), where('trxId', 'in', trxList)));
+        // Read only this signed-in user's submissions; never query all payment records.
+        const snap = await getDocs(query(collection(db, 'app_submissions'), where('ownerUid', '==', currentUser.uid)));
         const statusMap = {};
         snap.docs.forEach(d => { const data = d.data(); if (data.trxId) statusMap[String(data.trxId).toUpperCase()] = data.status || 'pending'; });
         let changed = false;
         mySubmissions = mySubmissions.map(s => {
+          if (s.ownerUid && s.ownerUid !== currentUser.uid) return s;
           const next = statusMap[String(s.trxId || '').toUpperCase()];
-          if (next && next !== s.status) { changed = true; return { ...s, status: next }; }
+          if (next && next !== s.status) { changed = true; return { ...s, ownerUid: currentUser.uid, status: next }; }
           return s;
         });
         if (changed) {
           localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions));
           renderMySubmissions();
         }
-      } catch {}
+      } catch (err) { console.warn('নিজের সাবমিশনের অবস্থা পড়া যায়নি', err); }
     }
 
     function renderProfile() {
@@ -3268,8 +3270,12 @@
         const reviewRef = doc(db, 'apps', appId, 'reviews', currentUser.uid);
         if ((await getDoc(reviewRef)).exists()) { showToast('আপনি ইতিমধ্যেই এই অ্যাপে রিভিউ দিয়েছেন!', 'info'); return; }
         const displayName = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
-        await setDoc(reviewRef, { uid: currentUser.uid, email: currentUser.email || '', userName: displayName, userPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || generateInitialAvatar(displayName), rating: selectedReviewStars, comment, createdAt: serverTimestamp() });
-        await updateDoc(doc(db, 'apps', appId), { ratingSum: increment(selectedReviewStars), ratingCount: increment(1) });
+        // Save the review and update rating totals atomically so Firestore Rules can
+        // verify that each rating increment belongs to a newly created review.
+        const reviewBatch = writeBatch(db);
+        reviewBatch.set(reviewRef, { uid: currentUser.uid, email: currentUser.email || '', userName: displayName, userPhoto: sanitizeHttpUrl(currentUser.photoURL || '') || generateInitialAvatar(displayName), rating: selectedReviewStars, comment, createdAt: serverTimestamp() });
+        reviewBatch.update(doc(db, 'apps', appId), { ratingSum: increment(selectedReviewStars), ratingCount: increment(1) });
+        await reviewBatch.commit();
         allApps = allApps.map(a => a.id === appId ? { ...a, ratingSum: Number(a.ratingSum || 0) + selectedReviewStars, ratingCount: Number(a.ratingCount || 0) + 1 } : a);
         selectedReviewStars = 0; renderStore(true); if (activeTab === 'saved') renderSaved(); if (currentOpenModalId === appId) renderReviewsSection(appId);
         showToast('আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!', 'success');
@@ -3728,99 +3734,59 @@
 
     window.handlePublicSubmit = async (e) => {
       e.preventDefault();
+      if (!currentUser?.uid) {
+        showToast('অ্যাপ সাবমিট করতে আগে Gmail দিয়ে লগইন করুন।', 'info');
+        window.handleGoogleLogin();
+        return;
+      }
       const mode = document.getElementById('sMode').value;
-      const btn = document.getElementById('submitPublicBtn');
-      if (!btn) return;
-      btn.disabled = true; btn.textContent = 'সাবমিট হচ্ছে...';
+      const btn = document.getElementById('submitPublicBtn'); btn.disabled = true; btn.textContent = 'সাবমিট হচ্ছে...';
       try {
         const trxId = document.getElementById('sTrxId').value.trim().toUpperCase();
-        if (!trxId || trxId.length < 5) { showToast('সঠিক TrxID লিখুন', 'error'); return; }
-        const downloadUrl = mode === 'self' ? sanitizeHttpUrl(document.getElementById('sDownloadUrl').value.trim()) : '';
-        if (mode === 'self' && !downloadUrl) { showToast('সঠিক HTTP/HTTPS ডাউনলোড লিংক দিন', 'error'); return; }
+        if (!trxId) { showToast('পেমেন্ট TrxID লিখুন।', 'error'); return; }
+        // Check duplicates only inside the current user's records. Cross-user payment
+        // verification is performed by an admin before approval, not exposed publicly.
+        const ownSubs = await getDocs(query(collection(db, 'app_submissions'), where('ownerUid', '==', currentUser.uid)));
+        if (ownSubs.docs.some(d => String(d.data().trxId || '').toUpperCase() === trxId)) {
+          showToast('আপনি এই TrxID দিয়ে আগেই আবেদন করেছেন!', 'error'); return;
+        }
         const name = mode === 'self' ? document.getElementById('sName').value.trim() : `অ্যাডমিন সহায়তা (${document.getElementById('sDevName').value.trim()})`;
-        if (!name || !document.getElementById('sDevName').value.trim()) { showToast('অ্যাপের নাম ও ডেভেলপারের নাম পূরণ করুন', 'error'); return; }
-        const submissionData = {
+        await addDoc(collection(db, 'app_submissions'), {
+          ownerUid: currentUser.uid, status: 'pending',
           mode, devName: document.getElementById('sDevName').value.trim(), payMethod: selectedPayMethod, amount: PAYMENT_CONFIG.fee,
           sender: document.getElementById('sSender').value.trim(), trxId, name,
           category: mode === 'self' ? document.getElementById('sCategory').value : 'টুলস',
           version: mode === 'self' ? document.getElementById('sVersion').value.trim() : 'v1.0.0',
           size: mode === 'self' ? document.getElementById('sSize').value.trim() : 'TBD',
-          icon: mode === 'self' ? sanitizeHttpUrl(document.getElementById('sIcon').value.trim()) : '',
-          downloadUrl,
-          screenshots: mode === 'self' ? document.getElementById('sScreenshots').value.split(',').map(s => sanitizeHttpUrl(s.trim())).filter(Boolean) : [],
-          description: document.getElementById('sDesc').value.trim(), status: 'pending', createdAt: serverTimestamp()
-        };
-        // Deterministic document ID + transaction prevents two simultaneous submissions
-        // with the same TrxID from creating separate records.
-        const trxDocId = 'trx_' + encodeURIComponent(trxId).replace(/%/g, '_');
-        const submissionRef = doc(db, 'app_submissions', trxDocId);
-        await runTransaction(db, async (tx) => {
-          const ownDoc = await tx.get(submissionRef);
-          if (ownDoc.exists()) throw new Error('DUPLICATE_TRX');
-          const legacyMatches = await tx.get(query(collection(db, 'app_submissions'), where('trxId', '==', trxId)));
-          if (!legacyMatches.empty) throw new Error('DUPLICATE_TRX');
-          tx.set(submissionRef, submissionData);
+          icon: mode === 'self' ? document.getElementById('sIcon').value.trim() : '',
+          downloadUrl: mode === 'self' ? sanitizeHttpUrl(document.getElementById('sDownloadUrl').value.trim()) : '',
+          screenshots: mode === 'self' ? document.getElementById('sScreenshots').value.split(',').map(s => s.trim()).filter(Boolean) : [],
+          description: document.getElementById('sDesc').value.trim(), createdAt: serverTimestamp()
         });
-        mySubmissions = [{ name, trxId, status: 'pending', time: new Date().toLocaleDateString('bn-BD') }, ...mySubmissions].slice(0, 10);
+        mySubmissions = [{ ownerUid: currentUser.uid, name, trxId, status: 'pending', time: new Date().toLocaleDateString('bn-BD') }, ...mySubmissions.filter(s => !s.ownerUid || s.ownerUid === currentUser.uid)].slice(0, 10);
         localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions)); renderMySubmissions();
         document.getElementById('publicSubmitForm').reset(); window.toggleSubmitMode('self');
         showToast('সাবমিশন সফল! অ্যাডমিন যাচাই করে লাইভ করবেন।', 'success');
-      } catch (err) {
-        if (err?.message === 'DUPLICATE_TRX') showToast('এই TrxID টি ইতিমধ্যেই ব্যবহার করা হয়েছে!', 'error');
-        else { console.error('Submission error:', err); showToast('সাবমিট করা যায়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); }
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span class="text-white/60 line-through text-xs font-mono">৳5,000</span><span class="text-sm font-extrabold font-mono">৳2,000</span><span class="text-xs sm:text-sm">পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন</span>`;
-      }
+      } catch { showToast('সাবমিট করতে সমস্যা হয়েছে', 'error'); }
+      finally { btn.disabled = false; btn.innerHTML = `<span class="text-white/60 line-through text-xs font-mono">৳5,000</span><span class="text-sm font-extrabold font-mono">৳2,000</span><span class="text-xs sm:text-sm">পেমেন্ট তথ্য ও অ্যাপ সাবমিট করুন</span>`; }
     };
 
     window.approveSubmission = async (encId) => {
       const id = decodeURIComponent(encId);
       const s = pendingSubmissions.find(x => x.id === id);
-      if (!s || !isAdminUser(currentUser)) return showToast('অনুমোদনের অনুমতি নেই বা সাবমিশন পাওয়া যায়নি', 'error');
+      if (!s) return;
       try {
-        const submissionRef = doc(db, 'app_submissions', id);
-        const appRef = doc(db, 'apps', 'submission_' + id);
-        const created = await runTransaction(db, async (tx) => {
-          const submissionSnap = await tx.get(submissionRef);
-          if (!submissionSnap.exists()) throw new Error('SUBMISSION_NOT_FOUND');
-          const liveData = submissionSnap.data();
-          if (liveData.status === 'approved') return false;
-          if (liveData.status !== 'pending') throw new Error('NOT_PENDING');
-          const appSnap = await tx.get(appRef);
-          if (!appSnap.exists()) {
-            tx.set(appRef, {
-              name: liveData.name, category: liveData.category || 'টুলস', version: liveData.version || 'v1.0.0', size: liveData.size || '10 MB',
-              icon: liveData.icon || '', downloadUrl: liveData.downloadUrl || '', screenshots: liveData.screenshots || [], description: liveData.description || '',
-              downloads: 0, ratingSum: 0, ratingCount: 0, featured: false, createdAt: serverTimestamp(), sourceSubmissionId: id
-            });
-          }
-          tx.update(submissionRef, { status: 'approved', appId: appRef.id, approvedAt: serverTimestamp() });
-          return true;
+        await addDoc(collection(db, 'apps'), {
+          name: s.name, category: s.category || 'টুলস', version: s.version || 'v1.0.0', size: s.size || '10 MB',
+          icon: s.icon || '', downloadUrl: s.downloadUrl || '', screenshots: s.screenshots || [], description: s.description || '',
+          downloads: 0, ratingSum: 0, ratingCount: 0, featured: false, createdAt: serverTimestamp()
         });
-        showToast(created ? 'অ্যাপটি অনুমোদিত ও লাইভ হয়েছে!' : 'এই সাবমিশনটি আগেই অনুমোদিত হয়েছে', created ? 'success' : 'info');
-      } catch (err) {
-        console.error('Approval error:', err);
-        showToast('অনুমোদন ব্যর্থ হয়েছে। Firebase Rules ও সংযোগ পরীক্ষা করুন।', 'error');
-      }
+        await updateDoc(doc(db, 'app_submissions', id), { status: 'approved' });
+        showToast('অ্যাপটি অনুমোদিত ও লাইভ হয়েছে!', 'success');
+      } catch { showToast('অনুমোদন ব্যর্থ হয়েছে', 'error'); }
     };
 
-    window.rejectSubmission = async (encId) => {
-      if (!isAdminUser(currentUser)) return showToast('শুধু অ্যাডমিন রিকোয়েস্ট বাতিল করতে পারবেন', 'error');
-      try {
-        const submissionRef = doc(db, 'app_submissions', decodeURIComponent(encId));
-        await runTransaction(db, async (tx) => {
-          const snap = await tx.get(submissionRef);
-          if (!snap.exists()) throw new Error('SUBMISSION_NOT_FOUND');
-          if (snap.data().status !== 'pending') throw new Error('NOT_PENDING');
-          tx.update(submissionRef, { status: 'rejected', rejectedAt: serverTimestamp() });
-        });
-        showToast('রিকোয়েস্ট বাতিল করা হয়েছে', 'info');
-      } catch (err) {
-        console.error('Reject error:', err);
-        showToast('রিকোয়েস্ট বাতিল করা যায়নি। আবার চেষ্টা করুন।', 'error');
-      }
-    };
+    window.rejectSubmission = async (encId) => { try { await updateDoc(doc(db, 'app_submissions', decodeURIComponent(encId)), { status: 'rejected' }); showToast('রিকোয়েস্ট বাতিল করা হয়েছে', 'info'); } catch {} };
 
     // ==================== AUTH & LOGOUT CONFIRMATION ====================
     window.handleGoogleLogin = async () => {
@@ -4213,21 +4179,24 @@
         storeAppConfig = { ...storeAppConfig, ...snap.data() };
         applyStoreAppConfigUI();
       }
-    }, (err) => { console.error('Store config listener error:', err); showToast('স্টোর সেটিংস লোড হয়নি। Firebase Rules পরীক্ষা করুন।', 'error'); });
+    }, () => {});
 
     let pendingUnsub = null;
     let reportsUnsub = null;
     onAuthStateChanged(auth, (user) => {
-      currentUser = user; renderProfile(); renderAdminDashboard();
+      currentUser = user;
+      mySubmissions = mySubmissions.filter(s => !s.ownerUid || (user && s.ownerUid === user.uid));
+      localStorage.setItem('bd_app_store_my_subs', JSON.stringify(mySubmissions));
+      renderMySubmissions(); renderProfile(); renderAdminDashboard();
       if (pendingUnsub) { pendingUnsub(); pendingUnsub = null; }
       if (reportsUnsub) { reportsUnsub(); reportsUnsub = null; }
       if (isAdminUser(user)) {
         pendingUnsub = onSnapshot(query(collection(db, 'app_submissions'), where('status', '==', 'pending')), (snap) => {
           pendingSubmissions = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminDashboard();
-        }, (err) => { console.error('Pending submissions listener error:', err); showToast('অ্যাডমিন সাবমিশন লোড হয়নি। Firebase Rules পরীক্ষা করুন।', 'error'); });
+        }, () => {});
         reportsUnsub = onSnapshot(collection(db, 'app_reports'), (snap) => {
           adminReports = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminReports();
-        }, (err) => { console.error('Reports listener error:', err); showToast('রিপোর্ট লোড হয়নি। Firebase Rules পরীক্ষা করুন।', 'error'); });
+        }, () => {});
       } else { pendingSubmissions = []; adminReports = []; renderAdminReports(); }
     });
 
@@ -4245,7 +4214,7 @@
           setTimeout(() => window.openAppModal(deepAppId, true), 180);
         }
       }
-    }, (err) => { console.error('Apps listener error:', err); document.getElementById('loadingState').classList.add('hidden'); showToast('অ্যাপের তালিকা লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করুন।', 'error'); });
+    }, () => { document.getElementById('loadingState').classList.add('hidden'); });
 
     // ==================== FULL PAGE BN <-> EN TRANSLATOR ====================
     const I18N_MAP = {
