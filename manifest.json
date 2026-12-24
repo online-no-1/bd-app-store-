@@ -1,0 +1,25 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "BD App Store",
+  "orientation": "any",
+  "scope": "/bd-app-store-live/",
+  "short_name": "BD Store",
+  "start_url": "/bd-app-store-live/",
+  "theme_color": "#ffffff",
+  "id": "bd-app-store-live",
+  "description": "App Store - Android apps and games download store",
+  "icons": [
+    {
+      "src": "bd apps icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "bd apps icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
