@@ -102,7 +102,19 @@
     html.light .bg-gradient-to-r.from-red-600 .text-white,
     html.light .bg-gradient-to-r.from-amber-500 .text-white,
     html.light #toastMsg,
-    html.light #screenshotLightbox .text-white { color: #FFFFFF; }
+    html.light #screenshotLightbox .text-white,
+    html.light .bg-red-600,
+    html.light .bg-blue-600,
+    html.light .bg-emerald-600,
+    html.light .bg-indigo-600,
+    html.light .bg-slate-800,
+    html.light #confirmModal #confirmDeleteBtn,
+    html.light #confirmModal button.bg-slate-800,
+    html.light #pwaInstallBanner button.bg-gradient-to-r,
+    html.light #legalDocModal button.bg-blue-600 { color: #FFFFFF !important; }
+    html.light #confirmModal button.bg-slate-800 { background-color: #E2E8F0 !important; color: #0F172A !important; border: 1px solid rgba(15, 23, 42, 0.14) !important; }
+    html.light #confirmModal #confirmDeleteBtn { background-color: #DC2626 !important; color: #FFFFFF !important; }
+    html.light #pwaInstallBanner button.bg-gradient-to-r { color: #FFFFFF !important; }
     html.light .hero-gradient span.text-slate-950 { color: #0F172A; }
 
     html.light .text-slate-200, html.light .text-slate-300 { color: #1E293B !important; }
@@ -1483,7 +1495,7 @@
             </div>
             <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Live Sync</span>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">অ্যাপ ওপেন হলে বা <strong class="text-white">Install App (PWA)</strong> চাপলে যে পপআপটি আসে, সেখানে <strong class="text-white">"ইন্সটল করুন"</strong> বাটনে ক্লিক করলে PWA ইনস্টল প্রম্পট চালু হবে; না থাকলে নিচের ডাইরেক্ট APK লিংক ব্যবহার করা যাবে।</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">অ্যাপ ওপেন হলে বা <strong class="text-white">Install App (PWA)</strong> চাপলে যে পপআপটি আসে, সেখানে <strong class="text-white">"ইন্সটল করুন"</strong> বাটনে ক্লিক করলে সরাসরি নিচের ডাইরেক্ট APK লিংকটি ডাউনলোড/ইনস্টল হবে। লিংক ফাঁকা থাকলে PWA ইনস্টল প্রম্পট চালু হবে।</p>
           <form onsubmit="handleSaveStoreAppConfig(event)" class="space-y-3">
             <div class="flex items-center gap-3">
               <img id="saIconPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e293b'/%3E%3Cpath d='M32 16l14 8v16l-14 8-14-8V24z' fill='none' stroke='%233b82f6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 border border-white/10 shrink-0" alt="Preview">
@@ -2782,6 +2794,29 @@
     };
 
     window.triggerPwaInstall = async () => {
+      const rawDirectUrl = sanitizeHttpUrl(storeAppConfig.downloadUrl || '');
+      if (rawDirectUrl) {
+        let finalUrl = rawDirectUrl;
+        const driveMatch = finalUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+          finalUrl = `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+        }
+        try {
+          const link = document.createElement('a');
+          link.href = finalUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        } catch {
+          window.open(finalUrl, '_blank', 'noopener,noreferrer');
+        }
+        showToast('অ্যাপ ডাউনলোড ও ইনস্টল শুরু হয়েছে!', 'success');
+        window.dismissPwaBanner();
+        return;
+      }
+
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (isStandalone) {
         showToast('BD App Store ইতিমধ্যেই অ্যাপ হিসেবে ইনস্টল করা আছে!', 'success');
@@ -3766,7 +3801,11 @@
       "BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড": "BD App Store — Free & Safe Android APK Apps and Games Download",
       "BD App Store থেকে সরাসরি ফ্রি, দ্রুত এবং নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ, গেমস ও টুলস ডাউনলোড করুন।": "Download free, fast, and safe Android APK apps, games, and tools directly from BD App Store.",
       "BD App Store ইনস্টল করুন": "Install BD App Store",
+      "BD App Store ইন্সটল করুন": "Install BD App Store",
       "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি অ্যাপের মতো দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone so you can use it as fast as a native app without a browser.",
+      "আপনার ফোনে অ্যাপ হিসেবে ইনস্টল করে নিন—তাহলে ব্রাউজার ছাড়াই সরাসরি দ্রুত ব্যবহার করতে পারবেন।": "Install it as an app on your phone so you can use it quickly right from your home screen without a browser.",
+      "BD App Store": "BD App Store",
+      "অ্যাপ ইনস্টল করুন": "Install App",
       "ইন্সটল করুন": "Install Now",
       "পরে করবো": "Maybe Later",
       "বন্ধ করুন": "Close",
@@ -4170,10 +4209,14 @@
       showToast(lang === 'en' ? 'Language switched to English' : 'ভাষা বাংলায় পরিবর্তন হয়েছে', 'info');
     };
 
-    const langObserver = new MutationObserver(() => {
+    const langObserver = new MutationObserver((mutations) => {
       if (isTranslating) return;
+      // Ignore pure download progress ticks so text never flickers during install
+      if (Object.keys(dlStates).length > 0) return;
+      const hasRelevantAdd = mutations.some(m => m.addedNodes && m.addedNodes.length > 0);
+      if (!hasRelevantAdd) return;
       clearTimeout(window._i18nObsTimer);
-      window._i18nObsTimer = setTimeout(() => applyLanguageToDOM(currentLang), 40);
+      window._i18nObsTimer = setTimeout(() => applyLanguageToDOM(currentLang), 180);
     });
     langObserver.observe(document.body, { childList: true, subtree: true });
 
