@@ -115,7 +115,7 @@
     html.light #confirmModal button.bg-slate-800 { background-color: #E2E8F0 !important; color: #0F172A !important; border: 1px solid rgba(15, 23, 42, 0.14) !important; }
     html.light #confirmModal #confirmDeleteBtn { background-color: #DC2626 !important; color: #FFFFFF !important; }
     html.light #pwaInstallBanner button.bg-gradient-to-r { color: #FFFFFF !important; }
-    html.light .hero-gradient span.text-slate-950 { color: #0F172A; }
+    html.light .hero-gradient span.text-slate-950, html.light #heroSlideCta { color: #0F172A !important; }
 
     html.light .text-slate-200, html.light .text-slate-300 { color: #1E293B !important; }
     html.light .text-slate-400 { color: #334155 !important; }
@@ -415,24 +415,28 @@
     html.modal-open, html.modal-open body { overflow: hidden; }
     .hero-slide-anim { animation: heroFadeIn 0.32s ease; }
     .hero-fixed-frame {
-      height: 196px;
+      min-height: 218px;
+      height: auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .hero-slide-stage {
-      height: 92px;
+      min-height: 118px;
+      height: auto;
       display: flex;
       align-items: center;
-      overflow: hidden;
+      overflow: visible;
+      padding: 6px 0;
     }
     #heroSlideTitle {
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
+      display: block;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      line-height: 1.45;
+      padding-top: 2px;
+      padding-bottom: 2px;
     }
     #heroSlideDesc {
       display: -webkit-box;
@@ -440,9 +444,9 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.4;
-      min-height: 2.8em;
-      max-height: 2.8em;
+      line-height: 1.5;
+      min-height: 3em;
+      max-height: 3.1em;
       word-break: break-word;
     }
     @keyframes heroFadeIn { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -742,7 +746,7 @@
       <div id="heroCarouselWrapper" onmouseenter="pauseHeroCarousel()" onmouseleave="resumeHeroCarousel()" class="hero-shimmer hero-fixed-frame relative overflow-hidden hero-gradient rounded-3xl p-5 shadow-2xl shadow-indigo-950/40 border border-white/20 transition-all">
         <div id="heroSlideBgLayer" class="hidden absolute inset-0 z-0 pointer-events-none bg-cover bg-center opacity-70 scale-[1.02] transition-all duration-500"></div>
         <div id="heroSlideBgScrim" class="hidden absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-slate-950/75 via-slate-950/45 to-slate-950/20"></div>
-        <div class="relative z-10 flex items-center justify-between gap-2 mb-2.5">
+        <div class="relative z-10 flex items-center justify-between gap-2 mb-1">
           <div class="inline-flex items-center gap-1.5 bg-black/25 backdrop-blur-md border border-white/15 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase text-white">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping"></span>
             <span id="heroSlideBadge">Verified Store</span>
@@ -760,8 +764,8 @@
             <div class="space-y-1.5 min-w-0 flex-1">
               <h2 id="heroSlideTitle" class="text-lg font-extrabold text-white drop-shadow-sm truncate">BD App Store</h2>
               <p id="heroSlideDesc" class="text-xs text-white/90 line-clamp-2">নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।</p>
-              <div class="pt-0.5 flex items-center gap-2">
-                <span id="heroSlideCta" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-950 bg-white hover:bg-blue-50 px-3.5 py-1 rounded-full shadow-md transition whitespace-nowrap">বিস্তারিত দেখুন →</span>
+              <div class="pt-1.5 pb-1 flex items-center gap-2">
+                <span id="heroSlideCta" style="color:#0F172A;" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-950 bg-white hover:bg-blue-50 px-3.5 py-1.5 rounded-full shadow-md transition whitespace-nowrap leading-normal">বিস্তারিত দেখুন →</span>
                 <span id="heroSlideTag" class="text-[10px] font-semibold text-white/90 bg-white/15 px-2 py-0.5 rounded-full whitespace-nowrap">Trending</span>
               </div>
             </div>
@@ -771,7 +775,7 @@
           </div>
         </div>
 
-        <div class="relative z-10 mt-3 space-y-2">
+        <div class="relative z-10 mt-2 space-y-2">
           <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
             <div id="heroProgressBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 12.5%;"></div>
           </div>
@@ -1294,26 +1298,26 @@
             <p class="text-[10px] text-slate-400">সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট</p>
           </div>
         </div>
-        <div class="flex items-center justify-center gap-3.5 py-1">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="flex items-center justify-center w-11 h-11 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #1877F2;">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
+        <div class="flex items-center justify-start gap-2.5 py-1 flex-wrap">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #1877F2;">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
               <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/>
             </svg>
           </a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="flex items-center justify-center w-11 h-11 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
             </svg>
           </a>
-          <a href="https://wa.me/8801906684756" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (01906684756)" class="flex items-center justify-center w-11 h-11 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #25D366;">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
+          <a href="https://wa.me/8801906684756" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (01906684756)" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #25D366;">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
               <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
             </svg>
           </a>
-          <a href="mailto:sobuj.islam.ofc@gmail.com" aria-label="Email" title="Email Admin" class="flex items-center justify-center w-11 h-11 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.10);">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <a href="mailto:sobuj.islam.ofc@gmail.com" aria-label="Email" title="Email Admin" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M22 6.5V17.5C22 18.6 21.1 19.5 20 19.5H18V9.2L12 13.7L6 9.2V19.5H4C2.9 19.5 2 18.6 2 17.5V6.5C2 5.4 2.9 4.5 4 4.5H4.5L12 10.1L19.5 4.5H20C21.1 4.5 22 5.4 22 6.5Z" fill="#EA4335"/>
               <path d="M18 9.2V19.5H20C21.1 19.5 22 18.6 22 17.5V6.5L18 9.2Z" fill="#34A853"/>
               <path d="M2 6.5V17.5C2 18.6 2.9 19.5 4 19.5H6V9.2L2 6.5Z" fill="#4285F4"/>
@@ -1322,12 +1326,11 @@
               <path d="M2 6.5L6 9.2V6.8L3.5 4.9C2.6 5.1 2 5.7 2 6.5Z" fill="#C5221F"/>
             </svg>
           </a>
-          <button type="button" onclick="copySupportContact()" aria-label="নম্বর কপি" title="নম্বর কপি (01906684756)" class="flex items-center justify-center w-11 h-11 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
-            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          <a href="tel:01906684756" aria-label="সরাসরি কল" title="কল করুন (01906684756)" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: linear-gradient(135deg, #2563EB, #1D4ED8);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
-          </button>
+          </a>
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
           <div class="flex items-center gap-3">
@@ -1608,15 +1611,7 @@
     </div>
 
     <div id="lightboxStage" class="relative flex-1 w-full max-w-2xl mx-auto flex items-center justify-center overflow-hidden touch-none" onclick="event.stopPropagation()">
-      <button type="button" id="lightboxPrevBtn" onclick="prevLightboxSlide()" aria-label="আগের ছবি" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-blue-600/90 text-white border border-white/20 backdrop-blur-md shadow-xl flex items-center justify-center transition active:scale-90">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-
       <div id="lightboxTrack" class="lightbox-track"></div>
-
-      <button type="button" id="lightboxNextBtn" onclick="nextLightboxSlide()" aria-label="পরের ছবি" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-blue-600/90 text-white border border-white/20 backdrop-blur-md shadow-xl flex items-center justify-center transition active:scale-90">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-      </button>
     </div>
 
     <div class="w-full max-w-lg mx-auto px-4 pt-3 pb-6 space-y-3 z-20 text-center" onclick="event.stopPropagation()">
@@ -1682,144 +1677,312 @@
     </div>
   </div>
 
-  <!-- REDESIGNED SMART INTERACTIVE UPLOAD GUIDE BOTTOM-SHEET MODAL (01-06) -->
+  <!-- REDESIGNED SMART INTERACTIVE FULLSCREEN UPLOAD GUIDE MODAL (01-06) -->
   <div id="uploadGuideModal" class="fixed inset-0 z-[72] hidden">
     <div id="uploadGuideBackdrop" onclick="closeUploadGuideModal()" class="sheet-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
-    <div id="uploadGuidePanel" class="sheet-panel modal-surface absolute bottom-0 left-0 right-0 max-w-lg mx-auto bg-[#0D1322] border-t border-white/15 rounded-t-3xl max-h-[90vh] overflow-y-auto no-scrollbar translate-y-full text-slate-100">
-      <div class="sticky top-0 z-20 bg-inherit pt-3 pb-3 px-5 border-b border-white/10 space-y-2.5">
-        <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto"></div>
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="section-label text-blue-400">Smart Upload Blueprint</span>
-              <span id="guideChecklistBadge" class="text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 px-2 py-0.5 rounded-full">0 / 6 Ready</span>
+    <div id="uploadGuidePanel" class="sheet-panel modal-surface fixed inset-0 w-full h-full max-w-none mx-auto bg-[#0D1322] rounded-none max-h-screen overflow-y-auto no-scrollbar translate-y-full text-slate-100 flex flex-col">
+      <!-- Sticky Top Header -->
+      <div class="sticky top-0 z-20 bg-inherit/95 backdrop-blur-xl pt-4 pb-3.5 px-4 sm:px-6 border-b border-white/10 shadow-sm">
+        <div class="max-w-2xl mx-auto space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-900/30">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="section-label text-blue-400">Smart Upload Blueprint</span>
+                  <span id="guideChecklistBadge" class="text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 px-2 py-0.5 rounded-full">0 / 6 Ready</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold truncate mt-0.5">কিভাবে আপলোড করবেন? (বিস্তারিত গাইড)</h3>
+              </div>
             </div>
-            <h3 class="text-base font-extrabold">কিভাবে আপলোড করবেন? (সিরিয়াল গাইড)</h3>
+            <button type="button" onclick="closeUploadGuideModal()" aria-label="গাইড বন্ধ করুন" class="w-10 h-10 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center active:scale-95 transition shrink-0 hover:text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
           </div>
-          <button type="button" onclick="closeUploadGuideModal()" aria-label="গাইড বন্ধ করুন" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center active:scale-95 transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-guide-filter="all" onclick="filterUploadGuide('all')" class="guide-pill guide-pill-active px-3 py-1 rounded-full text-[11px] font-bold border border-white/10 whitespace-nowrap shrink-0 transition">সব (৬)</button>
-          <button type="button" data-guide-filter="setup" onclick="filterUploadGuide('setup')" class="guide-pill px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/70 text-slate-300 border border-white/10 whitespace-nowrap shrink-0 transition">পেমেন্ট ও লিংক</button>
-          <button type="button" data-guide-filter="media" onclick="filterUploadGuide('media')" class="guide-pill px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/70 text-slate-300 border border-white/10 whitespace-nowrap shrink-0 transition">আইকন ও ছবি</button>
-          <button type="button" data-guide-filter="support" onclick="filterUploadGuide('support')" class="guide-pill px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/70 text-slate-300 border border-white/10 whitespace-nowrap shrink-0 transition">সহায়তা ও নিয়ম</button>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-guide-filter="all" onclick="filterUploadGuide('all')" class="guide-pill guide-pill-active px-3.5 py-1.5 rounded-full text-[11px] font-bold border border-white/10 whitespace-nowrap shrink-0 transition">সব (৬)</button>
+            <button type="button" data-guide-filter="setup" onclick="filterUploadGuide('setup')" class="guide-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-800/70 text-slate-300 border border-white/10 whitespace-nowrap shrink-0 transition">পেমেন্ট ও লিংক</button>
+            <button type="button" data-guide-filter="media" onclick="filterUploadGuide('media')" class="guide-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-800/70 text-slate-300 border border-white/10 whitespace-nowrap shrink-0 transition">আইকন ও ছবি</button>
+            <button type="button" data-guide-filter="support" onclick="filterUploadGuide('support')" class="guide-pill px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-800/70 text-slate-300 border border-white/10 whitespace-nowrap shrink-0 transition">সহায়তা ও নিয়ম</button>
+          </div>
         </div>
       </div>
 
-      <div class="p-5 space-y-3 pb-8">
-        <div class="glass-card rounded-2xl p-3 space-y-2 border border-blue-500/20">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="font-bold text-slate-200">আপনার আপলোড রেডিনেস চেকলিস্ট</span>
-            <span id="guideProgressPct" class="font-mono font-bold text-blue-400">0%</span>
+      <!-- Full Screen Scrollable Body -->
+      <div class="flex-1 w-full max-w-2xl mx-auto p-4 sm:p-6 space-y-3.5 pb-28">
+        <!-- Readiness Checklist Card -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 border border-blue-500/25 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-xs font-extrabold text-slate-100 block truncate">আপনার আপলোড রেডিনেস চেকলিস্ট</span>
+                <span class="text-[10px] text-slate-400 block truncate">সব ধাপ টিক দিয়ে প্রস্তুতি নিশ্চিত করুন</span>
+              </div>
+            </div>
+            <span id="guideProgressPct" class="text-sm font-mono font-extrabold text-blue-400 bg-blue-500/15 px-2.5 py-1 rounded-xl border border-blue-500/25 shrink-0">0%</span>
           </div>
-          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-            <div id="guideProgressBar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+          <div class="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden">
+            <div id="guideProgressBar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 transition-all duration-300 rounded-full" style="width: 0%;"></div>
           </div>
-          <p class="text-[10px] text-slate-400">প্রতিটি ধাপের পাশে চেকবক্সে টিক দিয়ে দেখুন আপনার সব কিছু প্রস্তুত কি না।</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">প্রতিটি ধাপ ভালোভাবে পড়ে সম্পন্ন করে পাশে থাকা চেকবক্সে টিক দিন। সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।</p>
         </div>
 
-        <details data-guide-cat="setup" open class="glass-card rounded-2xl overflow-hidden group border border-pink-500/20">
-          <summary class="px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer list-none">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(1, this.checked)" class="guide-check w-4 h-4 accent-pink-500 rounded shrink-0">
-              <span class="w-7 h-7 rounded-xl bg-pink-500/15 text-pink-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">01</span>
-              <span class="text-sm font-bold truncate">পেমেন্ট ও TrxID যাচাই</span>
+        <!-- Step 01 -->
+        <details data-guide-cat="setup" open class="glass-card rounded-3xl overflow-hidden group border border-pink-500/25 transition-all">
+          <summary class="px-4 py-4 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(1, this.checked)" class="guide-check w-4 h-4 accent-pink-500 rounded shrink-0 cursor-pointer">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 border border-pink-500/30 text-pink-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">01</span>
+              <div class="min-w-0">
+                <span class="text-sm font-extrabold block truncate">পেমেন্ট ও TrxID যাচাই</span>
+                <span class="text-[11px] text-slate-400 block truncate">বিকাশ, নগদ বা রকেটে Send Money করে TrxID সংগ্রহ</span>
+              </div>
             </div>
-            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            <span class="w-7 h-7 rounded-lg bg-slate-800/60 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </summary>
-          <div class="px-4 pb-3.5 pt-2 text-xs text-slate-300 leading-relaxed space-y-2 border-t border-white/5">
-            <p>• বিকাশ/নগদ/রকেট সিলেক্ট করে <strong class="text-white">"কপি নম্বর"</strong> চাপুন এবং <strong class="text-emerald-400">৳2,000 Send Money</strong> করুন (৳5,000 থেকে 60% ছাড়)।</p>
-            <div class="flex items-center justify-between bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2">
-              <span class="text-[10px] font-mono text-amber-300">উদাহরণ TrxID: BL45X9K2PQ</span>
-              <button type="button" onclick="copyGuideSample('BL45X9K2PQ', 'নমুনা TrxID')" class="text-[10px] font-bold text-blue-400 hover:underline">কপি</button>
+          <div class="px-4 pb-4 pt-3 text-xs text-slate-300 leading-relaxed space-y-3 border-t border-white/10">
+            <p class="font-bold text-slate-100">সহজ ধাপসমূহ:</p>
+            <div class="space-y-2">
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+                <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>পাবলিশ পেজের Step 01 থেকে বিকাশ, নগদ বা রকেট নির্বাচন করুন।</span>
+              </div>
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+                <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span>নিরাপত্তার জন্য নম্বরটি আংশিক গোপন থাকে—তাই কপি নম্বর বাটনে চাপ দিয়ে পূর্ণ নম্বর কপি করুন।</span>
+              </div>
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+                <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>আপনার মোবাইল ব্যাংকিং অ্যাপ থেকে Send Money অপশনে গিয়ে ৳2,000 পাঠান (নিয়মিত ফি ৳5,000 থেকে ৬০% ছাড়)।</span>
+              </div>
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+                <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <span>পেমেন্ট সফল হলে কনফার্মেশন SMS থেকে Transaction ID (TrxID) কপি করে রাখুন।</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-slate-950/70 border border-white/10 rounded-2xl px-3.5 py-2.5 gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] text-slate-400 block">নমুনা Transaction ID</span>
+                <span class="text-xs font-mono font-bold text-amber-300">BL45X9K2PQ</span>
+              </div>
+              <button type="button" onclick="copyGuideSample('BL45X9K2PQ', 'নমুনা TrxID')" class="px-3.5 py-1.5 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/25 text-[11px] font-bold hover:bg-blue-500/25 transition shrink-0">কপি</button>
+            </div>
+            <div class="bg-amber-500/10 border border-amber-500/25 rounded-2xl p-3 text-[11px] text-amber-300 flex items-start gap-2">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>গুরুত্বপূর্ণ: একই TrxID দ্বিতীয়বার ব্যবহার করা যাবে না। যে নম্বর থেকে টাকা পাঠিয়েছেন, ফর্মে ঠিক সেই নম্বরটিই লিখুন।</span>
             </div>
           </div>
         </details>
 
-        <details data-guide-cat="setup" class="glass-card rounded-2xl overflow-hidden group border border-cyan-500/20">
-          <summary class="px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer list-none">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(2, this.checked)" class="guide-check w-4 h-4 accent-cyan-500 rounded shrink-0">
-              <span class="w-7 h-7 rounded-xl bg-cyan-500/15 text-cyan-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">02</span>
-              <span class="text-sm font-bold truncate">ডাইরেক্ট APK হোস্টিং লিংক</span>
+        <!-- Step 02 -->
+        <details data-guide-cat="setup" class="glass-card rounded-3xl overflow-hidden group border border-cyan-500/25 transition-all">
+          <summary class="px-4 py-4 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(2, this.checked)" class="guide-check w-4 h-4 accent-cyan-500 rounded shrink-0 cursor-pointer">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 text-cyan-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">02</span>
+              <div class="min-w-0">
+                <span class="text-sm font-extrabold block truncate">ডাইরেক্ট APK হোস্টিং লিংক</span>
+                <span class="text-[11px] text-slate-400 block truncate">GitHub, Google Drive বা MediaFire থেকে সঠিক লিংক তৈরি</span>
+              </div>
             </div>
-            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            <span class="w-7 h-7 rounded-lg bg-slate-800/60 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </summary>
-          <div class="px-4 pb-3.5 pt-2 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
-            <p>• <strong class="text-white">GitHub Releases (সেরা):</strong> দ্রুততম ও স্থায়ী APK ডাউনলোড স্পিড পাওয়া যায়।</p>
-            <p>• <strong class="text-white">Google Drive:</strong> Share → <span class="text-blue-400">Anyone with the link (Viewer)</span> চালু রাখুন।</p>
-            <p>• <strong class="text-white">MediaFire / Dropbox:</strong> ডাইরেক্ট শেয়ার লিংক ব্যবহার করুন।</p>
+          <div class="px-4 pb-4 pt-3 text-xs text-slate-300 leading-relaxed space-y-3 border-t border-white/10">
+            <p class="text-[11px] text-slate-400">ব্যবহারকারীরা যাতে কোনো ঝামেলা ছাড়াই দ্রুত আপনার অ্যাপটি ডাউনলোড করতে পারেন, সেজন্য নিচের যেকোনো একটি বিশ্বস্ত মাধ্যম ব্যবহার করুন:</p>
+            <div class="grid grid-cols-1 gap-2">
+              <div class="bg-slate-950/60 border border-emerald-500/25 rounded-2xl p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-emerald-400 text-xs">GitHub Releases (সবচেয়ে সেরা)</strong>
+                  <span class="text-[9px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">সুপারিশকৃত</span>
+                </div>
+                <p class="text-[11px] text-slate-400">আপনার GitHub রিপোজিটরিতে একটি Release তৈরি করে .apk ফাইল আপলোড করুন। এরপর ফাইলের ডাউনলোড লিংকটি কপি করে দিন—এটি সবচেয়ে দ্রুত ও স্থায়ী।</p>
+              </div>
+              <div class="bg-slate-950/60 border border-blue-500/20 rounded-2xl p-3 space-y-1">
+                <strong class="text-blue-400 text-xs">Google Drive</strong>
+                <p class="text-[11px] text-slate-400">APK ফাইলটি আপলোড করে Share অপশনে যান এবং General Access অবশ্যই "Anyone with the link (Viewer)" করে লিংক কপি করুন।</p>
+              </div>
+              <div class="bg-slate-950/60 border border-indigo-500/20 rounded-2xl p-3 space-y-1">
+                <strong class="text-indigo-400 text-xs">MediaFire / Dropbox</strong>
+                <p class="text-[11px] text-slate-400">ফাইল আপলোড করার পর ডাইরেক্ট শেয়ার লিংক কপি করুন। পাসওয়ার্ড প্রটেক্টেড বা মেয়াদোত্তীর্ণ লিংক দিবেন না।</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-slate-950/70 border border-white/10 rounded-2xl px-3.5 py-2.5 gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] text-slate-400 block">নমুনা APK লিংক</span>
+                <span class="text-[10px] font-mono text-cyan-300 block truncate">https://github.com/user/repo/releases/download/v1.0/app.apk</span>
+              </div>
+              <button type="button" onclick="copyGuideSample('https://github.com/user/repo/releases/download/v1.0/app.apk', 'নমুনা APK লিংক')" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/25 text-[11px] font-bold">কপি</button>
+            </div>
           </div>
         </details>
 
-        <details data-guide-cat="media" class="glass-card rounded-2xl overflow-hidden group border border-indigo-500/20">
-          <summary class="px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer list-none">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(3, this.checked)" class="guide-check w-4 h-4 accent-indigo-500 rounded shrink-0">
-              <span class="w-7 h-7 rounded-xl bg-indigo-500/15 text-indigo-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">03</span>
-              <span class="text-sm font-bold truncate">আইকন ও HD স্ক্রিনশট URL</span>
+        <!-- Step 03 -->
+        <details data-guide-cat="media" class="glass-card rounded-3xl overflow-hidden group border border-indigo-500/25 transition-all">
+          <summary class="px-4 py-4 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(3, this.checked)" class="guide-check w-4 h-4 accent-indigo-500 rounded shrink-0 cursor-pointer">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-indigo-500/30 text-indigo-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">03</span>
+              <div class="min-w-0">
+                <span class="text-sm font-extrabold block truncate">আইকন ও HD স্ক্রিনশট URL</span>
+                <span class="text-[11px] text-slate-400 block truncate">সঠিক সাইজ ও Direct Image Link নেওয়ার নিয়ম</span>
+              </div>
             </div>
-            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            <span class="w-7 h-7 rounded-lg bg-slate-800/60 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </summary>
-          <div class="px-4 pb-3.5 pt-2 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
-            <p>• <strong class="text-white">ImgBB / Postimages:</strong> ছবি আপলোড করে <span class="text-emerald-400">Direct Link</span> (<code class="font-mono">.png/.jpg</code>) কপি করুন।</p>
-            <p>• একাধিক স্ক্রিনশট দিতে কমা (<code class="font-mono">,</code>) দিয়ে আলাদা করে লিখুন।</p>
-            <p>• আইকন ৫১২×৫১২px এবং স্ক্রিনশট পোর্ট্রেট (9:16) হলে সবচেয়ে সুন্দর দেখায়।</p>
+          <div class="px-4 pb-4 pt-3 text-xs text-slate-300 leading-relaxed space-y-3 border-t border-white/10">
+            <p class="text-[11px] text-slate-400">অ্যাপটিকে স্টোরে প্রফেশনাল ও আকর্ষণীয় দেখাতে পরিষ্কার আইকন ও স্ক্রিনশট ব্যবহার করা খুবই জরুরি।</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-slate-950/60 border border-indigo-500/20 rounded-2xl p-3 space-y-1">
+                <p class="text-xs font-bold text-indigo-400">অ্যাপ আইকন</p>
+                <p class="text-[10px] text-slate-400">সাইজ: 512 × 512 px (বর্গাকার)</p>
+                <p class="text-[10px] text-slate-400">ফরম্যাট: PNG বা JPG</p>
+              </div>
+              <div class="bg-slate-950/60 border border-blue-500/20 rounded-2xl p-3 space-y-1">
+                <p class="text-xs font-bold text-blue-400">স্ক্রিনশট (ঐচ্ছিক)</p>
+                <p class="text-[10px] text-slate-400">অনুপাত: 9:16 পোর্ট্রেট</p>
+                <p class="text-[10px] text-slate-400">সংখ্যা: ২–৫টি ক্লিয়ার ছবি</p>
+              </div>
+            </div>
+            <p class="font-bold text-slate-100">ডাইরেক্ট ইমেজ লিংক কীভাবে পাবেন?</p>
+            <div class="space-y-2">
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold flex items-center justify-center shrink-0">1</span>
+                <span>ImgBB (imgbb.com) বা Postimages (postimages.org) সাইটে যান।</span>
+              </div>
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
+                <span>আপনার আইকন ও স্ক্রিনশট আপলোড করুন।</span>
+              </div>
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold flex items-center justify-center shrink-0">3</span>
+                <span>আপলোড শেষে অবশ্যই Direct Link (যার শেষে .png বা .jpg থাকে) কপি করুন।</span>
+              </div>
+              <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold flex items-center justify-center shrink-0">4</span>
+                <span>একাধিক স্ক্রিনশট দিতে প্রতিটি লিংকের মাঝে একটি কমা (,) ব্যবহার করুন।</span>
+              </div>
+            </div>
+            <div class="bg-slate-950/70 border border-white/10 rounded-2xl p-3 text-[10px] font-mono text-emerald-400 break-all">
+              https://i.ibb.co/xxx/shot1.png, https://i.ibb.co/yyy/shot2.png
+            </div>
           </div>
         </details>
 
-        <details data-guide-cat="setup" class="glass-card rounded-2xl overflow-hidden group border border-amber-500/20">
-          <summary class="px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer list-none">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(4, this.checked)" class="guide-check w-4 h-4 accent-amber-500 rounded shrink-0">
-              <span class="w-7 h-7 rounded-xl bg-amber-500/15 text-amber-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">04</span>
-              <span class="text-sm font-bold truncate">স্মার্ট ফর্ম ও ভার্সন ফরম্যাট</span>
+        <!-- Step 04 -->
+        <details data-guide-cat="setup" class="glass-card rounded-3xl overflow-hidden group border border-amber-500/25 transition-all">
+          <summary class="px-4 py-4 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(4, this.checked)" class="guide-check w-4 h-4 accent-amber-500 rounded shrink-0 cursor-pointer">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">04</span>
+              <div class="min-w-0">
+                <span class="text-sm font-extrabold block truncate">স্মার্ট ফর্ম ও ভার্সন ফরম্যাট</span>
+                <span class="text-[11px] text-slate-400 block truncate">অ্যাপের নাম, ভার্সন, সাইজ ও বিবরণ লেখার সঠিক নিয়ম</span>
+              </div>
             </div>
-            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            <span class="w-7 h-7 rounded-lg bg-slate-800/60 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </summary>
-          <div class="px-4 pb-3.5 pt-2 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
-            <p>• ভার্সন লিখুন: <code class="font-mono text-white">v1.0.0</code> এবং সাইজ লিখুন: <code class="font-mono text-white">14.5 MB</code>।</p>
-            <p>• বিবরণে অ্যাপের মূল ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারবিধি স্পষ্টভাবে লিখুন।</p>
+          <div class="px-4 pb-4 pt-3 text-xs text-slate-300 leading-relaxed space-y-2.5 border-t border-white/10">
+            <p class="text-[11px] text-slate-400">ফর্মটি নির্ভুলভাবে পূরণ করলে অ্যাডমিনের রিভিউ প্রক্রিয়া অনেক দ্রুত সম্পন্ন হয়। নিচের ফরম্যাট অনুসরণ করুন:</p>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between bg-slate-950/60 border border-white/10 rounded-2xl px-3.5 py-2.5 gap-2">
+                <span class="text-slate-400">ভার্সন (Version)</span>
+                <code class="font-mono font-bold text-white shrink-0">v1.0.0</code>
+              </div>
+              <div class="flex items-center justify-between bg-slate-950/60 border border-white/10 rounded-2xl px-3.5 py-2.5 gap-2">
+                <span class="text-slate-400">অ্যাপের সাইজ (Size)</span>
+                <code class="font-mono font-bold text-white shrink-0">14.5 MB</code>
+              </div>
+              <div class="flex items-center justify-between bg-slate-950/60 border border-white/10 rounded-2xl px-3.5 py-2.5 gap-2">
+                <span class="text-slate-400 shrink-0">ক্যাটাগরি (Category)</span>
+                <span class="font-semibold text-blue-400 text-right">টুলস / গেমস / মিডিয়া / ইউটিলিটি / সোশ্যাল</span>
+              </div>
+            </div>
+            <div class="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-3 text-[11px] text-slate-300">
+              বিবরণে অ্যাপটির মূল কাজ, বিশেষ ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারের সহজ নিয়ম সংক্ষেপে পয়েন্ট আকারে লিখুন।
+            </div>
           </div>
         </details>
 
-        <details data-guide-cat="support" class="glass-card rounded-2xl overflow-hidden group border border-purple-500/20">
-          <summary class="px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer list-none">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(5, this.checked)" class="guide-check w-4 h-4 accent-purple-500 rounded shrink-0">
-              <span class="w-7 h-7 rounded-xl bg-purple-500/15 text-purple-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">05</span>
-              <span class="text-sm font-bold truncate">অ্যাডমিন সহায়তা ও নিরাপত্তা নিয়ম</span>
+        <!-- Step 05 -->
+        <details data-guide-cat="support" class="glass-card rounded-3xl overflow-hidden group border border-purple-500/25 transition-all">
+          <summary class="px-4 py-4 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(5, this.checked)" class="guide-check w-4 h-4 accent-purple-500 rounded shrink-0 cursor-pointer">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-purple-500/20 to-fuchsia-500/20 border border-purple-500/30 text-purple-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">05</span>
+              <div class="min-w-0">
+                <span class="text-sm font-extrabold block truncate">অ্যাডমিন সহায়তা ও নিরাপত্তা নিয়ম</span>
+                <span class="text-[11px] text-slate-400 block truncate">লিংক হোস্টিং ঝামেলা হলে করণীয় ও স্টোর পলিসি</span>
+              </div>
             </div>
-            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            <span class="w-7 h-7 rounded-lg bg-slate-800/60 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </summary>
-          <div class="px-4 pb-3.5 pt-2 text-xs text-slate-300 leading-relaxed space-y-2 border-t border-white/5">
-            <p>• লিংক বা হোস্টিং ঝামেলা হলে <strong class="text-white">"অ্যাডমিন সহায়তা"</strong> মোড বেছে নিন।</p>
-            <p>• ম্যালওয়্যার, কপিরাইট লঙ্ঘন বা ডুপ্লিকেট TrxID গ্রহণযোগ্য নয়।</p>
-            <button type="button" onclick="quickSwitchUploadMode('assisted')" class="w-full py-2 rounded-xl bg-purple-500/15 text-purple-300 border border-purple-500/25 text-[11px] font-bold active:scale-95 transition">
+          <div class="px-4 pb-4 pt-3 text-xs text-slate-300 leading-relaxed space-y-3 border-t border-white/10">
+            <p class="text-[11px] text-slate-400">আপনার যদি APK হোস্টিং বা ইমেজ লিংক তৈরি করতে অসুবিধা হয়, তাহলে কোনো চিন্তা নেই—আপনি অ্যাডমিন সহায়তা মোড বেছে নিতে পারেন। আমাদের টিম আপনার হয়ে সবকিছু সাজিয়ে লাইভ করে দেবে।</p>
+            <div class="bg-rose-500/10 border border-rose-500/25 rounded-2xl p-3.5 space-y-2">
+              <p class="font-bold text-rose-400">যা কখনোই গ্রহণযোগ্য নয়:</p>
+              <ul class="list-disc pl-4 space-y-1 text-[11px]">
+                <li>ভাইরাস, ম্যালওয়্যার, স্পাইওয়্যার বা ক্ষতিকর কোডযুক্ত APK।</li>
+                <li>অন্যের কপিরাইট করা অ্যাপ বা অনুমতিহীন ক্লোন অ্যাপ।</li>
+                <li>ভুয়া পেমেন্ট তথ্য বা ডুপ্লিকেট TrxID।</li>
+              </ul>
+            </div>
+            <button type="button" onclick="quickSwitchUploadMode('assisted')" class="w-full py-3 rounded-2xl bg-purple-500/15 text-purple-300 border border-purple-500/30 text-xs font-bold active:scale-95 transition">
               অ্যাডমিন সহায়তা মোডে যান →
             </button>
           </div>
         </details>
 
-        <details data-guide-cat="support" class="glass-card rounded-2xl overflow-hidden group border border-emerald-500/20">
-          <summary class="px-4 py-3 flex items-center justify-between gap-2.5 cursor-pointer list-none">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(6, this.checked)" class="guide-check w-4 h-4 accent-emerald-500 rounded shrink-0">
-              <span class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">06</span>
-              <span class="text-sm font-bold truncate">লাইভ পাবলিশ ও পরবর্তী আপডেট</span>
+        <!-- Step 06 -->
+        <details data-guide-cat="support" class="glass-card rounded-3xl overflow-hidden group border border-emerald-500/25 transition-all">
+          <summary class="px-4 py-4 flex items-center justify-between gap-3 cursor-pointer list-none">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" onclick="event.stopPropagation(); toggleGuideCheck(6, this.checked)" class="guide-check w-4 h-4 accent-emerald-500 rounded shrink-0 cursor-pointer">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold flex items-center justify-center shrink-0 font-mono">06</span>
+              <div class="min-w-0">
+                <span class="text-sm font-extrabold block truncate">লাইভ পাবলিশ ও পরবর্তী আপডেট</span>
+                <span class="text-[11px] text-slate-400 block truncate">সাবমিশন স্ট্যাটাস ট্র্যাকিং ও নতুন ভার্সন প্রকাশ</span>
+              </div>
             </div>
-            <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            <span class="w-7 h-7 rounded-lg bg-slate-800/60 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
           </summary>
-          <div class="px-4 pb-3.5 pt-2 text-xs text-slate-300 leading-relaxed space-y-1.5 border-t border-white/5">
-            <p>• সাবমিটের পর <strong class="text-white">"আমার সাবমিশনের স্ট্যাটাস"</strong>-এ যাচাই অগ্রগতি দেখুন।</p>
-            <p>• অনুমোদনের পর অ্যাপ স্টোরে লাইভ হবে এবং নতুন ভার্সন দিলে ইউজাররা <span class="text-amber-400 font-bold">"আপডেট করুন"</span> পাবেন।</p>
+          <div class="px-4 pb-4 pt-3 text-xs text-slate-300 leading-relaxed space-y-2 border-t border-white/10">
+            <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>সাবমিট করার পর পাবলিশ পেজের নিচে আমার সাবমিশনের স্ট্যাটাস সেকশনে আপনার রিকোয়েস্টের অবস্থা দেখতে পারবেন।</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>অ্যাডমিন পেমেন্ট ও APK লিংক যাচাই করার পর আপনার অ্যাপটি BD App Store-এ সবার জন্য লাইভ হয়ে যাবে।</span>
+            </div>
+            <div class="flex items-start gap-2.5 bg-slate-950/50 border border-white/10 rounded-2xl p-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>ভবিষ্যতে অ্যাপের নতুন ভার্সন আনলে পূর্বের ইনস্টলকৃত ব্যবহারকারীরা স্টোরে স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।</span>
+            </div>
           </div>
         </details>
+      </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
+      <!-- Sticky Bottom Action Bar -->
+      <div class="sticky bottom-0 z-20 bg-inherit/95 backdrop-blur-xl border-t border-white/10 px-4 sm:px-6 py-3">
+        <div class="max-w-2xl mx-auto grid grid-cols-2 gap-2.5">
           <button type="button" onclick="quickSwitchUploadMode('self')" class="py-3 rounded-2xl bg-slate-800/80 text-slate-200 border border-white/10 font-bold text-xs active:scale-[0.98] transition">
             নিজেই আপলোড ফর্ম
           </button>
@@ -2624,7 +2787,7 @@
 
     // ==================== HERO CAROUSEL ====================
     const HERO_SLIDES = [
-      { badge: 'Verified Store', tag: 'Official', title: 'BD App Store', desc: 'নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।', cta: 'অ্যাপস দেখুন →', tab: 'store', icon: 'shield', gradient: 'linear-gradient(135deg, #1E3A8A 0%, #4338CA 45%, #6D28D9 100%)' },
+      { badge: 'Verified Store', tag: 'Official', title: 'BD App Store', desc: 'নিরাপদ, দ্রুত এবং Play Store স্টাইল ডাউনলোড ও ইনস্টল।', cta: 'ইন্সটল করুন →', action: 'installStoreApp', icon: 'shield', gradient: 'linear-gradient(135deg, #1E3A8A 0%, #4338CA 45%, #6D28D9 100%)' },
       { badge: 'Zero Malware', tag: 'Safe APK', title: '১০০% ভাইরাস-মুক্ত APK', desc: 'প্রতিটি ফাইল যাচাইকৃত—নিশ্চিন্তে ডাউনলোড ও ব্যবহার করুন।', cta: 'যাচাইকৃত লিস্ট →', tab: 'store', icon: 'check', gradient: 'linear-gradient(135deg, #0F766E 0%, #0284C7 55%, #1D4ED8 100%)' },
       { badge: 'Smart Installer', tag: 'Pro UI', title: 'ঘোরানো প্রোগ্রেস ডাউনলোড', desc: 'MB হিসাব, রিং প্রোগ্রেস এবং অটো-ইনস্টল—কোনো বাড়তি পপ-আপ নেই।', cta: 'সেভড অ্যাপস →', tab: 'saved', icon: 'download', gradient: 'linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%)' },
       { badge: 'Creator Hub', tag: '60% ছাড়', title: 'নিজের অ্যাপ পাবলিশ করুন', desc: '৫০০০ টাকার বদলে মাত্র ২০০০ টাকায় সুরক্ষিত পেমেন্টে অ্যাপ তুলুন।', cta: 'পাবলিশ করুন →', tab: 'submit', icon: 'upload', gradient: 'linear-gradient(135deg, #BE185D 0%, #9333EA 55%, #4F46E5 100%)' }
@@ -2717,7 +2880,7 @@
     window.jumpHeroSlide = (i) => { renderHeroSlide(i); restartHeroCarousel(); };
     window.pauseHeroCarousel = () => clearInterval(heroCarouselTimer);
     window.resumeHeroCarousel = () => { if (!heroDismissedThisSession) restartHeroCarousel(); };
-    window.handleHeroSlideAction = () => { if (heroSuppressClick) return; const s = buildActiveHeroSlides()[heroSlideIndex]; if (!s) return; if (s.appId) return window.openAppModal(s.appId); if (s.tab) window.switchTab(s.tab); };
+    window.handleHeroSlideAction = () => { if (heroSuppressClick) return; const s = buildActiveHeroSlides()[heroSlideIndex]; if (!s) return; if (s.action === 'installStoreApp') return window.triggerPwaInstall(); if (s.appId) return window.openAppModal(s.appId); if (s.tab) window.switchTab(s.tab); };
     window.dismissHeroCarousel = () => { heroDismissedThisSession = true; sessionStorage.setItem('bd_hero_dismissed', '1'); clearInterval(heroCarouselTimer); const w = document.getElementById('heroCarouselWrapper'); if (w) { w.classList.add('hero-banner-closing'); setTimeout(() => w.remove(), 360); } };
     function restartHeroCarousel() { clearInterval(heroCarouselTimer); if (!heroDismissedThisSession) heroCarouselTimer = setInterval(() => renderHeroSlide(heroSlideIndex + 1), 3600); }
 
@@ -3238,7 +3401,7 @@
       document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${total}`;
       document.getElementById('lightboxAppTitle').textContent = lightboxAppName || 'অ্যাপ প্রিভিউ গ্যালারি';
       const multi = total > 1;
-      document.getElementById('lightboxPrevBtn').classList.toggle('hidden', !multi); document.getElementById('lightboxNextBtn').classList.toggle('hidden', !multi);
+      // Prev/Next buttons removed — swipe left/right enabled
       document.getElementById('lightboxThumbs').innerHTML = multi ? lightboxShots.map((url, i) => `<button type="button" onclick="jumpLightboxSlide(${i})" class="lightbox-thumb ${i === lightboxIndex ? 'active' : ''}"><img src="${escapeHTML(url)}" onerror="this.onerror=null;this.src='${FALLBACK_ICON}';" class="w-full h-full object-cover" alt=""></button>`).join('') : '';
       document.getElementById('lightboxDots').innerHTML = multi ? lightboxShots.map((_, i) => `<button type="button" onclick="jumpLightboxSlide(${i})" class="h-1.5 rounded-full transition-all ${i === lightboxIndex ? 'w-5 bg-blue-500' : 'w-1.5 bg-white/35'}"></button>`).join('') : '';
       applyLightboxZoomTransform();
@@ -3264,6 +3427,55 @@
       renderLightboxTrack(); const lb = document.getElementById('screenshotLightbox'); lb.classList.remove('hidden'); lb.classList.add('flex'); updateLightboxUI(false); syncBodyScrollLock(); pushNavState({ modal: 'lightbox' });
     };
     window.closeScreenshotLightbox = (fromPopState = false) => { const lb = document.getElementById('screenshotLightbox'); lb.classList.add('hidden'); lb.classList.remove('flex'); lightboxZoom = 1; lightboxPanX = 0; lightboxPanY = 0; syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('screenshotLightbox'); };
+
+    // Touch swipe & drag support for fullscreen screenshot lightbox
+    (function initLightboxSwipe() {
+      const stage = document.getElementById('lightboxStage');
+      if (!stage) return;
+      let startX = 0, startY = 0, deltaX = 0, deltaY = 0, isDragging = false, lastTapTs = 0;
+      stage.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        deltaX = 0;
+        deltaY = 0;
+        isDragging = true;
+      }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        if (!isDragging || !e.touches || e.touches.length !== 1) return;
+        deltaX = e.touches[0].clientX - startX;
+        deltaY = e.touches[0].clientY - startY;
+        if (lightboxZoom > 1.05) {
+          lightboxPanX = Math.max(-180, Math.min(180, deltaX));
+          lightboxPanY = Math.max(-180, Math.min(180, deltaY));
+          applyLightboxZoomTransform();
+        } else if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 6) {
+          const track = document.getElementById('lightboxTrack');
+          if (track) {
+            track.style.transition = 'none';
+            track.style.transform = `translate3d(calc(-${lightboxIndex * 100}% + ${deltaX}px), 0, 0)`;
+          }
+        }
+      }, { passive: true });
+      stage.addEventListener('touchend', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        const now = Date.now();
+        if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
+          if (now - lastTapTs < 300) {
+            window.toggleLightboxZoom();
+          }
+          lastTapTs = now;
+          return;
+        }
+        if (lightboxZoom <= 1.05 && Math.abs(deltaX) >= 45 && lightboxShots.length > 1) {
+          if (deltaX < 0) window.jumpLightboxSlide(lightboxIndex + 1);
+          else window.jumpLightboxSlide(lightboxIndex - 1);
+        } else if (lightboxZoom <= 1.05) {
+          updateLightboxUI(true);
+        }
+      });
+    })();
 
     // ==================== DOWNLOAD ENGINE (WITH LOGIN GUARD) ====================
     window.downloadApp = (encodedId) => {
@@ -3986,6 +4198,59 @@
 
     // ==================== FULL PAGE BN <-> EN TRANSLATOR ====================
     const I18N_MAP = {
+      "কিভাবে আপলোড করবেন? (বিস্তারিত গাইড)": "How to Upload? (Detailed Guide)",
+      "সব ধাপ টিক দিয়ে প্রস্তুতি নিশ্চিত করুন": "Check off every step to confirm readiness",
+      "প্রতিটি ধাপ ভালোভাবে পড়ে সম্পন্ন করে পাশে থাকা চেকবক্সে টিক দিন। সব ৬টি ধাপ প্রস্তুত হলেই সরাসরি ফর্ম পূরণ করে সাবমিট করুন।": "Read each step carefully and check the box once done. When all 6 steps are ready, fill out the form and submit.",
+      "বিকাশ, নগদ বা রকেটে Send Money করে TrxID সংগ্রহ": "Send Money via bKash, Nagad, or Rocket and get TrxID",
+      "সহজ ধাপসমূহ:": "Simple steps:",
+      "পাবলিশ পেজের Step 01 থেকে বিকাশ, নগদ বা রকেট নির্বাচন করুন।": "Select bKash, Nagad, or Rocket from Step 01 on the Publish page.",
+      "নিরাপত্তার জন্য নম্বরটি আংশিক গোপন থাকে—তাই কপি নম্বর বাটনে চাপ দিয়ে পূর্ণ নম্বর কপি করুন।": "For security the number is partially masked—tap Copy Number to copy the full number.",
+      "আপনার মোবাইল ব্যাংকিং অ্যাপ থেকে Send Money অপশনে গিয়ে ৳2,000 পাঠান (নিয়মিত ফি ৳5,000 থেকে ৬০% ছাড়)।": "Open your mobile banking app, choose Send Money, and send ৳2,000 (60% off from ৳5,000).",
+      "পেমেন্ট সফল হলে কনফার্মেশন SMS থেকে Transaction ID (TrxID) কপি করে রাখুন।": "After successful payment, copy the Transaction ID (TrxID) from the confirmation SMS.",
+      "নমুনা Transaction ID": "Sample Transaction ID",
+      "গুরুত্বপূর্ণ: একই TrxID দ্বিতীয়বার ব্যবহার করা যাবে না। যে নম্বর থেকে টাকা পাঠিয়েছেন, ফর্মে ঠিক সেই নম্বরটিই লিখুন।": "Important: The same TrxID cannot be used twice. Enter the exact sender number you paid from.",
+      "GitHub, Google Drive বা MediaFire থেকে সঠিক লিংক তৈরি": "Create a direct link from GitHub, Google Drive, or MediaFire",
+      "ব্যবহারকারীরা যাতে কোনো ঝামেলা ছাড়াই দ্রুত আপনার অ্যাপটি ডাউনলোড করতে পারেন, সেজন্য নিচের যেকোনো একটি বিশ্বস্ত মাধ্যম ব্যবহার করুন:": "Use any of these trusted hosts so users can download your app quickly without issues:",
+      "GitHub Releases (সবচেয়ে সেরা)": "GitHub Releases (Best)",
+      "সুপারিশকৃত": "Recommended",
+      "আপনার GitHub রিপোজিটরিতে একটি Release তৈরি করে .apk ফাইল আপলোড করুন। এরপর ফাইলের ডাউনলোড লিংকটি কপি করে দিন—এটি সবচেয়ে দ্রুত ও স্থায়ী।": "Create a Release in your GitHub repo and upload the .apk file. Copy the download link—it is the fastest and most reliable.",
+      "Google Drive": "Google Drive",
+      "APK ফাইলটি আপলোড করে Share অপশনে যান এবং General Access অবশ্যই \"Anyone with the link (Viewer)\" করে লিংক কপি করুন।": "Upload the APK, open Share, set General Access to \"Anyone with the link (Viewer)\", and copy the link.",
+      "MediaFire / Dropbox": "MediaFire / Dropbox",
+      "ফাইল আপলোড করার পর ডাইরেক্ট শেয়ার লিংক কপি করুন। পাসওয়ার্ড প্রটেক্টেড বা মেয়াদোত্তীর্ণ লিংক দিবেন না।": "Upload your file and copy the direct share link. Do not use password-protected or expiring links.",
+      "নমুনা APK লিংক": "Sample APK Link",
+      "সঠিক সাইজ ও Direct Image Link নেওয়ার নিয়ম": "Recommended sizes and how to get a Direct Image Link",
+      "অ্যাপটিকে স্টোরে প্রফেশনাল ও আকর্ষণীয় দেখাতে পরিষ্কার আইকন ও স্ক্রিনশট ব্যবহার করা খুবই জরুরি।": "Clear icons and screenshots make your app look professional and trustworthy on the store.",
+      "অ্যাপ আইকন": "App Icon",
+      "সাইজ: 512 × 512 px (বর্গাকার)": "Size: 512 × 512 px (square)",
+      "ফরম্যাট: PNG বা JPG": "Format: PNG or JPG",
+      "স্ক্রিনশট (ঐচ্ছিক)": "Screenshots (Optional)",
+      "অনুপাত: 9:16 পোর্ট্রেট": "Ratio: 9:16 portrait",
+      "সংখ্যা: ২–৫টি ক্লিয়ার ছবি": "Count: 2–5 clear images",
+      "ডাইরেক্ট ইমেজ লিংক কীভাবে পাবেন?": "How to get a Direct Image Link?",
+      "ImgBB (imgbb.com) বা Postimages (postimages.org) সাইটে যান।": "Go to ImgBB (imgbb.com) or Postimages (postimages.org).",
+      "আপনার আইকন ও স্ক্রিনশট আপলোড করুন।": "Upload your app icon and screenshots.",
+      "আপলোড শেষে অবশ্যই Direct Link (যার শেষে .png বা .jpg থাকে) কপি করুন।": "After uploading, copy the Direct Link (ending with .png or .jpg).",
+      "একাধিক স্ক্রিনশট দিতে প্রতিটি লিংকের মাঝে একটি কমা (,) ব্যবহার করুন।": "Separate multiple screenshot links with a comma (,).",
+      "অ্যাপের নাম, ভার্সন, সাইজ ও বিবরণ লেখার সঠিক নিয়ম": "Proper format for app name, version, size, and description",
+      "ফর্মটি নির্ভুলভাবে পূরণ করলে অ্যাডমিনের রিভিউ প্রক্রিয়া অনেক দ্রুত সম্পন্ন হয়। নিচের ফরম্যাট অনুসরণ করুন:": "Filling out the form accurately speeds up admin review. Follow the format below:",
+      "ভার্সন (Version)": "Version",
+      "অ্যাপের সাইজ (Size)": "App Size",
+      "ক্যাটাগরি (Category)": "Category",
+      "টুলস / গেমস / মিডিয়া / ইউটিলিটি / সোশ্যাল": "Tools / Games / Media / Utility / Social",
+      "বিবরণে অ্যাপটির মূল কাজ, বিশেষ ফিচার, প্রয়োজনীয় Android ভার্সন ও ব্যবহারের সহজ নিয়ম সংক্ষেপে পয়েন্ট আকারে লিখুন।": "In the description, briefly list the app's main purpose, key features, required Android version, and usage steps.",
+      "লিংক হোস্টিং ঝামেলা হলে করণীয় ও স্টোর পলিসি": "What to do if you have hosting issues and store policy",
+      "আপনার যদি APK হোস্টিং বা ইমেজ লিংক তৈরি করতে অসুবিধা হয়, তাহলে কোনো চিন্তা নেই—আপনি অ্যাডমিন সহায়তা মোড বেছে নিতে পারেন। আমাদের টিম আপনার হয়ে সবকিছু সাজিয়ে লাইভ করে দেবে।": "If you have trouble hosting the APK or image links, no worries—choose Admin Assisted mode and our team will set everything up for you.",
+      "যা কখনোই গ্রহণযোগ্য নয়:": "Strictly prohibited:",
+      "ভাইরাস, ম্যালওয়্যার, স্পাইওয়্যার বা ক্ষতিকর কোডযুক্ত APK।": "APKs containing viruses, malware, spyware, or harmful code.",
+      "অন্যের কপিরাইট করা অ্যাপ বা অনুমতিহীন ক্লোন অ্যাপ।": "Copyrighted apps or unauthorized clone apps.",
+      "ভুয়া পেমেন্ট তথ্য বা ডুপ্লিকেট TrxID।": "Fake payment details or duplicate TrxIDs.",
+      "সাবমিশন স্ট্যাটাস ট্র্যাকিং ও নতুন ভার্সন প্রকাশ": "Track submission status and release future updates",
+      "সাবমিট করার পর পাবলিশ পেজের নিচে আমার সাবমিশনের স্ট্যাটাস সেকশনে আপনার রিকোয়েস্টের অবস্থা দেখতে পারবেন।": "After submitting, you can track your request status under My Submission Status at the bottom of the Publish page.",
+      "অ্যাডমিন পেমেন্ট ও APK লিংক যাচাই করার পর আপনার অ্যাপটি BD App Store-এ সবার জন্য লাইভ হয়ে যাবে।": "Once the admin verifies payment and APK link, your app will go live on BD App Store.",
+      "ভবিষ্যতে অ্যাপের নতুন ভার্সন আনলে পূর্বের ইনস্টলকৃত ব্যবহারকারীরা স্টোরে স্বয়ংক্রিয়ভাবে আপডেট বাটন দেখতে পাবেন।": "When you release a newer version later, existing users will automatically see an Update button on the store.",
+      "নমুনা TrxID": "Sample TrxID",
+      "চমৎকার! আপনার সব ধাপ প্রস্তুত—এখন অ্যাপ সাবমিট করুন।": "Awesome! All steps are ready—now submit your app.",
       "BD App Store — ফ্রি ও নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ এবং গেম ডাউনলোড": "BD App Store — Free & Safe Android APK Apps and Games Download",
       "BD App Store থেকে সরাসরি ফ্রি, দ্রুত এবং নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ, গেমস ও টুলস ডাউনলোড করুন।": "Download free, fast, and safe Android APK apps, games, and tools directly from BD App Store.",
       "BD App Store ইনস্টল করুন": "Install BD App Store",
@@ -3995,6 +4260,7 @@
       "BD App Store": "BD App Store",
       "অ্যাপ ইনস্টল করুন": "Install App",
       "ইন্সটল করুন": "Install Now",
+      "ইন্সটল করুন →": "Install Now →",
       "পরে করবো": "Maybe Later",
       "বন্ধ করুন": "Close",
       "ইনস্টল পারমিশন আটকে আছে": "Install Permission Required",
