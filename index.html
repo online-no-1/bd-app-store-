@@ -622,7 +622,7 @@
     <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="dismissPwaBanner()"></div>
     <div class="relative glass-card modal-surface bg-[#0F172A] border border-white/15 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl pop-in">
       <div id="pwaPopupIconWrap" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30 overflow-hidden border border-white/15">
-        <img id="pwaPopupIconImg" src="bd apps icon.png" onerror="this.onerror=null;this.src='bd apps icon.png';" class="w-full h-full object-cover" alt="BD App Store Icon">
+        <img id="pwaPopupIconImg" src="bd apps icon.png" onerror="this.onerror=null;this.classList.add('hidden');document.getElementById('pwaPopupIconSvg')?.classList.remove('hidden');" class="w-full h-full object-cover" alt="BD App Store Icon">
         <svg id="pwaPopupIconSvg" class="hidden w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
       </div>
       <div>
@@ -1590,7 +1590,7 @@
   </div>
 
   <!-- PRO FULLSCREEN SCREENSHOT GALLERY & SMOOTH ZOOM LIGHTBOX -->
-  <div id="screenshotLightbox" class="fixed inset-0 z-[95] hidden flex-col justify-between backdrop-blur-xl select-none" onclick="closeScreenshotLightbox()">
+  <div id="screenshotLightbox" class="fixed inset-0 z-[95] hidden flex-col justify-between bg-black/95 backdrop-blur-xl select-none" onclick="closeScreenshotLightbox()">
     <div class="w-full max-w-lg mx-auto px-4 pt-5 pb-3 flex items-center justify-between gap-3 z-20" onclick="event.stopPropagation()">
       <div class="min-w-0">
         <p id="lightboxAppTitle" class="text-sm font-bold text-white truncate">অ্যাপ প্রিভিউ গ্যালারি</p>
@@ -3648,7 +3648,7 @@
     };
 
     window.copyGuideSample = async (txt, label) => {
-      try { await navigator.clipboard?.writeText(txt); showToast(`${label} কপি হয়েছে!`, 'success'); }
+      try { await copyTextSafe(txt); showToast(`${label} কপি হয়েছে!`, 'success'); }
       catch { showToast('কপি করা যায়নি', 'error'); }
     };
 
