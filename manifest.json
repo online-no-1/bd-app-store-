@@ -2,11 +2,12 @@
   "background_color": "#ffffff",
   "dir": "ltr",
   "display": "standalone",
-  "name": "bd-store-apps.netlify",
+  "name": "BD Store",
   "orientation": "any",
   "scope": "/",
-  "short_name": "bd-store-apps.netlify",
+  "short_name": "bd-store",
   "start_url": "/",
   "theme_color": "#ffffff",
-  "id": "BD Store"
+  "id": "bd-store-apps",
+  "description": "BD APP STORE is a fast Android app store web app where users can browse, search, and download apps with Google sign-in and user profiles."
 }
