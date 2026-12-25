@@ -4,21 +4,21 @@
   "display": "standalone",
   "name": "BD Store",
   "orientation": "any",
-  "scope": "/bd-app-store-/",
+  "scope": "https://online-no-1.github.io/bd-app-store-/",
   "short_name": "bd-store",
-  "start_url": "/bd-app-store-/",
+  "start_url": "https://online-no-1.github.io/bd-app-store-/",
   "theme_color": "#ffffff",
-  "id": "bd-store-apps",
+  "id": "https://online-no-1.github.io/bd-app-store-/",
   "description": "BD APP STORE is a fast Android app store web app where users can browse, search, and download apps with Google sign-in and user profiles.",
   "icons": [
     {
-      "src": "192.png",
+      "src": "https://online-no-1.github.io/bd-app-store-/192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "512.png",
+      "src": "https://online-no-1.github.io/bd-app-store-/512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
