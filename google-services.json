@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "936283112657",
+    "project_id": "bd-app-stor",
+    "storage_bucket": "bd-app-stor.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:936283112657:android:a2f5f64a497b4b8d17b1f0",
+        "android_client_info": {
+          "package_name": "com.com.bdappstore.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "936283112657-fv14v5vnr1ibadbol8c00leksovcktou.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB574Xe-dt5sm5LxVsGfGzc3VfYaa3mGvQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "936283112657-fv14v5vnr1ibadbol8c00leksovcktou.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
