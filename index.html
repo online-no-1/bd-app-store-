@@ -2122,54 +2122,87 @@
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-    setPersistence(auth, browserLocalPersistence).catch(() => {});
+    // Wait for persistence before starting or resolving any OAuth operation.
+    // This avoids racing getRedirectResult/sign-in against persistence setup.
+    const authPersistenceReady = setPersistence(auth, browserLocalPersistence)
+      .then(() => true)
+      .catch((err) => {
+        console.error('Firebase Auth persistence setup failed:', err);
+        return false;
+      });
 
-    getRedirectResult(auth)
-      .then((result) => {
-        if (result && result.user) {
+    const LIVE_STORE_URL = "https://bd-store-apps.netlify.app/";
+
+    function isAndroidWebViewEnv() {
+      const ua = navigator.userAgent || '';
+      const isProtocolFileOrLocal = location.protocol === 'file:' || location.protocol === 'capacitor:' || location.protocol === 'ionic:';
+      const isWv = /;\s*wv\)|\bwv\b|WebView|HopWeb/i.test(ua);
+      return isProtocolFileOrLocal || isWv;
+    }
+
+    function friendlyAuthError(err) {
+      const code = err?.code || '';
+      const messages = {
+        'auth/popup-blocked': 'ব্রাউজার Google Login Popup আটকে দিয়েছে। Popup অনুমতি দিয়ে আবার চেষ্টা করুন।',
+        'auth/popup-closed-by-user': 'Google Login উইন্ডো বন্ধ করা হয়েছে। আবার চেষ্টা করুন।',
+        'auth/unauthorized-domain': 'এই ওয়েব ডোমেইন Firebase Authorized Domains-এ অনুমোদিত নয়।',
+        'auth/operation-not-supported-in-this-environment': 'এই WebView-তে Google Login সমর্থিত নয়। Chrome-এ সাইটটি খুলুন।',
+        'auth/redirect-cancelled-by-user': 'Google Login বাতিল করা হয়েছে।',
+        'auth/redirect-operation-pending': 'আগের Google Login প্রক্রিয়া এখনো সম্পন্ন হয়নি।',
+        'auth/network-request-failed': 'নেটওয়ার্ক সমস্যার কারণে Google Login সম্পন্ন হয়নি।',
+        'auth/web-storage-unsupported': 'এই পরিবেশে ব্রাউজার স্টোরেজ পাওয়া যাচ্ছে না। Chrome-এ চেষ্টা করুন.'
+      };
+      return messages[code] || `Google Login সম্পন্ন হয়নি (${code || 'unknown error'}). ইন্টারনেট ও ব্রাউজার পরীক্ষা করে আবার চেষ্টা করুন।`;
+    }
+
+    // Resolve redirect only after persistence has finished initializing.
+    (async () => {
+      try {
+        await authPersistenceReady;
+        const result = await getRedirectResult(auth);
+        if (result?.user) {
           showToast('Google লগইন সফল!', 'success');
           const pendingId = localStorage.getItem('pendingInstallAppId');
           if (pendingId) {
             localStorage.removeItem('pendingInstallAppId');
-            setTimeout(() => window.downloadApp(encodeURIComponent(pendingId)), 300);
+            setTimeout(() => {
+              if (typeof window.downloadApp === 'function') window.downloadApp(encodeURIComponent(pendingId));
+            }, 500);
           }
         }
-      })
-      .catch((err) => {
-        console.error('Redirect auth error:', err);
-      });
+      } catch (err) {
+        console.error('Firebase redirect sign-in failed:', err);
+        showToast(friendlyAuthError(err), 'error');
+      }
+    })();
 
     async function smartGoogleSignIn() {
       if (location.protocol === 'file:') {
-        showToast('লোকাল ফাইল (file://) থেকে Google লগইন ব্লক হয়। লাইভ লিংকে খুলুন…', 'warning');
-        setTimeout(() => {
-          try { window.open(LIVE_STORE_URL, '_blank', 'noopener,noreferrer'); } catch {}
-        }, 700);
+        showToast('লোকাল ফাইল থেকে Google Login করা যাবে না। মূল ওয়েবসাইট Chrome-এ খুলুন।', 'warning');
         return null;
       }
+
+      // Google blocks OAuth inside many embedded Android WebViews. Redirecting
+      // again inside the same WebView does not bypass that provider restriction.
+      // A native HopWeb Google Sign-In bridge is required for an in-app flow.
+      if (isAndroidWebViewEnv()) {
+        showToast('এই Android WebView-তে Google Login ব্লক হতে পারে। আপাতত Chrome-এ মূল ওয়েবসাইট খুলে Login করুন। APK-এর ভেতরে Login চালাতে HopWeb-এর Native Google Sign-In/External Browser callback প্রয়োজন।', 'warning');
+        return null;
+      }
+
+      await authPersistenceReady;
       try {
         return await signInWithPopup(auth, googleProvider);
       } catch (err) {
         const code = err?.code || '';
-        if (
-          code === 'auth/popup-blocked' ||
-          code === 'auth/popup-closed-by-user' ||
-          code === 'auth/operation-not-supported-in-this-environment' ||
-          isAndroidWebViewEnv()
-        ) {
+        // Redirect is a fallback for normal top-level browsers only. A user
+        // closing the popup is an intentional cancellation, not a redirect cue.
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
           await signInWithRedirect(auth, googleProvider);
           return null;
         }
         throw err;
       }
-    }
-
-    const LIVE_STORE_URL = "https://bd-store-apps.netlify.app/";
-    function isAndroidWebViewEnv() {
-      const ua = navigator.userAgent || '';
-      const isProtocolFileOrLocal = location.protocol === 'file:' || location.protocol === 'capacitor:' || location.protocol === 'ionic:';
-      const isWv = /; wv\)|WebView|HopWeb/i.test(ua);
-      return isProtocolFileOrLocal || isWv;
     }
 
     const ADMIN_EMAILS = ["sobuj.islam.ofc@gmail.com", "sobujislamofc@gmail.com"];
@@ -2729,7 +2762,7 @@
         window.closeInstallLoginModal(true);
         showToast('লগইন সফল! ইনস্টল পারমিশন দেওয়া হয়েছে।', 'success');
         if (resumeId) setTimeout(() => window.downloadApp(encodeURIComponent(resumeId)), 250);
-      } catch { showToast('Google লগইন ব্যর্থ হয়েছে—আবার চেষ্টা করুন', 'error'); }
+      } catch (err) { console.error('Install Google sign-in failed:', err); showToast(friendlyAuthError(err), 'error'); }
       finally { if (btn) btn.disabled = false; }
     };
 
@@ -3826,11 +3859,10 @@
     window.handleGoogleLogin = async () => {
       try {
         const res = await smartGoogleSignIn();
-        if (res) {
-          showToast('Google লগইন সফল!', 'success');
-        }
-      } catch {
-        showToast('লগইন ব্যর্থ হয়েছে', 'error');
+        if (res?.user) showToast('Google লগইন সফল!', 'success');
+      } catch (err) {
+        console.error('Google sign-in failed:', err);
+        showToast(friendlyAuthError(err), 'error');
       }
     };
     window.handleAdminLogin = async (e) => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value); showToast('অ্যাডমিন লগইন সফল!', 'success'); } catch { showToast('ইমেইল বা পাসওয়ার্ড ভুল!', 'error'); } };
