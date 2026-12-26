@@ -20,7 +20,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -176,10 +176,25 @@
 
     html.light .sort-chip:not(.bg-blue-600),
     html.light .guide-pill:not(.guide-pill-active),
-    html.light .pay-method-btn:not([data-pay="bKash"].border-pink-500\/60) {
-      background-color: #E2E8F0 !important;
-      color: #0F172A !important;
-      border-color: rgba(15, 23, 42, 0.16) !important;
+    html.light .pay-method-btn:not(.is-active-pay) {
+      background-color: #F8FAFC !important;
+      color: #1E293B !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    html.light .pay-method-btn[data-pay="bKash"].is-active-pay {
+      background-color: #FDF2F8 !important;
+      color: #BE185D !important;
+      border-color: rgba(219, 39, 119, 0.42) !important;
+    }
+    html.light .pay-method-btn[data-pay="Nagad"].is-active-pay {
+      background-color: #FFF7ED !important;
+      color: #C2410C !important;
+      border-color: rgba(234, 88, 12, 0.42) !important;
+    }
+    html.light .pay-method-btn[data-pay="Rocket"].is-active-pay {
+      background-color: #F5F3FF !important;
+      color: #6D28D9 !important;
+      border-color: rgba(124, 58, 237, 0.42) !important;
     }
     html.light .mode-seg-inactive { color: #0F172A !important; background-color: #F1F5F9 !important; }
     html.light .nav-btn.text-slate-400 { color: #334155 !important; }
@@ -309,10 +324,25 @@
       box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
     }
 
-    html.light .pay-method-btn:not([data-pay="bKash"].border-pink-500\/60) {
+    html.light .pay-method-btn:not(.is-active-pay) {
       background-color: #F8FAFC !important;
       color: #1E293B !important;
-      border-color: rgba(15, 23, 42, 0.11) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    html.light .pay-method-btn[data-pay="bKash"].is-active-pay {
+      background-color: #FDF2F8 !important;
+      color: #BE185D !important;
+      border-color: rgba(219, 39, 119, 0.42) !important;
+    }
+    html.light .pay-method-btn[data-pay="Nagad"].is-active-pay {
+      background-color: #FFF7ED !important;
+      color: #C2410C !important;
+      border-color: rgba(234, 88, 12, 0.42) !important;
+    }
+    html.light .pay-method-btn[data-pay="Rocket"].is-active-pay {
+      background-color: #F5F3FF !important;
+      color: #6D28D9 !important;
+      border-color: rgba(124, 58, 237, 0.42) !important;
     }
     html.light .pay-method-btn[data-pay="bKash"].border-pink-500\/60 {
       background-color: #FDF2F8 !important;
@@ -597,8 +627,224 @@
     }
     /* Make top-left logo crisp & clean */
     header img[alt="BD App Store Icon"] {
-      object-fit: cover;
+      object-fit: contain;
+      background: transparent !important;
       border-radius: 12px;
+    }
+
+  
+    /* ==================== PRO PROFILE & SUBMIT POLISH (v5.12) ==================== */
+    .pro-card-elevated {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pro-card-elevated:hover {
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+    .pro-avatar-ring {
+      padding: 3px;
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, #3B82F6, #6366F1, #10B981);
+      box-shadow: 0 10px 25px -8px rgba(37, 99, 235, 0.45);
+    }
+    .pro-stat-tile {
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pro-stat-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(59, 130, 246, 0.32);
+    }
+    .pro-menu-row {
+      transition: background-color 0.18s ease;
+    }
+    .pro-menu-row:hover {
+      background-color: rgba(59, 130, 246, 0.06);
+    }
+    html.light .pro-menu-row:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+    .pro-step-pill {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+    .pro-upload-zone {
+      border: 1.5px dashed rgba(59, 130, 246, 0.45);
+      background: rgba(59, 130, 246, 0.06);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+    .pro-upload-zone:hover {
+      border-color: rgba(59, 130, 246, 0.8);
+      background: rgba(59, 130, 246, 0.12);
+    }
+    html.light .pro-upload-zone {
+      background: rgba(37, 99, 235, 0.04);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    html.light .pro-upload-zone:hover {
+      background: rgba(37, 99, 235, 0.08);
+    }
+    .pro-photo-dropzone {
+      position: relative;
+      cursor: pointer;
+    }
+    .pro-photo-dropzone:active {
+      transform: scale(0.985);
+    }
+
+
+    /* ==================== SMART COLOR SYSTEM & CONTRAST AUDIT (v5.13) ==================== */
+    :root {
+      --accent-primary: #2563EB;
+      --accent-secondary: #4F46E5;
+      --accent-success: #10B981;
+      --accent-warning: #F59E0B;
+      --accent-danger: #EF4444;
+    }
+
+    .hero-gradient,
+    .hero-gradient * {
+      color: #FFFFFF;
+    }
+    .hero-gradient #heroSlideCta {
+      color: #0F172A !important;
+    }
+
+    select option {
+      background-color: #0F172A;
+      color: #F8FAFC;
+    }
+    html.light select option {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .sort-chip.is-active-sort {
+      background: linear-gradient(135deg, #2563EB, #4F46E5) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #3B82F6;
+      outline-offset: 2px;
+    }
+
+    .pay-method-btn[data-pay="bKash"].is-active-pay {
+      border-color: rgba(236, 72, 153, 0.65);
+      background-color: rgba(236, 72, 153, 0.16);
+      color: #F472B6;
+    }
+    .pay-method-btn[data-pay="Nagad"].is-active-pay {
+      border-color: rgba(249, 115, 22, 0.65);
+      background-color: rgba(249, 115, 22, 0.16);
+      color: #FB923C;
+    }
+    .pay-method-btn[data-pay="Rocket"].is-active-pay {
+      border-color: rgba(168, 85, 247, 0.65);
+      background-color: rgba(168, 85, 247, 0.16);
+      color: #C084FC;
+    }
+
+    /* ==================== BD APP STORE PRO DESIGN SYSTEM (v6.0) ==================== */
+    :root {
+      --radius-card: 24px;
+      --radius-btn: 14px;
+      --shadow-elevated: 0 18px 40px -18px rgba(2, 6, 23, 0.55);
+      --ring-focus: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      text-rendering: optimizeLegibility;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    article.glass-card {
+      position: relative;
+      border-radius: 20px;
+    }
+    article.glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(59, 130, 246, 0.34);
+    }
+    article.glass-card:active {
+      transform: scale(0.99);
+    }
+
+    .skeleton-box {
+      position: relative;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.14);
+    }
+    .skeleton-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      animation: skeletonSweep 1.35s ease-in-out infinite;
+    }
+    html.light .skeleton-box {
+      background: rgba(15, 23, 42, 0.07);
+    }
+    html.light .skeleton-box::after {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    }
+    @keyframes skeletonSweep {
+      100% { transform: translateX(100%); }
+    }
+
+    .nav-btn {
+      position: relative;
+      border-radius: 14px;
+    }
+    .nav-btn.text-blue-500 {
+      background: rgba(37, 99, 235, 0.12);
+    }
+    html.light .nav-btn.text-blue-500 {
+      background: rgba(37, 99, 235, 0.09);
+    }
+    html.light .nav-btn.text-blue-500::after {
+      bottom: 3px;
+      width: 20px;
+      height: 2.5px;
+    }
+
+    .hero-fixed-frame {
+      box-shadow: var(--shadow-elevated);
+    }
+    html.light .hero-fixed-frame {
+      box-shadow: 0 18px 36px -20px rgba(37, 99, 235, 0.35);
+    }
+
+    header.glass.is-scrolled {
+      box-shadow: 0 10px 30px -14px rgba(2, 6, 23, 0.35);
+    }
+    html.light header.glass.is-scrolled {
+      box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.18);
+    }
+
+    #modalPanel::-webkit-scrollbar,
+    #uploadGuidePanel::-webkit-scrollbar,
+    #proSettingsPanel::-webkit-scrollbar {
+      width: 5px;
+    }
+    #modalPanel::-webkit-scrollbar-thumb,
+    #uploadGuidePanel::-webkit-scrollbar-thumb,
+    #proSettingsPanel::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
     }
 
   </style>
@@ -621,8 +867,8 @@
   <div id="pwaInstallBanner" class="hidden fixed inset-0 z-[80] items-center justify-center p-4">
     <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="dismissPwaBanner()"></div>
     <div class="relative glass-card modal-surface bg-[#0F172A] border border-white/15 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl pop-in">
-      <div id="pwaPopupIconWrap" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30 overflow-hidden border border-white/15">
-        <img id="pwaPopupIconImg" src="bd apps icon.png" onerror="this.onerror=null;this.classList.add('hidden');document.getElementById('pwaPopupIconSvg')?.classList.remove('hidden');" class="w-full h-full object-cover" alt="BD App Store Icon">
+      <div id="pwaPopupIconWrap" class="w-16 h-16 mx-auto rounded-2xl bg-transparent flex items-center justify-center overflow-hidden">
+        <img id="pwaPopupIconImg" src="bd apps icon.png" onerror="this.onerror=null;this.classList.add('hidden');document.getElementById('pwaPopupIconSvg')?.classList.remove('hidden');" class="w-full h-full object-contain rounded-2xl" alt="BD App Store Icon">
         <svg id="pwaPopupIconSvg" class="hidden w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
       </div>
       <div>
@@ -707,8 +953,8 @@
     <div class="max-w-lg mx-auto px-4 pt-3 pb-2.5">
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="switchTab('store')" class="flex items-center gap-2 shrink-0 focus:outline-none group" aria-label="BD App Store Home">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30 overflow-hidden">
-            <img src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" class="w-full h-full object-cover" alt="BD App Store Icon">
+          <div class="w-9 h-9 rounded-xl bg-transparent flex items-center justify-center overflow-hidden">
+            <img src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" class="w-full h-full object-contain rounded-xl" alt="BD App Store Icon">
           </div>
         </button>
 
@@ -802,13 +1048,38 @@
         <span id="appCountBadge" class="text-[11px] font-semibold text-blue-300 bg-blue-500/15 px-2.5 py-0.5 rounded-full border border-blue-500/20">0 টি</span>
       </div>
 
-      <div id="loadingState" class="py-16 text-center space-y-3">
-        <div class="w-10 h-10 mx-auto rounded-full border-2 border-slate-700 border-t-blue-500 animate-spin"></div>
-        <p class="text-xs text-slate-400">অ্যাপস লোড হচ্ছে...</p>
+      <div id="loadingState" class="space-y-3 py-1" aria-live="polite">
+        <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl skeleton-box shrink-0"></div>
+          <div class="flex-1 space-y-2">
+            <div class="h-4 w-2/5 rounded-lg skeleton-box"></div>
+            <div class="h-3 w-3/5 rounded-lg skeleton-box"></div>
+            <div class="h-3 w-1/3 rounded-lg skeleton-box"></div>
+          </div>
+          <div class="w-20 h-9 rounded-xl skeleton-box shrink-0"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl skeleton-box shrink-0"></div>
+          <div class="flex-1 space-y-2">
+            <div class="h-4 w-1/2 rounded-lg skeleton-box"></div>
+            <div class="h-3 w-2/3 rounded-lg skeleton-box"></div>
+            <div class="h-3 w-2/5 rounded-lg skeleton-box"></div>
+          </div>
+          <div class="w-20 h-9 rounded-xl skeleton-box shrink-0"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl skeleton-box shrink-0"></div>
+          <div class="flex-1 space-y-2">
+            <div class="h-4 w-1/3 rounded-lg skeleton-box"></div>
+            <div class="h-3 w-1/2 rounded-lg skeleton-box"></div>
+            <div class="h-3 w-1/4 rounded-lg skeleton-box"></div>
+          </div>
+          <div class="w-20 h-9 rounded-xl skeleton-box shrink-0"></div>
+        </div>
       </div>
 
       <div id="sortChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-sort="downloads" onclick="setStoreSort('downloads')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0">সর্বাধিক ডাউনলোড</button>
+        <button type="button" data-sort="downloads" onclick="setStoreSort('downloads')" class="sort-chip is-active-sort px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0">সর্বাধিক ডাউনলোড</button>
         <button type="button" data-sort="rating" onclick="setStoreSort('rating')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">সর্বোচ্চ রেটিং</button>
         <button type="button" data-sort="newest" onclick="setStoreSort('newest')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">সর্বশেষ আপডেট</button>
         <button type="button" data-sort="size" onclick="setStoreSort('size')" class="sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0">ছোট সাইজ</button>
@@ -845,22 +1116,23 @@
 
     <!-- TAB 3: SMART DEVELOPER PUBLISH PORTAL & DISCOUNT PRICING -->
     <section id="view-submit" class="hidden space-y-4">
-      <div class="glass-card rounded-3xl overflow-hidden relative">
-        <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-5 text-white relative overflow-hidden">
-          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
-          <div class="absolute -left-6 -bottom-10 w-24 h-24 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
+      <!-- Pro Developer Hero Card -->
+      <div class="glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/20">
+        <div class="bg-gradient-to-br from-slate-900 via-blue-700 to-indigo-700 p-5 text-white relative overflow-hidden">
+          <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-indigo-400/25 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-8 -bottom-12 w-32 h-32 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
 
           <div class="relative z-10 flex items-start justify-between gap-3">
             <div class="space-y-1.5 min-w-0">
               <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
                 <span>স্পেশাল অফার • 60% ছাড়</span>
               </div>
-              <h2 class="text-lg font-extrabold leading-tight">অ্যাপ পাবলিশ করুন</h2>
-              <p class="text-xs text-white/85 leading-relaxed">যাচাইকৃত পেমেন্ট ও রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ দ্রুত স্টোরে লাইভ করুন।</p>
+              <h2 class="text-lg sm:text-xl font-extrabold leading-tight tracking-tight">অ্যাপ পাবলিশ করুন</h2>
+              <p class="text-xs text-white/85 leading-relaxed max-w-[230px]">যাচাইকৃত পেমেন্ট ও দ্রুত অ্যাডমিন রিভিউয়ের মাধ্যমে আপনার অ্যান্ড্রয়েড অ্যাপ স্টোরে লাইভ করুন।</p>
             </div>
 
-            <div class="shrink-0 bg-slate-950/45 backdrop-blur-md border border-white/20 rounded-2xl px-3.5 py-2.5 text-right shadow-lg">
+            <div class="shrink-0 bg-slate-950/50 backdrop-blur-md border border-white/20 rounded-2xl px-3.5 py-2.5 text-right shadow-xl">
               <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-300">পাবলিশিং ফি</span>
               <span class="block text-[11px] font-mono text-white/60 line-through leading-tight mt-0.5">৳5,000</span>
               <span class="block text-xl font-extrabold font-mono text-white leading-none mt-0.5">৳2,000</span>
@@ -868,17 +1140,17 @@
           </div>
 
           <div class="relative z-10 grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-white/15">
-            <div class="bg-white/15 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-white/15">
-              <div class="w-5 h-5 mx-auto rounded-full bg-white text-indigo-700 text-[10px] font-extrabold flex items-center justify-center mb-1">1</div>
+            <div class="pro-step-pill bg-white/15 rounded-xl py-2 px-2 text-center border border-white/15">
+              <div class="w-5 h-5 mx-auto rounded-full bg-white text-indigo-700 text-[10px] font-extrabold flex items-center justify-center mb-1 shadow-sm">1</div>
               <p class="text-[11px] font-bold leading-none">পেমেন্ট</p>
               <p class="text-[9px] text-white/75 mt-0.5">Send Money</p>
             </div>
-            <div class="bg-white/10 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-white/10">
+            <div class="pro-step-pill bg-white/10 rounded-xl py-2 px-2 text-center border border-white/10">
               <div class="w-5 h-5 mx-auto rounded-full bg-white/25 text-white text-[10px] font-extrabold flex items-center justify-center mb-1">2</div>
               <p class="text-[11px] font-bold leading-none">তথ্য দিন</p>
               <p class="text-[9px] text-white/75 mt-0.5">TrxID ও ফর্ম</p>
             </div>
-            <div class="bg-slate-950/55 backdrop-blur-md rounded-xl py-2 px-2 text-center border border-emerald-300/45 shadow-sm">
+            <div class="pro-step-pill bg-slate-950/55 rounded-xl py-2 px-2 text-center border border-emerald-300/45 shadow-sm">
               <div class="w-5 h-5 mx-auto rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center mb-1">✓</div>
               <p class="text-[11px] font-extrabold text-white leading-none">লাইভ</p>
               <p class="text-[9px] text-emerald-200 font-medium mt-0.5">অ্যাডমিন যাচাই</p>
@@ -888,13 +1160,14 @@
 
         <div class="px-4 py-2.5 bg-amber-500/10 border-t border-amber-500/20 flex items-center justify-between text-[11px]">
           <span class="text-amber-500 dark:text-amber-300 font-semibold flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
             সীমিত সময়ের ছাড়ে আপনি বাঁচাচ্ছেন <strong class="font-mono">৳3,000</strong>
           </span>
-          <span class="font-bold text-amber-500 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full">60% OFF</span>
+          <span class="font-extrabold text-amber-500 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full shrink-0">60% OFF</span>
         </div>
       </div>
 
+      <!-- Smart Guide Banner Button -->
       <button type="button" onclick="openUploadGuideModal()" class="w-full glass-card rounded-3xl p-4 flex items-center justify-between gap-3 text-left border border-blue-500/30 hover:border-blue-400/60 active:scale-[0.985] transition group relative overflow-hidden">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-900/30">
@@ -914,20 +1187,21 @@
         </span>
       </button>
 
-      <div class="glass-card rounded-3xl p-4 space-y-3.5">
+      <!-- Step 01: Payment Method Card -->
+      <div class="glass-card rounded-3xl p-4 space-y-3.5 border border-white/10">
         <div class="flex items-center justify-between">
           <div>
             <span class="section-label text-blue-500">Step 01</span>
-            <h3 class="text-sm font-bold">পেমেন্ট মেথড ও সুরক্ষিত নম্বর</h3>
+            <h3 class="text-sm font-extrabold">পেমেন্ট মেথড ও সুরক্ষিত নম্বর</h3>
           </div>
-          <span class="inline-flex items-center gap-1 text-[10px] font-semibold bg-emerald-500/15 text-emerald-500 px-2.5 py-1 rounded-full border border-emerald-500/20">
+          <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 px-2.5 py-1 rounded-full border border-emerald-500/20">
             <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             নিরাপদ
           </span>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" class="pay-method-btn py-2.5 rounded-2xl text-xs font-bold border border-pink-500/60 bg-pink-500/15 text-pink-400 transition flex items-center justify-center gap-1.5">
+          <button type="button" onclick="selectPayMethod('bKash')" data-pay="bKash" class="pay-method-btn is-active-pay py-2.5 rounded-2xl text-xs font-bold border border-pink-500/60 bg-pink-500/15 text-pink-400 transition flex items-center justify-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-pink-500"></span> বিকাশ
           </button>
           <button type="button" onclick="selectPayMethod('Nagad')" data-pay="Nagad" class="pay-method-btn py-2.5 rounded-2xl text-xs font-bold border border-white/10 bg-slate-800/60 text-slate-300 transition flex items-center justify-center gap-1.5">
@@ -958,13 +1232,14 @@
         </p>
       </div>
 
-      <form id="publicSubmitForm" onsubmit="handlePublicSubmit(event)" class="glass-card rounded-3xl p-4 space-y-4">
+      <!-- Step 02: Smart Submission Form -->
+      <form id="publicSubmitForm" onsubmit="handlePublicSubmit(event)" class="glass-card rounded-3xl p-4 space-y-4 border border-white/10">
         <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div>
             <span class="section-label text-blue-500">Step 02</span>
-            <h3 class="text-sm font-bold">পেমেন্ট ও অ্যাপের তথ্য</h3>
+            <h3 class="text-sm font-extrabold">পেমেন্ট ও অ্যাপের তথ্য</h3>
           </div>
-          <span class="text-[10px] font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">* আবশ্যক</span>
+          <span class="text-[10px] font-bold text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-0.5 rounded-full">* আবশ্যক</span>
         </div>
 
         <input type="hidden" id="sMode" value="self">
@@ -1069,9 +1344,10 @@
         </button>
       </form>
 
-      <div class="glass-card rounded-3xl p-4 space-y-3">
+      <!-- Submission Status Tracker -->
+      <div class="glass-card rounded-3xl p-4 space-y-3 border border-white/10">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold flex items-center gap-2">
+          <h3 class="text-sm font-extrabold flex items-center gap-2">
             <span class="w-7 h-7 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </span>
@@ -1085,6 +1361,7 @@
 
     <!-- TAB 4: PRO PROFILE & SETTINGS -->
     <section id="view-profile" class="hidden space-y-4">
+      <!-- Top Section Header -->
       <div class="flex items-center justify-between px-0.5">
         <div>
           <h2 class="text-base font-extrabold flex items-center gap-2">
@@ -1099,17 +1376,18 @@
         </span>
       </div>
 
-      <div id="profileGuestCard" class="glass-card rounded-3xl overflow-hidden relative">
-        <div class="h-16 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 relative overflow-hidden">
-          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/15 blur-xl"></div>
-          <div class="absolute left-4 top-3 inline-flex items-center gap-1 bg-black/25 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-white/15">
+      <!-- Guest Login Card -->
+      <div id="profileGuestCard" class="glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/15">
+        <div class="h-20 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-white/15 blur-xl"></div>
+          <div class="absolute left-4 top-3 inline-flex items-center gap-1.5 bg-black/25 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/15">
             <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             সুরক্ষিত অ্যাকাউন্ট
           </div>
         </div>
-        <div class="px-5 pb-5 -mt-9 text-center space-y-3.5 relative z-10">
-          <div class="w-[74px] h-[74px] mx-auto rounded-full bg-white dark:bg-[#0F172A] p-1 shadow-xl">
-            <div class="w-full h-full rounded-full bg-gradient-to-br from-blue-500/15 to-indigo-500/20 border border-blue-500/30 flex items-center justify-center text-blue-500">
+        <div class="px-5 pb-5 -mt-10 text-center space-y-3.5 relative z-10">
+          <div class="w-[78px] h-[78px] mx-auto rounded-2xl bg-white dark:bg-[#0F172A] p-1 shadow-xl">
+            <div class="w-full h-full rounded-xl bg-gradient-to-br from-blue-500/15 to-indigo-500/20 border border-blue-500/30 flex items-center justify-center text-blue-500">
               <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </div>
           </div>
@@ -1141,71 +1419,109 @@
         </div>
       </div>
 
-      <div id="profileUserCard" class="hidden glass-card rounded-3xl overflow-hidden">
-        <div class="h-14 bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 relative">
-          <button type="button" onclick="openEditProfileModal()" class="absolute right-3 top-3 px-2.5 py-1 rounded-full bg-black/30 hover:bg-black/45 text-white text-[10px] font-semibold backdrop-blur-md border border-white/15 flex items-center gap-1 transition">
+      <!-- Logged-in Smart Pro Profile Card -->
+      <div id="profileUserCard" class="hidden glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/20">
+        <div class="h-24 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 relative overflow-hidden">
+          <div class="absolute -left-6 -bottom-10 w-32 h-32 rounded-full bg-emerald-400/20 blur-2xl"></div>
+          <div class="absolute right-12 -top-8 w-28 h-28 rounded-full bg-cyan-300/20 blur-2xl"></div>
+          <div class="absolute left-4 top-3 inline-flex items-center gap-1.5 bg-black/30 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/15">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+            সক্রিয় অ্যাকাউন্ট
+          </div>
+          <button type="button" onclick="openEditProfileModal()" class="absolute right-3.5 top-3 px-3 py-1 rounded-full bg-black/35 hover:bg-black/50 text-white text-[10px] font-bold backdrop-blur-md border border-white/20 flex items-center gap-1.5 transition active:scale-95">
             <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             এডিট
           </button>
         </div>
-        <div class="px-5 pb-5 -mt-8 space-y-4">
+
+        <div class="px-5 pb-5 -mt-12 space-y-4 relative z-10">
           <div class="flex items-end gap-3.5">
-            <div class="relative shrink-0">
-              <img id="profilePhoto" src="" class="w-[72px] h-[72px] rounded-2xl object-cover border-4 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Profile">
-              <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0F172A]"></span>
+            <div class="relative shrink-0 pro-avatar-ring">
+              <img id="profilePhoto" src="" class="w-[76px] h-[76px] rounded-[17px] object-cover border-2 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Profile">
+              <button type="button" onclick="openEditProfileModal()" title="ছবি পরিবর্তন করুন" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-blue-600 text-white border-2 border-white dark:border-[#0F172A] shadow-md flex items-center justify-center active:scale-90 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
             </div>
-            <div class="flex-1 min-w-0 pb-0.5">
-              <h3 id="profileName" class="text-base font-extrabold truncate">User</h3>
-              <p id="profileEmail" class="text-xs text-slate-400 truncate">email@example.com</p>
-              <div class="flex items-center gap-1.5 mt-1">
-                <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-500 px-2 py-0.5 rounded-full">ভেরিফায়েড</span>
-                <span id="profileRoleBadge" class="hidden text-[10px] font-bold bg-amber-500/15 text-amber-500 px-2 py-0.5 rounded-full">অ্যাডমিন</span>
+            <div class="flex-1 min-w-0 pb-1">
+              <h3 id="profileName" class="text-base sm:text-lg font-extrabold truncate leading-tight">User</h3>
+              <p id="profileEmail" class="text-xs text-slate-400 truncate mt-0.5">email@example.com</p>
+              <div class="flex items-center flex-wrap gap-1.5 mt-1.5">
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/20 px-2 py-0.5 rounded-full">✓ ভেরিফায়েড</span>
+                <span id="profileRoleBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/25 px-2 py-0.5 rounded-full">👑 অ্যাডমিন</span>
               </div>
             </div>
           </div>
 
-          <div class="bg-slate-900/60 rounded-2xl p-2.5 flex items-center justify-between gap-2 border border-white/5">
-            <div class="min-w-0">
-              <span class="text-slate-400 block text-[10px] font-medium">ইউজার আইডি (UID)</span>
-              <span id="profileUid" class="font-mono text-[10px] font-semibold break-all"></span>
+          <!-- Account Details Grid -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-slate-900/50 rounded-2xl p-2.5 border border-white/5">
+              <span class="text-[10px] text-slate-400 block font-medium">অ্যাকাউন্ট স্ট্যাটাস</span>
+              <span id="profileMemberStatus" class="text-xs font-bold text-emerald-400 block mt-0.5 truncate">ভেরিফায়েড সদস্য</span>
             </div>
-            <button type="button" onclick="copyUserUid()" class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-500/15 text-blue-500 text-[10px] font-bold border border-blue-500/20">কপি</button>
+            <div class="bg-slate-900/50 rounded-2xl p-2.5 border border-white/5">
+              <span class="text-[10px] text-slate-400 block font-medium">ডিভাইস সিঙ্ক</span>
+              <span class="text-xs font-bold text-blue-400 block mt-0.5 truncate">রিয়েল-টাইম অ্যাক্টিভ</span>
+            </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="openEditProfileModal()" class="py-2.5 rounded-xl bg-blue-500/15 text-blue-500 border border-blue-500/25 text-xs font-bold active:scale-[0.98] transition">প্রোফাইল এডিট</button>
-            <button type="button" onclick="openLogoutConfirmModal()" class="py-2.5 rounded-xl bg-red-500/15 text-red-500 border border-red-500/25 text-xs font-bold active:scale-[0.98] transition">লগআউট</button>
+          <!-- UID Copy Box -->
+          <div class="bg-slate-900/60 rounded-2xl p-3 flex items-center justify-between gap-2 border border-white/5">
+            <div class="min-w-0">
+              <span class="text-slate-400 block text-[10px] font-medium">ইউজার আইডি (UID)</span>
+              <span id="profileUid" class="font-mono text-[11px] font-semibold break-all"></span>
+            </div>
+            <button type="button" onclick="copyUserUid()" class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-500/15 text-blue-500 text-[10px] font-bold border border-blue-500/20 active:scale-95 transition">কপি</button>
           </div>
+
+          <!-- Primary Profile Actions -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="openEditProfileModal()" class="py-2.5 rounded-xl bg-blue-500/15 text-blue-500 border border-blue-500/25 text-xs font-bold active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              প্রোফাইল এডিট
+            </button>
+            <button type="button" onclick="openLogoutConfirmModal()" class="py-2.5 rounded-xl bg-red-500/15 text-red-500 border border-red-500/25 text-xs font-bold active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              লগআউট
+            </button>
+          </div>
+
+          <!-- Admin Quick Jump (Shown only for Admins) -->
+          <button type="button" id="profileAdminQuickBtn" onclick="switchTab('admin')" class="hidden w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            অ্যাডমিন কন্ট্রোল সেন্টারে যান →
+          </button>
         </div>
       </div>
 
+      <!-- Profile Quick Stats -->
       <div class="grid grid-cols-3 gap-2.5">
-        <button type="button" onclick="switchTab('saved')" class="glass-card rounded-2xl p-3 text-center space-y-1 active:scale-95 transition">
-          <div class="w-8 h-8 mx-auto rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
+        <button type="button" onclick="switchTab('saved')" class="glass-card pro-stat-tile rounded-2xl p-3.5 text-center space-y-1.5 active:scale-95 transition">
+          <div class="w-9 h-9 mx-auto rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
           </div>
-          <div id="profileStatSaved" class="text-base font-extrabold leading-none">0</div>
+          <div id="profileStatSaved" class="text-lg font-extrabold leading-none">0</div>
           <div class="text-[10px] font-semibold text-slate-400">সেভড অ্যাপ</div>
         </button>
-        <div class="glass-card rounded-2xl p-3 text-center space-y-1">
-          <div class="w-8 h-8 mx-auto rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
+        <div class="glass-card pro-stat-tile rounded-2xl p-3.5 text-center space-y-1.5">
+          <div class="w-9 h-9 mx-auto rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           </div>
-          <div id="profileStatDl" class="text-base font-extrabold leading-none">0</div>
+          <div id="profileStatDl" class="text-lg font-extrabold leading-none">0</div>
           <div class="text-[10px] font-semibold text-slate-400">ডাউনলোড</div>
         </div>
-        <button type="button" onclick="syncInstalledAppsStatus(true)" class="glass-card rounded-2xl p-3 text-center space-y-1 active:scale-95 transition">
-          <div class="w-8 h-8 mx-auto rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+        <button type="button" onclick="syncInstalledAppsStatus(true)" class="glass-card pro-stat-tile rounded-2xl p-3.5 text-center space-y-1.5 active:scale-95 transition">
+          <div class="w-9 h-9 mx-auto rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
-          <div id="profileStatInstalled" class="text-base font-extrabold leading-none">0</div>
+          <div id="profileStatInstalled" class="text-lg font-extrabold leading-none">0</div>
           <div class="text-[10px] font-semibold text-slate-400">ইনস্টলকৃত</div>
         </button>
       </div>
 
-      <div class="glass-card rounded-3xl p-4 space-y-3">
+      <!-- Recent Downloads -->
+      <div class="glass-card rounded-3xl p-4 space-y-3 border border-white/10">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold flex items-center gap-2">
+          <h3 class="text-sm font-extrabold flex items-center gap-2">
             <span class="w-7 h-7 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
             </span>
@@ -1216,7 +1532,8 @@
         <div id="downloadHistoryList" class="space-y-2 text-xs text-slate-400"></div>
       </div>
 
-      <button type="button" onclick="openProSettingsModal()" class="w-full glass-card rounded-3xl p-4 flex items-center justify-between gap-3 text-left border border-blue-500/30 active:scale-[0.985] transition">
+      <!-- Master Settings CTA -->
+      <button type="button" onclick="openProSettingsModal()" class="w-full glass-card pro-menu-row rounded-3xl p-4 flex items-center justify-between gap-3 text-left border border-blue-500/30 active:scale-[0.985] transition">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-lg">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1229,10 +1546,11 @@
         <span class="text-xs font-bold text-blue-400 shrink-0">খুলুন →</span>
       </button>
 
+      <!-- Quick Tools -->
       <div class="space-y-2">
         <p class="section-label text-slate-400 px-1">কুইক টুলস</p>
         <div class="glass-card rounded-3xl divide-y divide-white/10 overflow-hidden">
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
@@ -1245,7 +1563,7 @@
             <button type="button" onclick="openPwaInstallPopup()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-500 text-xs font-bold border border-cyan-500/25 active:scale-95 transition">ইনস্টল</button>
           </div>
 
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
@@ -1260,10 +1578,11 @@
         </div>
       </div>
 
+      <!-- Support & Info -->
       <div class="space-y-2">
         <p class="section-label text-slate-400 px-1">সাপোর্ট ও তথ্য</p>
         <div class="glass-card rounded-3xl divide-y divide-white/10 overflow-hidden">
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
@@ -1276,7 +1595,7 @@
             <button type="button" onclick="switchTab('submit')" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-violet-500/15 text-violet-500 text-xs font-bold border border-violet-500/25 active:scale-95 transition">খুলুন</button>
           </div>
 
-          <div class="prof-setting-row px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="pro-menu-row px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -1286,50 +1605,34 @@
                 <p class="text-[11px] text-slate-400">BD App Store • Firebase Live</p>
               </div>
             </div>
-            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v5.10 Smart Nav</span>
+            <span class="shrink-0 text-[11px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">v6.0 Pro</span>
           </div>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-4 space-y-3">
+      <!-- Social & Contact -->
+      <div class="glass-card rounded-3xl p-4 space-y-3 border border-white/10">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-bold">সোশ্যাল ও যোগাযোগ</h3>
+            <h3 class="text-sm font-extrabold">সোশ্যাল ও যোগাযোগ</h3>
             <p class="text-[10px] text-slate-400">সরাসরি অফিসিয়াল চ্যানেল ও সাপোর্ট</p>
           </div>
         </div>
         <div class="flex items-center justify-start gap-2.5 py-1 flex-wrap">
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #1877F2;">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
-              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/>
-            </svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg>
           </a>
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
           <a href="https://wa.me/8801906684756" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (01906684756)" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #25D366;">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-            </svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
           </a>
           <a href="mailto:sobuj.islam.ofc@gmail.com" aria-label="Email" title="Email Admin" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.12);">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M22 6.5V17.5C22 18.6 21.1 19.5 20 19.5H18V9.2L12 13.7L6 9.2V19.5H4C2.9 19.5 2 18.6 2 17.5V6.5C2 5.4 2.9 4.5 4 4.5H4.5L12 10.1L19.5 4.5H20C21.1 4.5 22 5.4 22 6.5Z" fill="#EA4335"/>
-              <path d="M18 9.2V19.5H20C21.1 19.5 22 18.6 22 17.5V6.5L18 9.2Z" fill="#34A853"/>
-              <path d="M2 6.5V17.5C2 18.6 2.9 19.5 4 19.5H6V9.2L2 6.5Z" fill="#4285F4"/>
-              <path d="M19.5 4.5L12 10.1L4.5 4.5H19.5Z" fill="#FBBC05" fill-opacity="0.18"/>
-              <path d="M22 6.5L18 9.2V6.8L20.5 4.9C21.4 5.1 22 5.7 22 6.5Z" fill="#FBBC05"/>
-              <path d="M2 6.5L6 9.2V6.8L3.5 4.9C2.6 5.1 2 5.7 2 6.5Z" fill="#C5221F"/>
-            </svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 6.5V17.5C22 18.6 21.1 19.5 20 19.5H18V9.2L12 13.7L6 9.2V19.5H4C2.9 19.5 2 18.6 2 17.5V6.5C2 5.4 2.9 4.5 4 4.5H4.5L12 10.1L19.5 4.5H20C21.1 4.5 22 5.4 22 6.5Z" fill="#EA4335"/><path d="M18 9.2V19.5H20C21.1 19.5 22 18.6 22 17.5V6.5L18 9.2Z" fill="#34A853"/><path d="M2 6.5V17.5C2 18.6 2.9 19.5 4 19.5H6V9.2L2 6.5Z" fill="#4285F4"/><path d="M19.5 4.5L12 10.1L4.5 4.5H19.5Z" fill="#FBBC05" fill-opacity="0.18"/><path d="M22 6.5L18 9.2V6.8L20.5 4.9C21.4 5.1 22 5.7 22 6.5Z" fill="#FBBC05"/><path d="M2 6.5L6 9.2V6.8L3.5 4.9C2.6 5.1 2 5.7 2 6.5Z" fill="#C5221F"/></svg>
           </a>
           <a href="tel:01906684756" aria-label="সরাসরি কল" title="কল করুন (01906684756)" class="flex items-center justify-center w-8 h-8 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all" style="background: linear-gradient(135deg, #2563EB, #1D4ED8);">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </a>
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
@@ -1362,17 +1665,36 @@
       </div>
 
       <div id="adminDashboardView" class="hidden space-y-4">
-        <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-900/30">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <div class="min-w-0">
-              <h2 class="text-sm font-extrabold truncate">অ্যাডমিন কন্ট্রোল সেন্টার</h2>
-              <p id="adminUserEmail" class="text-[11px] text-emerald-400 truncate"></p>
+        <!-- Professional Admin Profile & Control Header Card -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-amber-500/20">
+          <div class="h-14 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-400/20 blur-xl"></div>
+            <div class="absolute left-4 top-3 inline-flex items-center gap-1.5 bg-black/30 backdrop-blur-md text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-400/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+              অ্যাডমিন কন্ট্রোল সেন্টার
             </div>
           </div>
-          <button type="button" onclick="openLogoutConfirmModal()" class="shrink-0 text-xs bg-red-500/15 text-red-400 border border-red-500/25 px-3 py-2 rounded-xl font-bold active:scale-95 transition">লগআউট</button>
+          <div class="px-4 pb-4 -mt-7 space-y-3 relative z-10">
+            <div class="flex items-end justify-between gap-3">
+              <div class="flex items-end gap-3 min-w-0">
+                <div class="relative shrink-0">
+                  <img id="adminProfileAvatar" src="" class="w-16 h-16 rounded-2xl object-cover border-4 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Admin">
+                  <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0F172A]"></span>
+                </div>
+                <div class="min-w-0 pb-0.5">
+                  <h2 id="adminProfileName" class="text-sm font-extrabold truncate leading-tight">স্টোর অ্যাডমিন</h2>
+                  <p id="adminUserEmail" class="text-[11px] text-emerald-400 truncate mt-0.5"></p>
+                  <span class="inline-block mt-1 text-[9px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/25 px-2 py-0.5 rounded-full">সুপার অ্যাডমিন • ফুল অ্যাক্সেস</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0 pb-0.5">
+                <button type="button" onclick="openEditProfileModal()" class="p-2 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/25 active:scale-95 transition" title="প্রোফাইল এডিট">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+                <button type="button" onclick="openLogoutConfirmModal()" class="text-xs bg-red-500/15 text-red-400 border border-red-500/25 px-3 py-2 rounded-xl font-bold active:scale-95 transition">লগআউট</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -1623,18 +1945,49 @@
     </div>
   </div>
 
-  <!-- EDIT PROFILE MODAL -->
+  <!-- EDIT PROFILE MODAL (Device Photo Upload Only — No URL Input) -->
   <div id="editProfileModal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4">
     <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeEditProfileModal()"></div>
-    <div class="relative glass-card modal-surface bg-[#111827] border border-white/15 rounded-3xl p-5 max-w-sm w-full space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">প্রোফাইল আপডেট করুন</h3>
-        <button type="button" onclick="closeEditProfileModal()" class="text-slate-400 p-1">✕</button>
+    <div class="relative glass-card modal-surface bg-[#111827] border border-white/15 rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl pop-in">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="section-label text-blue-400">Account Profile</span>
+          <h3 class="text-base font-extrabold">প্রোফাইল আপডেট করুন</h3>
+        </div>
+        <button type="button" onclick="closeEditProfileModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center hover:text-white transition">✕</button>
       </div>
-      <form onsubmit="saveProfileDetails(event)" class="space-y-3">
-        <input type="text" id="editProfName" required placeholder="আপনার নাম" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
-        <input type="url" id="editProfPhoto" placeholder="প্রোফাইল ছবির লিংক (URL)" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
-        <button type="submit" id="saveProfileBtn" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-2.5 rounded-xl text-sm">সেভ করুন</button>
+
+      <form onsubmit="saveProfileDetails(event)" class="space-y-4">
+        <!-- Interactive Device Photo Picker -->
+        <div class="flex flex-col items-center gap-2.5">
+          <div class="relative pro-photo-dropzone" onclick="document.getElementById('editProfPhotoFile').click()">
+            <div class="pro-avatar-ring">
+              <img id="editProfPhotoPreview" src="" class="w-24 h-24 rounded-[17px] object-cover border-2 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Profile Preview">
+            </div>
+            <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-xl bg-blue-600 text-white border-2 border-white dark:border-[#0F172A] shadow-lg flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+          </div>
+          <input type="file" id="editProfPhotoFile" accept="image/*" class="hidden" onchange="handleProfilePhotoSelect(event)">
+          <button type="button" onclick="document.getElementById('editProfPhotoFile').click()" class="pro-upload-zone w-full py-2.5 px-3.5 rounded-2xl text-xs font-bold text-blue-500 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="editProfPhotoFileLabel">ডিভাইস থেকে ছবি সিলেক্ট করুন</span>
+          </button>
+          <p class="text-[10px] text-slate-400 text-center">JPG, PNG বা WebP (সর্বোচ্চ 5MB) • লিংক ছাড়াই সরাসরি গ্যালারি থেকে</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="smart-field-label" for="editProfName">
+            <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            আপনার নাম *
+          </label>
+          <input type="text" id="editProfName" required maxlength="60" placeholder="আপনার পূর্ণ নাম লিখুন" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeEditProfileModal()" class="py-2.5 rounded-xl bg-slate-800/80 text-slate-300 border border-white/10 text-xs font-bold active:scale-95 transition">বাতিল</button>
+          <button type="submit" id="saveProfileBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs shadow-lg active:scale-95 transition">সেভ করুন</button>
+        </div>
       </form>
     </div>
   </div>
@@ -3245,9 +3598,14 @@
       if (!currentUser) { guest.classList.remove('hidden'); card.classList.add('hidden'); hAvatar.classList.add('hidden'); hIcon.classList.remove('hidden'); return; }
       guest.classList.add('hidden'); card.classList.remove('hidden');
       const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
-      const photo = sanitizeHttpUrl(currentUser.photoURL || '') || generateInitialAvatar(name);
+      const photo = getEffectiveUserPhoto(currentUser);
       document.getElementById('profilePhoto').src = photo; document.getElementById('profileName').textContent = name; document.getElementById('profileEmail').textContent = currentUser.email || ''; document.getElementById('profileUid').textContent = currentUser.uid || '';
-      document.getElementById('profileRoleBadge').classList.toggle('hidden', !isAdminUser(currentUser));
+      const _isAdm = isAdminUser(currentUser);
+      document.getElementById('profileRoleBadge').classList.toggle('hidden', !_isAdm);
+      const _admQuick = document.getElementById('profileAdminQuickBtn');
+      if (_admQuick) _admQuick.classList.toggle('hidden', !_isAdm);
+      const _memStatus = document.getElementById('profileMemberStatus');
+      if (_memStatus) _memStatus.textContent = _isAdm ? 'সুপার অ্যাডমিন' : 'ভেরিফায়েড সদস্য';
       hAvatar.src = photo; hAvatar.classList.remove('hidden'); hIcon.classList.add('hidden');
     }
 
@@ -3271,6 +3629,12 @@
       document.getElementById('adminUnauthorizedView').classList.toggle('hidden', !currentUser || admin);
       document.getElementById('adminDashboardView').classList.toggle('hidden', !admin);
       if (!admin) return;
+      const _aName = currentUser.displayName || currentUser.email?.split('@')[0] || 'স্টোর অ্যাডমিন';
+      const _aPhoto = getEffectiveUserPhoto(currentUser);
+      const _aAvEl = document.getElementById('adminProfileAvatar');
+      if (_aAvEl) _aAvEl.src = _aPhoto;
+      const _aNmEl = document.getElementById('adminProfileName');
+      if (_aNmEl) _aNmEl.textContent = _aName;
       document.getElementById('adminUserEmail').textContent = currentUser.email || '';
       document.getElementById('statTotalApps').textContent = allApps.length;
       document.getElementById('statTotalDownloads').textContent = formatNumber(allApps.reduce((s, a) => s + (a.downloads || 0), 0));
@@ -3737,7 +4101,7 @@
       const dots = { bKash: 'bg-pink-500', Nagad: 'bg-orange-500', Rocket: 'bg-purple-500' };
       document.querySelectorAll('.pay-method-btn').forEach(btn => {
         const pay = btn.dataset.pay, active = pay === m;
-        btn.className = `pay-method-btn py-2.5 rounded-2xl text-xs font-bold border transition flex items-center justify-center gap-1.5 ${active ? styles[pay] : 'border-white/10 bg-slate-800/60 text-slate-300'}`;
+        btn.className = `pay-method-btn ${active ? 'is-active-pay ' : ''}py-2.5 rounded-2xl text-xs font-bold border transition flex items-center justify-center gap-1.5 ${active ? styles[pay] : 'border-white/10 bg-slate-800/60 text-slate-300'}`;
         btn.innerHTML = `<span class="w-2 h-2 rounded-full ${dots[pay]}"></span> ${pay === 'bKash' ? 'বিকাশ' : pay === 'Nagad' ? 'নগদ' : 'রকেট'}`;
       });
       document.getElementById('payMethodLabel').textContent = `${m} পার্সোনাল (Send Money • ৳${PAYMENT_CONFIG.fee.toLocaleString()})`;
@@ -3893,9 +4257,125 @@
     };
     window.handleLogout = () => window.openLogoutConfirmModal();
 
-    window.openEditProfileModal = () => { if (!currentUser) return; document.getElementById('editProfName').value = currentUser.displayName || ''; document.getElementById('editProfPhoto').value = currentUser.photoURL || ''; const m = document.getElementById('editProfileModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'editProfile' }); };
-    window.closeEditProfileModal = (fromPopState = false) => { const m = document.getElementById('editProfileModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('editProfileModal'); };
-    window.saveProfileDetails = async (e) => { e.preventDefault(); try { await updateProfile(auth.currentUser, { displayName: document.getElementById('editProfName').value.trim(), photoURL: sanitizeHttpUrl(document.getElementById('editProfPhoto').value.trim()) || auth.currentUser.photoURL }); currentUser = auth.currentUser; renderProfile(); window.closeEditProfileModal(); showToast('প্রোফাইল আপডেট হয়েছে!', 'success'); } catch { showToast('আপডেট ব্যর্থ হয়েছে', 'error'); } };
+    let pendingProfilePhotoDataUrl = null;
+
+    function getEffectiveUserPhoto(user) {
+      if (!user) return '';
+      const customKey = 'bd_custom_avatar_' + user.uid;
+      const customData = localStorage.getItem(customKey);
+      if (customData && customData.startsWith('data:image/')) return customData;
+      return sanitizeHttpUrl(user.photoURL || '') || generateInitialAvatar(user.displayName || user.email?.split('@')[0] || 'U');
+    }
+
+    function compressImageToDataUrl(file, maxSize = 320, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('READ_FAILED'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('IMAGE_INVALID'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleProfilePhotoSelect = async (event) => {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('দয়া করে একটি সঠিক ছবি (JPG/PNG/WebP) সিলেক্ট করুন', 'error');
+        event.target.value = '';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('ছবির সাইজ ৫ MB-এর কম হতে হবে', 'error');
+        event.target.value = '';
+        return;
+      }
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 320, 0.82);
+        pendingProfilePhotoDataUrl = dataUrl;
+        const preview = document.getElementById('editProfPhotoPreview');
+        if (preview) preview.src = dataUrl;
+        const lbl = document.getElementById('editProfPhotoFileLabel');
+        if (lbl) lbl.textContent = 'নতুন ছবি সিলেক্ট হয়েছে ✓';
+      } catch {
+        showToast('ছবি প্রসেস করতে সমস্যা হয়েছে—অন্য ছবি চেষ্টা করুন', 'error');
+      }
+    };
+
+    window.openEditProfileModal = () => {
+      if (!currentUser) return;
+      pendingProfilePhotoDataUrl = null;
+      document.getElementById('editProfName').value = currentUser.displayName || '';
+      const preview = document.getElementById('editProfPhotoPreview');
+      if (preview) preview.src = getEffectiveUserPhoto(currentUser);
+      const fileInput = document.getElementById('editProfPhotoFile');
+      if (fileInput) fileInput.value = '';
+      const lbl = document.getElementById('editProfPhotoFileLabel');
+      if (lbl) lbl.textContent = 'ডিভাইস থেকে ছবি সিলেক্ট করুন';
+      const m = document.getElementById('editProfileModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      syncBodyScrollLock();
+      pushNavState({ modal: 'editProfile' });
+    };
+
+    window.closeEditProfileModal = (fromPopState = false) => {
+      pendingProfilePhotoDataUrl = null;
+      const m = document.getElementById('editProfileModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      syncBodyScrollLock();
+      if (!fromPopState) cleanupModalHistoryEntry('editProfileModal');
+    };
+
+    window.saveProfileDetails = async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return;
+      const btn = document.getElementById('saveProfileBtn');
+      const newName = document.getElementById('editProfName').value.trim();
+      if (!newName) { showToast('আপনার নাম লিখুন', 'error'); return; }
+      if (btn) { btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...'; }
+      try {
+        await updateProfile(auth.currentUser, { displayName: newName });
+        if (pendingProfilePhotoDataUrl) {
+          localStorage.setItem('bd_custom_avatar_' + auth.currentUser.uid, pendingProfilePhotoDataUrl);
+          try {
+            await setDoc(doc(db, 'user_profiles', auth.currentUser.uid), {
+              displayName: newName,
+              avatarDataUrl: pendingProfilePhotoDataUrl,
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+          } catch {}
+        }
+        currentUser = auth.currentUser;
+        renderProfile();
+        if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
+        window.closeEditProfileModal();
+        showToast('প্রোফাইল সফলভাবে আপডেট হয়েছে!', 'success');
+      } catch {
+        showToast('আপডেট ব্যর্থ হয়েছে—আবার চেষ্টা করুন', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'সেভ করুন'; }
+      }
+    };
 
     // ==================== ADMIN CRUD ====================
     window.handleSaveApp = async (e) => {
@@ -3938,7 +4418,7 @@
       document.querySelectorAll('.sort-chip').forEach(btn => {
         const active = btn.dataset.sort === mode;
         btn.className = active
-          ? 'sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0'
+          ? 'sort-chip is-active-sort px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white whitespace-nowrap shrink-0'
           : 'sort-chip px-3 py-1 rounded-full text-[11px] font-bold bg-slate-800/80 text-slate-300 border border-white/10 whitespace-nowrap shrink-0';
       });
       renderStore(true);
@@ -4234,6 +4714,21 @@
       catch { showToast('মুছতে সমস্যা হয়েছে', 'error'); }
     };
 
+    // ==================== UX POLISH (SCROLL ELEVATION & ESC KEY) ====================
+    window.addEventListener('scroll', () => {
+      const hdr = document.querySelector('header.glass');
+      if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openModals = getOpenModalIdsInOrder();
+      if (openModals.length > 0) {
+        const topModal = MODAL_STACK.length ? MODAL_STACK.pop() : openModals[openModals.length - 1];
+        closeModalByIdFromBack(topModal || openModals[openModals.length - 1]);
+      }
+    });
+
     // ==================== BOOTSTRAP & REALTIME ====================
     initHistoryGuard();
     const savedTheme = localStorage.getItem('bd_theme');
@@ -4495,6 +4990,10 @@
       "পরের ছবি": "Next image",
       "সোয়াইপ করে ছবি বদলান • ছবির ওপর ট্যাপ করে জুম ইন/আউট করুন": "Swipe to switch photos • Tap image to zoom in/out",
       "প্রোফাইল আপডেট করুন": "Update Profile",
+      "ডিভাইস থেকে ছবি সিলেক্ট করুন": "Choose photo from device",
+      "নতুন ছবি সিলেক্ট হয়েছে ✓": "New photo selected ✓",
+      "JPG, PNG বা WebP (সর্বোচ্চ 5MB) • লিংক ছাড়াই সরাসরি গ্যালারি থেকে": "JPG, PNG, or WebP (max 5MB) • Directly from your gallery without URL",
+      "ছবি পরিবর্তন করুন": "Change photo",
       "আপনার নাম": "Your Name",
       "প্রোফাইল ছবির লিংক (URL)": "Profile Photo URL",
       "সেভ করুন": "Save",
