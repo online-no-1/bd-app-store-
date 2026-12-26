@@ -876,6 +876,37 @@
     #heroSlideCounter, #heroSlideBadge, #heroSlideTag {
       line-height: 1.3;
     }
+
+    /* Crisp Admin Control Center Contrast Fix */
+    #adminUserEmail {
+      color: #34D399 !important;
+      opacity: 1 !important;
+    }
+    html.light #adminUserEmail {
+      color: #047857 !important;
+      font-weight: 700 !important;
+    }
+    html.light #adminProfileName {
+      color: #0F172A !important;
+    }
+    html.light #adminDashboardView .text-amber-400 {
+      color: #92400E !important;
+    }
+    html.light #adminDashboardView .text-blue-400 {
+      color: #1D4ED8 !important;
+    }
+    html.light #adminDashboardView .text-emerald-400 {
+      color: #047857 !important;
+    }
+    html.light #adminDashboardView .text-indigo-400 {
+      color: #3730A3 !important;
+    }
+    html.light #adminDashboardView .text-red-400 {
+      color: #B91C1C !important;
+    }
+    html.light #adminDashboardView .text-slate-400 {
+      color: #334155 !important;
+    }
   </style>
   <script>
     (function() {
@@ -1695,32 +1726,36 @@
 
       <div id="adminDashboardView" class="hidden space-y-4">
         <!-- Professional Admin Profile & Control Header Card -->
-        <div class="glass-card rounded-3xl overflow-hidden border border-amber-500/20">
-          <div class="h-14 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 relative overflow-hidden">
-            <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-400/20 blur-xl"></div>
-            <div class="absolute left-4 top-3 inline-flex items-center gap-1.5 bg-black/30 backdrop-blur-md text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-400/30">
+        <div class="glass-card rounded-3xl overflow-hidden border border-amber-500/25">
+          <div class="px-4 py-3 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 relative overflow-hidden flex items-center justify-between gap-2">
+            <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-400/20 blur-xl pointer-events-none"></div>
+            <div class="relative z-10 inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md text-amber-200 text-[11px] font-bold px-3 py-1 rounded-full border border-amber-300/40">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
               অ্যাডমিন কন্ট্রোল সেন্টার
             </div>
+            <span class="relative z-10 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-200 bg-emerald-500/25 border border-emerald-300/40 px-2.5 py-0.5 rounded-full shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+              Live
+            </span>
           </div>
-          <div class="px-4 pb-4 -mt-7 space-y-3 relative z-10">
-            <div class="flex items-end justify-between gap-3">
-              <div class="flex items-end gap-3 min-w-0">
+          <div class="p-4 space-y-3 relative z-10">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
                 <div class="relative shrink-0">
-                  <img id="adminProfileAvatar" src="" class="w-16 h-16 rounded-2xl object-cover border-4 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Admin">
-                  <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0F172A]"></span>
+                  <img id="adminProfileAvatar" src="" class="w-14 h-14 rounded-2xl object-cover border-2 border-blue-500/30 bg-slate-800 shadow-md" alt="Admin">
+                  <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0F172A]"></span>
                 </div>
-                <div class="min-w-0 pb-0.5">
-                  <h2 id="adminProfileName" class="text-sm font-extrabold truncate leading-tight">স্টোর অ্যাডমিন</h2>
-                  <p id="adminUserEmail" class="text-[11px] text-emerald-400 truncate mt-0.5"></p>
-                  <span class="inline-block mt-1 text-[9px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/25 px-2 py-0.5 rounded-full">সুপার অ্যাডমিন • ফুল অ্যাক্সেস</span>
+                <div class="min-w-0 flex-1">
+                  <h2 id="adminProfileName" class="text-sm font-extrabold truncate leading-snug">স্টোর অ্যাডমিন</h2>
+                  <p id="adminUserEmail" class="text-xs font-semibold text-emerald-400 break-all leading-snug mt-0.5"></p>
+                  <span class="inline-block mt-1.5 text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full">সুপার অ্যাডমিন • ফুল অ্যাক্সেস</span>
                 </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0 pb-0.5">
-                <button type="button" onclick="openEditProfileModal()" class="p-2 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/25 active:scale-95 transition" title="প্রোফাইল এডিট">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openEditProfileModal()" class="p-2 rounded-xl bg-blue-500/15 text-blue-400 border border-blue-500/30 active:scale-95 transition" title="প্রোফাইল এডিট">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 </button>
-                <button type="button" onclick="openLogoutConfirmModal()" class="text-xs bg-red-500/15 text-red-400 border border-red-500/25 px-3 py-2 rounded-xl font-bold active:scale-95 transition">লগআউট</button>
+                <button type="button" onclick="openLogoutConfirmModal()" class="text-xs bg-red-500/15 text-red-400 border border-red-500/30 px-3 py-2 rounded-xl font-bold active:scale-95 transition">লগআউট</button>
               </div>
             </div>
           </div>
