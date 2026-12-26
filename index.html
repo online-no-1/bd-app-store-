@@ -1728,8 +1728,8 @@
         <!-- Professional Admin Profile & Control Header Card -->
         <div class="space-y-2">
           <div class="glass-card rounded-3xl overflow-hidden border border-amber-500/25">
-            <!-- Banner Header (Supports Custom Background Image) -->
-            <div id="adminCardBanner" class="px-4 py-3.5 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 bg-cover bg-center relative overflow-hidden flex items-center justify-between gap-2 min-h-[58px]">
+            <!-- Banner Header (Fixed Gradient — Does NOT change background) -->
+            <div id="adminCardBanner" class="px-4 py-3.5 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 relative overflow-hidden flex items-center justify-between gap-2 min-h-[58px]">
               <div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
               <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-400/20 blur-xl pointer-events-none"></div>
               <div class="relative z-10 inline-flex items-center gap-1.5 bg-black/40 backdrop-blur-md text-amber-200 text-[11px] font-bold px-3 py-1 rounded-full border border-amber-300/40">
@@ -1741,19 +1741,24 @@
                 Live
               </span>
             </div>
-            <!-- White/Card Body -->
-            <div class="relative px-4 py-3.5 z-10">
-              <!-- Pencil Icon right below Live in the top-right corner of the white area -->
-              <button type="button" onclick="openEditProfileModal()" class="absolute top-3 right-3 p-2 rounded-xl bg-blue-500/15 text-blue-500 hover:bg-blue-500/25 border border-blue-500/30 active:scale-95 transition shadow-sm" title="প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <!-- White/Card Body (Supports Custom Background Image) -->
+            <div id="adminCardBody" class="relative px-4 py-3.5 bg-cover bg-center overflow-hidden z-10">
+              <div id="adminCardBodyScrim" class="hidden absolute inset-0 bg-white/75 dark:bg-slate-950/65 backdrop-blur-[1px] pointer-events-none"></div>
+              <!-- Professional High-Contrast Pencil Icon -->
+              <button type="button" id="adminEditPencilBtn" onclick="openEditProfileModal()" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-xl bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-white/20 shadow-md flex items-center justify-center active:scale-95 transition" title="প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন" aria-label="প্রোফাইল এডিট করুন">
+                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </button>
-              <div class="flex flex-col items-start pr-12">
+              <div class="relative z-10 flex flex-col items-start pr-12">
                 <div class="relative shrink-0">
                   <img id="adminProfileAvatar" src="" class="w-14 h-14 rounded-2xl object-cover border-2 border-blue-500/30 bg-slate-800 shadow-md" alt="Admin">
                   <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0F172A]"></span>
                 </div>
-                <h2 id="adminProfileName" class="text-[12px] font-extrabold leading-snug mt-1.5 truncate max-w-full">স্টোর অ্যাডমিন</h2>
-                <span class="inline-block mt-1.5 text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full">সুপার অ্যাডমিন • ফুল অ্যাক্সেস</span>
+                <div class="flex items-center gap-1.5 mt-2 max-w-full">
+                  <h2 id="adminProfileName" class="text-[13px] font-extrabold leading-snug truncate">স্টোর অ্যাডমিন</h2>
+                  <span class="inline-flex items-center justify-center shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 shadow-sm border border-amber-200/80" title="King Admin">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4.5L12 5l4.5 6.5L21 7l-2 11H5L3 7zm2 13h14v2H5v-2z"/></svg>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -4349,13 +4354,18 @@
     }
 
     function applyAdminCardBg(user) {
+      const body = document.getElementById('adminCardBody');
+      const scrim = document.getElementById('adminCardBodyScrim');
       const banner = document.getElementById('adminCardBanner');
-      if (!banner) return;
+      if (banner) banner.style.backgroundImage = '';
+      if (!body) return;
       const bg = getEffectiveUserBg(user);
       if (bg) {
-        banner.style.backgroundImage = `url("${bg}")`;
+        body.style.backgroundImage = `url("${bg}")`;
+        if (scrim) scrim.classList.remove('hidden');
       } else {
-        banner.style.backgroundImage = '';
+        body.style.backgroundImage = '';
+        if (scrim) scrim.classList.add('hidden');
       }
     }
 
