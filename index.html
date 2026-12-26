@@ -1484,7 +1484,7 @@
 
       <!-- Logged-in Smart Pro Profile Card -->
       <div id="profileUserCard" class="hidden glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/20">
-        <div class="h-24 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 relative overflow-hidden">
+        <div id="profileCardBanner" class="h-24 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 bg-cover bg-center relative overflow-hidden">
           <div class="absolute -left-6 -bottom-10 w-32 h-32 rounded-full bg-emerald-400/20 blur-2xl"></div>
           <div class="absolute right-12 -top-8 w-28 h-28 rounded-full bg-cyan-300/20 blur-2xl"></div>
           <div class="absolute left-4 top-3 inline-flex items-center gap-1.5 bg-black/30 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/15">
@@ -1497,9 +1497,9 @@
           </button>
         </div>
 
-        <div class="px-5 pb-5 -mt-12 space-y-4 relative z-10">
-          <div class="flex items-end gap-3.5">
-            <div class="relative shrink-0 pro-avatar-ring">
+        <div class="px-5 pb-5 pt-3 space-y-4 relative z-10">
+          <div class="flex items-start gap-3.5">
+            <div class="relative shrink-0 pro-avatar-ring -mt-14">
               <img id="profilePhoto" src="" class="w-[76px] h-[76px] rounded-[17px] object-cover border-2 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Profile">
               <button type="button" onclick="openEditProfileModal()" title="ছবি পরিবর্তন করুন" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-blue-600 text-white border-2 border-white dark:border-[#0F172A] shadow-md flex items-center justify-center active:scale-90 transition">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -3696,7 +3696,7 @@
       guest.classList.add('hidden'); card.classList.remove('hidden');
       const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
       const photo = getEffectiveUserPhoto(currentUser);
-      document.getElementById('profilePhoto').src = photo; document.getElementById('profileName').textContent = name; document.getElementById('profileEmail').textContent = currentUser.email || ''; const _uidEl = document.getElementById('profileUid'); if (_uidEl) _uidEl.textContent = currentUser.uid || '';
+      document.getElementById('profilePhoto').src = photo; document.getElementById('profileName').textContent = name; if (typeof applyAdminCardBg === 'function') applyAdminCardBg(currentUser); document.getElementById('profileEmail').textContent = currentUser.email || ''; const _uidEl = document.getElementById('profileUid'); if (_uidEl) _uidEl.textContent = currentUser.uid || '';
       const _isAdm = isAdminUser(currentUser);
       document.getElementById('profileRoleBadge').classList.toggle('hidden', !_isAdm);
       const _admQuick = document.getElementById('profileAdminQuickBtn');
@@ -4380,6 +4380,19 @@
       const scrim = document.getElementById('adminCardBodyScrim');
       const banner = document.getElementById('adminCardBanner');
       if (banner) banner.style.backgroundImage = '';
+      const profileBanner = document.getElementById('profileCardBanner');
+      if (profileBanner) {
+        const pbg = getEffectiveUserBg(user);
+        if (pbg) {
+          const pprefs = getBgPrefs(user);
+          profileBanner.style.backgroundImage = `url("${pbg}")`;
+          profileBanner.style.backgroundSize = pprefs.size;
+          profileBanner.style.backgroundPosition = pprefs.pos;
+          profileBanner.style.backgroundRepeat = 'no-repeat';
+        } else {
+          profileBanner.style.backgroundImage = '';
+        }
+      }
       if (!body) return;
       const bg = getEffectiveUserBg(user);
       if (bg) {
