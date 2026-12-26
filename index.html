@@ -1743,10 +1743,10 @@
             </div>
             <!-- White/Card Body (Supports Custom Background Image) -->
             <div id="adminCardBody" class="relative px-4 py-3.5 bg-cover bg-center overflow-hidden z-10">
-              <div id="adminCardBodyScrim" class="hidden absolute inset-0 bg-white/75 dark:bg-slate-950/65 backdrop-blur-[1px] pointer-events-none"></div>
-              <!-- Professional High-Contrast Pencil Icon -->
-              <button type="button" id="adminEditPencilBtn" onclick="openEditProfileModal()" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-xl bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-white/20 shadow-md flex items-center justify-center active:scale-95 transition" title="প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন" aria-label="প্রোফাইল এডিট করুন">
-                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <div id="adminCardBodyScrim" class="hidden absolute inset-0 bg-black/10 pointer-events-none"></div>
+              <!-- Compact Corner Pencil Icon -->
+              <button type="button" id="adminEditPencilBtn" onclick="openEditProfileModal()" class="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded-lg bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-white/20 shadow-sm flex items-center justify-center active:scale-95 transition" title="প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন" aria-label="প্রোফাইল এডিট করুন">
+                <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               </button>
               <div class="relative z-10 flex flex-col items-start pr-12">
                 <div class="relative shrink-0">
@@ -2017,21 +2017,21 @@
     </div>
   </div>
 
-  <!-- EDIT PROFILE MODAL (Device Photo Upload Only — No URL Input) -->
-  <div id="editProfileModal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4">
-    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeEditProfileModal()"></div>
-    <div class="relative glass-card modal-surface bg-[#111827] border border-white/15 rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl pop-in">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+  <!-- EDIT PROFILE MODAL (Fullscreen — Device Photo & Background Picker with Crop/Style Controls) -->
+  <div id="editProfileModal" class="fixed inset-0 z-[85] hidden">
+    <div id="editProfileBackdrop" onclick="closeEditProfileModal()" class="sheet-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
+    <div id="editProfilePanel" class="sheet-panel modal-surface fixed inset-0 w-full h-full max-w-none mx-auto bg-[#0D1322] rounded-none max-h-screen overflow-y-auto no-scrollbar translate-y-full text-slate-100 flex flex-col">
+      <div class="sticky top-0 z-20 bg-inherit/95 backdrop-blur-xl pt-4 pb-3.5 px-5 border-b border-white/10 flex items-center justify-between">
         <div>
           <span class="section-label text-blue-400">Account Profile</span>
-          <h3 class="text-base font-extrabold">প্রোফাইল আপডেট করুন</h3>
+          <h3 class="text-base sm:text-lg font-extrabold">প্রোফাইল ও ব্যাকগ্রাউন্ড আপডেট করুন</h3>
         </div>
-        <button type="button" onclick="closeEditProfileModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center hover:text-white transition">✕</button>
+        <button type="button" onclick="closeEditProfileModal()" aria-label="বন্ধ করুন" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center hover:text-white active:scale-95 transition">✕</button>
       </div>
 
-      <form onsubmit="saveProfileDetails(event)" class="space-y-4">
-        <!-- Interactive Device Photo Picker -->
-        <div class="flex flex-col items-center gap-2.5">
+      <form onsubmit="saveProfileDetails(event)" class="flex-1 w-full max-w-lg mx-auto p-5 space-y-5 pb-16">
+        <!-- Interactive Device Profile Photo Picker -->
+        <div class="glass-card rounded-3xl p-4 flex flex-col items-center gap-3 border border-white/10">
           <div class="relative pro-photo-dropzone" onclick="document.getElementById('editProfPhotoFile').click()">
             <div class="pro-avatar-ring">
               <img id="editProfPhotoPreview" src="" class="w-24 h-24 rounded-[17px] object-cover border-2 border-white dark:border-[#0F172A] bg-slate-800 shadow-lg" alt="Profile Preview">
@@ -2048,21 +2048,36 @@
           <p class="text-[10px] text-slate-400 text-center">JPG, PNG বা WebP (সর্বোচ্চ 5MB) • লিংক ছাড়াই সরাসরি গ্যালারি থেকে</p>
         </div>
 
-        <!-- Background / Cover Image Picker -->
-        <div class="space-y-1.5 pt-2 border-t border-white/10">
+        <!-- Background / Cover Photo Picker (Matches Profile Photo Pattern) -->
+        <div class="glass-card rounded-3xl p-4 space-y-3 border border-white/10">
           <div class="flex items-center justify-between">
-            <label class="smart-field-label mb-0">ব্যাকগ্রাউন্ড / কভার ছবি</label>
-            <button type="button" onclick="resetAdminBgChoice()" class="text-[10px] font-bold text-rose-400 hover:underline">রিসেট</button>
+            <label class="smart-field-label mb-0 text-sm">ব্যাকগ্রাউন্ড ফটো</label>
+            <button type="button" onclick="resetAdminBgChoice()" class="text-[11px] font-bold text-rose-400 hover:underline">রিসেট</button>
           </div>
-          <div id="editProfBgPreview" onclick="document.getElementById('editProfBgFile').click()" class="w-full h-16 rounded-2xl bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 bg-cover bg-center border border-white/15 cursor-pointer flex items-center justify-center relative overflow-hidden active:scale-[0.99] transition">
-            <div class="absolute inset-0 bg-black/30"></div>
-            <span class="relative z-10 text-[11px] font-bold text-white bg-black/40 px-3 py-1 rounded-full border border-white/20">ব্যাকগ্রাউন্ড ছবি বদলান</span>
+          <div id="editProfBgPreview" onclick="document.getElementById('editProfBgFile').click()" class="w-full h-28 rounded-2xl bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 bg-cover bg-center border border-white/15 cursor-pointer flex items-center justify-center relative overflow-hidden active:scale-[0.99] transition shadow-inner">
           </div>
           <input type="file" id="editProfBgFile" accept="image/*" class="hidden" onchange="handleProfileBgSelect(event)">
-          <p id="editProfBgFileLabel" class="text-[10px] text-slate-400 text-center">ক্লিক করে ডিভাইস থেকে কভার ছবি সিলেক্ট করুন</p>
+          <button type="button" onclick="document.getElementById('editProfBgFile').click()" class="pro-upload-zone w-full py-2.5 px-3.5 rounded-2xl text-xs font-bold text-blue-500 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span id="editProfBgFileLabel">ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন</span>
+          </button>
+
+          <!-- Background Fit / Style / Position Controls -->
+          <div class="space-y-2.5 pt-2 border-t border-white/10">
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-bgsize="cover" onclick="setBgStyleOption('size','cover')" class="bg-style-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">ক্রপ (Cover)</button>
+              <button type="button" data-bgsize="contain" onclick="setBgStyleOption('size','contain')" class="bg-style-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">সম্পূর্ণ (Fit)</button>
+              <button type="button" data-bgsize="100% 100%" onclick="setBgStyleOption('size','100% 100%')" class="bg-style-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">স্ট্রেচ (Fill)</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-bgpos="top" onclick="setBgStyleOption('pos','top')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">উপরে (Top)</button>
+              <button type="button" data-bgpos="center" onclick="setBgStyleOption('pos','center')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">মাঝে (Center)</button>
+              <button type="button" data-bgpos="bottom" onclick="setBgStyleOption('pos','bottom')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">নিচে (Bottom)</button>
+            </div>
+          </div>
         </div>
 
-        <div class="space-y-1.5">
+        <div class="glass-card rounded-3xl p-4 space-y-2 border border-white/10">
           <label class="smart-field-label" for="editProfName">
             <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             আপনার নাম *
@@ -2070,9 +2085,9 @@
           <input type="text" id="editProfName" required maxlength="60" placeholder="আপনার পূর্ণ নাম লিখুন" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" onclick="closeEditProfileModal()" class="py-2.5 rounded-xl bg-slate-800/80 text-slate-300 border border-white/10 text-xs font-bold active:scale-95 transition">বাতিল</button>
-          <button type="submit" id="saveProfileBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-2.5 rounded-xl text-xs shadow-lg active:scale-95 transition">সেভ করুন</button>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="closeEditProfileModal()" class="py-3 rounded-2xl bg-slate-800/80 text-slate-300 border border-white/10 text-xs font-bold active:scale-95 transition">বাতিল</button>
+          <button type="submit" id="saveProfileBtn" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 rounded-2xl text-xs shadow-lg active:scale-95 transition">সেভ করুন</button>
         </div>
       </form>
     </div>
@@ -4353,6 +4368,17 @@
       return (customBg && customBg.startsWith('data:image/')) ? customBg : '';
     }
 
+    let pendingBgSize = 'cover';
+    let pendingBgPos = 'center';
+
+    function getBgPrefs(user) {
+      if (!user) return { size: 'cover', pos: 'center' };
+      try {
+        const raw = JSON.parse(localStorage.getItem('bd_custom_bg_prefs_' + user.uid) || '{}');
+        return { size: raw.size || 'cover', pos: raw.pos || 'center' };
+      } catch { return { size: 'cover', pos: 'center' }; }
+    }
+
     function applyAdminCardBg(user) {
       const body = document.getElementById('adminCardBody');
       const scrim = document.getElementById('adminCardBodyScrim');
@@ -4361,13 +4387,40 @@
       if (!body) return;
       const bg = getEffectiveUserBg(user);
       if (bg) {
+        const prefs = getBgPrefs(user);
         body.style.backgroundImage = `url("${bg}")`;
+        body.style.backgroundSize = prefs.size;
+        body.style.backgroundPosition = prefs.pos;
+        body.style.backgroundRepeat = 'no-repeat';
         if (scrim) scrim.classList.remove('hidden');
       } else {
         body.style.backgroundImage = '';
         if (scrim) scrim.classList.add('hidden');
       }
     }
+
+    function syncBgStyleButtons() {
+      document.querySelectorAll('.bg-style-btn').forEach(btn => {
+        const active = btn.dataset.bgsize === pendingBgSize;
+        btn.classList.toggle('mode-seg-active', active);
+      });
+      document.querySelectorAll('.bg-pos-btn').forEach(btn => {
+        const active = btn.dataset.bgpos === pendingBgPos;
+        btn.classList.toggle('mode-seg-active', active);
+      });
+      const prev = document.getElementById('editProfBgPreview');
+      if (prev) {
+        prev.style.backgroundSize = pendingBgSize;
+        prev.style.backgroundPosition = pendingBgPos;
+        prev.style.backgroundRepeat = 'no-repeat';
+      }
+    }
+
+    window.setBgStyleOption = (kind, val) => {
+      if (kind === 'size') pendingBgSize = val;
+      if (kind === 'pos') pendingBgPos = val;
+      syncBgStyleButtons();
+    };
 
     function getEffectiveUserPhoto(user) {
       if (!user) return '';
@@ -4482,18 +4535,29 @@
       const bgFileInput = document.getElementById('editProfBgFile');
       if (bgFileInput) bgFileInput.value = '';
       const bgLbl = document.getElementById('editProfBgFileLabel');
-      if (bgLbl) bgLbl.textContent = 'ক্লিক করে ডিভাইস থেকে কভার ছবি সিলেক্ট করুন';
+      if (bgLbl) bgLbl.textContent = 'ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন';
+      const _prefs = getBgPrefs(currentUser);
+      pendingBgSize = _prefs.size;
+      pendingBgPos = _prefs.pos;
+      syncBgStyleButtons();
       const m = document.getElementById('editProfileModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
+      const bd = document.getElementById('editProfileBackdrop');
+      const pn = document.getElementById('editProfilePanel');
+      m.classList.remove('hidden');
       syncBodyScrollLock();
+      requestAnimationFrame(() => { bd?.classList.remove('opacity-0'); pn?.classList.remove('translate-y-full'); });
       pushNavState({ modal: 'editProfile' });
     };
 
     window.closeEditProfileModal = (fromPopState = false) => {
       pendingProfilePhotoDataUrl = null;
       const m = document.getElementById('editProfileModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
+      const bd = document.getElementById('editProfileBackdrop');
+      const pn = document.getElementById('editProfilePanel');
+      bd?.classList.add('opacity-0');
+      pn?.classList.add('translate-y-full');
       syncBodyScrollLock();
+      setTimeout(() => { m.classList.add('hidden'); syncBodyScrollLock(); }, 280);
       if (!fromPopState) cleanupModalHistoryEntry('editProfileModal');
     };
 
@@ -4508,8 +4572,12 @@
         await updateProfile(auth.currentUser, { displayName: newName });
         if (pendingProfileBgDataUrl === '') {
           localStorage.removeItem('bd_custom_bg_' + auth.currentUser.uid);
-        } else if (typeof pendingProfileBgDataUrl === 'string' && pendingProfileBgDataUrl.startsWith('data:image/')) {
-          localStorage.setItem('bd_custom_bg_' + auth.currentUser.uid, pendingProfileBgDataUrl);
+          localStorage.removeItem('bd_custom_bg_prefs_' + auth.currentUser.uid);
+        } else {
+          if (typeof pendingProfileBgDataUrl === 'string' && pendingProfileBgDataUrl.startsWith('data:image/')) {
+            localStorage.setItem('bd_custom_bg_' + auth.currentUser.uid, pendingProfileBgDataUrl);
+          }
+          localStorage.setItem('bd_custom_bg_prefs_' + auth.currentUser.uid, JSON.stringify({ size: pendingBgSize, pos: pendingBgPos }));
         }
         if (pendingProfilePhotoDataUrl) {
           localStorage.setItem('bd_custom_avatar_' + auth.currentUser.uid, pendingProfilePhotoDataUrl);
