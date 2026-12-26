@@ -1091,6 +1091,112 @@
     html.dark #uploadGuidePanel .text-slate-300 { color: #E2E8F0 !important; }
     html.dark #uploadGuidePanel .text-slate-400 { color: #94A3B8 !important; }
 
+
+    /* ==================== ENHANCED LIGHT MODE READABILITY PATCH ==================== */
+    html.light body,
+    html.light main,
+    html.light section,
+    html.light article,
+    html.light p,
+    html.light span,
+    html.light div,
+    html.light label,
+    html.light li {
+      text-shadow: none;
+    }
+    html.light .glass-card h1,
+    html.light .glass-card h2,
+    html.light .glass-card h3,
+    html.light .glass-card h4 {
+      color: #0B1324 !important;
+    }
+    html.light #appDetailModal,
+    html.light #appDetailModal h2,
+    html.light #appDetailModal h3,
+    html.light #appDetailModal h4,
+    html.light #appDetailModal p,
+    html.light #appDetailModal span {
+      color: #0F172A;
+    }
+    html.light #appDetailModal .text-slate-400 {
+      color: #334155 !important;
+    }
+    html.light #appDetailModal .text-blue-400 {
+      color: #1D4ED8 !important;
+    }
+    html.light #appDetailModal .text-emerald-400 {
+      color: #047857 !important;
+    }
+    html.light #appDetailModal .text-amber-400 {
+      color: #B45309 !important;
+    }
+    html.light #appDetailModal .text-rose-400 {
+      color: #B91C1C !important;
+    }
+    html.light nav.glass button {
+      color: #334155;
+    }
+    html.light nav.glass button.text-blue-500 {
+      color: #1D4ED8 !important;
+    }
+    html.light .sort-chip {
+      color: #0F172A;
+    }
+    html.light .sort-chip.is-active-sort,
+    html.light .sort-chip.bg-blue-600 {
+      color: #FFFFFF !important;
+    }
+    html.light #legalDocModal,
+    html.light #legalDocModal p,
+    html.light #legalDocModal li,
+    html.light #legalDocModal h4 {
+      color: #0F172A !important;
+    }
+
+
+    /* ==================== SUBMIT HERO WHITE TEXT OVER DARK GRADIENT (LIGHT & DARK MODE) ==================== */
+    #submitHeroBanner,
+    #submitHeroBanner h2,
+    #submitHeroBanner p,
+    #submitHeroBanner span,
+    #submitHeroBanner div,
+    html.light #submitHeroBanner,
+    html.light #submitHeroBanner h2,
+    html.light #submitHeroBanner p,
+    html.light #submitHeroBanner span,
+    html.light #submitHeroBanner div,
+    html.light .bg-gradient-to-br.from-blue-600 .bg-emerald-500\/20,
+    html.light .bg-gradient-to-br.from-blue-600 .bg-emerald-500\/20 * {
+      color: #FFFFFF !important;
+    }
+    #submitHeroBanner .text-amber-300,
+    html.light #submitHeroBanner .text-amber-300 {
+      color: #FDE68A !important;
+    }
+    #submitHeroBanner .text-emerald-200,
+    html.light #submitHeroBanner .text-emerald-200 {
+      color: #A7F3D0 !important;
+    }
+    #submitHeroBanner .pro-step-pill .bg-white.text-indigo-700,
+    html.light #submitHeroBanner .pro-step-pill .bg-white.text-indigo-700 {
+      color: #3730A3 !important;
+      background-color: #FFFFFF !important;
+    }
+    #submitHeroBanner .pro-step-pill .bg-emerald-400.text-slate-950,
+    html.light #submitHeroBanner .pro-step-pill .bg-emerald-400.text-slate-950 {
+      color: #020617 !important;
+      background-color: #34D399 !important;
+    }
+    /* Fix #view-submit discount bar readability */
+    html.light #view-submit .bg-amber-500\/10 {
+      background-color: #FEF3C7 !important;
+      border-color: rgba(180, 83, 9, 0.28) !important;
+    }
+    html.light #view-submit .bg-amber-500\/10 span,
+    html.light #view-submit .bg-amber-500\/10 strong {
+      color: #92400E !important;
+    }
+
   </style>
   <script>
     (function() {
@@ -1362,7 +1468,7 @@
     <section id="view-submit" class="hidden space-y-4">
       <!-- Pro Developer Hero Card -->
       <div class="glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/20">
-        <div class="bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 p-5 text-white relative overflow-hidden">
+        <div id="submitHeroBanner" class="bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 p-5 text-white relative overflow-hidden">
           <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-indigo-400/25 blur-3xl pointer-events-none"></div>
           <div class="absolute -left-8 -bottom-12 w-32 h-32 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
 
