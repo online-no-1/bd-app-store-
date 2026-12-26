@@ -1,27 +1,27 @@
 {
   "background_color": "#ffffff",
-  "description": "BD App Store থেকে সরাসরি ফ্রি, দ্রুত এবং নিরাপদ অ্যান্ড্রয়েড APK অ্যাপ, গেমস ও টুলস ডাউনলোড করুন।",
   "dir": "ltr",
   "display": "standalone",
-  "name": "bd-app-store.github.io/.com",
+  "name": "BD Store",
   "orientation": "any",
-  "scope": "/",
-  "short_name": "bd-app",
-  "start_url": "/",
-  "theme_color": "#F1F5F9",
+  "scope": "https://bd-app-store.github.io/.com/",
+  "short_name": "bd-store",
+  "start_url": "https://bd-app-store.github.io/.com/",
+  "theme_color": "#ffffff",
+  "id": "https://bd-app-store.github.io/.com/",
+  "description": "BD APP STORE is a fast Android app store web app where users can browse, search, and download apps with Google sign-in and user profiles.",
   "icons": [
     {
-      "src": "https://bd-app-store.github.io/bd apps icon.png",
+      "src": "https://bd-app-store.github.io/.com/192.png",
+      "sizes": "192x192",
       "type": "image/png",
-      "isSquare": false,
-      "isPng": true,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
+      "purpose": "any"
+    },
+    {
+      "src": "https://bd-app-store.github.io/.com/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ],
-  "id": "BD Store"
+  ]
 }
