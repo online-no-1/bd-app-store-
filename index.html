@@ -708,7 +708,7 @@
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="switchTab('store')" class="flex items-center gap-2 shrink-0 focus:outline-none group" aria-label="BD App Store Home">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30 overflow-hidden">
-            <img src="bd apps icon.png" onerror="this.onerror=null;this.src='bd apps icon.png';" class="w-full h-full object-cover" alt="BD App Store Icon">
+            <img src="bd apps icon.png" onerror="this.onerror=null;this.src='./bd%20apps%20icon.png';" class="w-full h-full object-cover" alt="BD App Store Icon">
           </div>
         </button>
 
@@ -2576,7 +2576,8 @@
         if (!installedIds.includes(a.id)) installedIds.push(a.id);
         if (!installedVersions[a.id] && latestVersion) {
           installedVersions[a.id] = latestVersion;
-          persistInstallState();
+          installedIds = [...new Set(installedIds)];
+        persistInstallState();
         }
       }
 
@@ -2587,6 +2588,7 @@
       }
       if (legacyInstalled) {
         installedVersions[a.id] = latestVersion || 'installed';
+        installedIds = [...new Set(installedIds)];
         persistInstallState();
         return 'installed_latest';
       }
@@ -2606,7 +2608,8 @@
       if (!a) return;
       if (!installedIds.includes(id)) installedIds.push(id);
       installedVersions[id] = String(a.version || 'installed').trim();
-      persistInstallState();
+      installedIds = [...new Set(installedIds)];
+        persistInstallState();
       renderStore(true);
       if (activeTab === 'saved') renderSaved();
       renderProfile();
@@ -2622,7 +2625,8 @@
       installedIds = installedIds.filter(x => x !== id);
       delete installedVersions[id];
       delete dlStates[id];
-      persistInstallState();
+      installedIds = [...new Set(installedIds)];
+        persistInstallState();
       renderStore(true);
       if (activeTab === 'saved') renderSaved();
       renderProfile();
@@ -2684,7 +2688,8 @@
         localStorage.setItem('bd_app_store_device_scan_ts', String(lastDeviceScanTs));
 
         if (addedCount > 0 || removedCount > 0) {
-          persistInstallState();
+          installedIds = [...new Set(installedIds)];
+        persistInstallState();
           renderStore(true);
           if (activeTab === 'saved') renderSaved();
           renderProfile();
@@ -3543,7 +3548,8 @@
           setTimeout(async () => {
             if (!installedIds.includes(id)) installedIds.push(id);
             installedVersions[id] = String(a.version || 'installed').trim();
-            persistInstallState();
+            installedIds = [...new Set(installedIds)];
+        persistInstallState();
             downloadHistory = [{ id: a.id, name: a.name, version: a.version, time: new Date().toLocaleDateString('bn-BD') }, ...downloadHistory.filter(x => x.id !== a.id)].slice(0, 15);
             localStorage.setItem('bd_app_store_dl_history', JSON.stringify(downloadHistory));
             delete dlStates[id];
@@ -3924,7 +3930,7 @@
     window.resetAdminForm = () => { document.getElementById('appForm').reset(); document.getElementById('editAppId').value = ''; window.updateAdminIconPreview(''); document.getElementById('formHeading').textContent = 'নতুন অ্যাপ আপলোড করুন'; document.getElementById('saveAppBtn').textContent = 'পাবলিশ করুন'; document.getElementById('cancelEditBtn').classList.add('hidden'); };
     window.askDelete = (encId) => { pendingDeleteId = decodeURIComponent(encId); const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex'); syncBodyScrollLock(); pushNavState({ modal: 'confirmDelete' }); };
     window.closeConfirmModal = (fromPopState = false) => { pendingDeleteId = null; const m = document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); syncBodyScrollLock(); if (!fromPopState) cleanupModalHistoryEntry('confirmModal'); };
-    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; try { await deleteDoc(doc(db, 'apps', pendingDeleteId)); showToast('অ্যাপ ডিলিট হয়েছে', 'info'); } catch { showToast('ডিলিট ব্যর্থ', 'error'); } window.closeConfirmModal(); });
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => { if (!pendingDeleteId) return; const targetId = pendingDeleteId; try { await deleteDoc(doc(db, 'apps', targetId)); showToast('অ্যাপ ডিলিট হয়েছে', 'info'); window.closeConfirmModal(); } catch { showToast('ডিলিট ব্যর্থ', 'error'); } });
 
     // ==================== STORE SORT, REPORTS, SETTINGS & LEGAL ====================
     window.setStoreSort = (mode) => {
@@ -4687,8 +4693,7 @@
       "আপনি ইতিমধ্যেই এই অ্যাপে রিভিউ দিয়েছেন!": "You have already reviewed this app!",
       "আপনার রিভিউ ও মতামত সফলভাবে পোস্ট হয়েছে!": "Your review has been posted!",
       "রিভিউ পোস্ট করতে সমস্যা হয়েছে": "Failed to post review",
-      "সর্বশেষ আপডেট: ডিসেম্বর ২০২৬": "Last updated: December 2026",
-
+      "সর্বশেষ আপডেট: ডিসেম্বর ২০২৬": "Last updated: December 2026"
     };
 
     const FULL_BN_TO_EN = Object.assign({}, I18N_MAP);
