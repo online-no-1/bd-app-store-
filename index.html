@@ -1507,12 +1507,12 @@
             </div>
             <div class="flex-1 min-w-0 pb-1">
               <div class="flex items-center gap-1.5 min-w-0">
-                <h3 id="profileName" class="text-base sm:text-lg font-extrabold truncate leading-tight">User</h3>
                 <span class="shrink-0 inline-flex items-center justify-center text-blue-500" title="ভেরিফায়েড অ্যাকাউন্ট" aria-label="ভেরিফায়েড">
                   <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 2l2.4 1.8 3-.2 1.2 2.8 2.8 1.2-.2 3L23 12l-1.8 2.4.2 3-2.8 1.2-1.2 2.8-3-.2L12 23l-2.4-1.8-3 .2-1.2-2.8-2.8-1.2.2-3L1 12l1.8-2.4-.2-3 2.8-1.2 1.2-2.8 3 .2L12 2zm-1.1 13.6l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/>
                   </svg>
                 </span>
+                <h3 id="profileName" class="text-base sm:text-lg font-extrabold truncate leading-tight">User</h3>
               </div>
               <p id="profileEmail" class="text-xs text-slate-400 truncate mt-1">email@example.com</p>
             </div>
@@ -1520,20 +1520,8 @@
 
           <!-- Bio Row (Replaces "ভেরিফায়েড" text — populated from Edit Profile) -->
           <div class="space-y-2 pt-1">
-            <p id="profileBio" class="hidden text-xs text-slate-300 leading-relaxed whitespace-pre-line break-words bg-slate-900/40 rounded-2xl px-3.5 py-2.5 border border-white/10"></p>
+            <p id="profileBio" class="hidden text-xs text-slate-300 leading-relaxed whitespace-pre-line break-words"></p>
             <span id="profileRoleBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/25 px-2.5 py-1 rounded-full">👑 অ্যাডমিন</span>
-          </div>
-
-          <!-- Account Details Grid -->
-          <div class="grid grid-cols-2 gap-2">
-            <div class="bg-slate-900/50 rounded-2xl p-2.5 border border-white/5">
-              <span class="text-[10px] text-slate-400 block font-medium">অ্যাকাউন্ট স্ট্যাটাস</span>
-              <span id="profileMemberStatus" class="text-xs font-bold text-emerald-400 block mt-0.5 truncate">ভেরিফায়েড সদস্য</span>
-            </div>
-            <div class="bg-slate-900/50 rounded-2xl p-2.5 border border-white/5">
-              <span class="text-[10px] text-slate-400 block font-medium">ডিভাইস সিঙ্ক</span>
-              <span class="text-xs font-bold text-blue-400 block mt-0.5 truncate">রিয়েল-টাইম অ্যাক্টিভ</span>
-            </div>
           </div>
 
           <!-- Primary Profile Actions -->
@@ -2086,9 +2074,9 @@
               <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               আপনার নাম *
             </label>
-            <span id="editProfNameWordCount" class="text-[10px] font-mono font-bold text-slate-400">0 / 25 ওয়ার্ড</span>
+            <span id="editProfNameWordCount" class="text-[10px] font-mono font-bold text-slate-400">0 / 25 অক্ষর</span>
           </div>
-          <input type="text" id="editProfName" required oninput="updateProfileWordLimit('editProfName', 'editProfNameWordCount', 25)" placeholder="আপনার পূর্ণ নাম লিখুন (সর্বোচ্চ ২৫ ওয়ার্ড)" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+          <input type="text" id="editProfName" required maxlength="25" oninput="updateProfileCharLimit('editProfName', 'editProfNameWordCount', 25)" placeholder="আপনার পূর্ণ নাম লিখুন (সর্বোচ্চ ২৫ অক্ষর)" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
         </div>
 
         <div class="glass-card rounded-3xl p-4 space-y-2 border border-white/10">
@@ -4566,7 +4554,7 @@
       document.getElementById('editProfName').value = currentUser.displayName || '';
       const bioInput = document.getElementById('editProfBio');
       if (bioInput) bioInput.value = localStorage.getItem('bd_custom_bio_' + currentUser.uid) || '';
-      window.updateProfileWordLimit('editProfName', 'editProfNameWordCount', 25);
+      window.updateProfileCharLimit('editProfName', 'editProfNameWordCount', 25);
       window.updateProfileWordLimit('editProfBio', 'editProfBioWordCount', 60);
       const preview = document.getElementById('editProfPhotoPreview');
       if (preview) preview.src = getEffectiveUserPhoto(currentUser);
@@ -4618,6 +4606,23 @@
       return words.slice(0, maxWords).join(' ');
     }
 
+    window.updateProfileCharLimit = (inputId, counterId, maxChars) => {
+      const el = document.getElementById(inputId);
+      const counter = document.getElementById(counterId);
+      if (!el) return;
+      let val = el.value;
+      if (val.length > maxChars) {
+        val = val.slice(0, maxChars);
+        el.value = val;
+        showToast(`সর্বোচ্চ ${maxChars}টি অক্ষর (স্পেসসহ) দেওয়া যাবে!`, 'warning');
+      }
+      const currentCount = val.length;
+      if (counter) {
+        counter.textContent = `${currentCount} / ${maxChars} অক্ষর`;
+        counter.className = `text-[10px] font-mono font-bold ${currentCount >= maxChars ? 'text-amber-400' : 'text-slate-400'}`;
+      }
+    };
+
     window.updateProfileWordLimit = (inputId, counterId, maxWords) => {
       const el = document.getElementById(inputId);
       const counter = document.getElementById(counterId);
@@ -4640,12 +4645,13 @@
       e.preventDefault();
       if (!auth.currentUser) return;
       const btn = document.getElementById('saveProfileBtn');
-      const newName = trimToWordLimit(document.getElementById('editProfName').value.trim(), 25).trim();
+      const rawNameInput = document.getElementById('editProfName').value;
+      const newName = rawNameInput.slice(0, 25).trim();
       const newBioRaw = (document.getElementById('editProfBio')?.value || '').trim();
       const newBio = trimToWordLimit(newBioRaw, 60).trim();
       if (!newName) { showToast('আপনার নাম লিখুন', 'error'); return; }
-      if (countWords(document.getElementById('editProfName').value) > 25) {
-        showToast('নামের জন্য সর্বোচ্চ ২৫টি ওয়ার্ড ব্যবহার করা যাবে', 'error');
+      if (rawNameInput.length > 25) {
+        showToast('নামের জন্য সর্বোচ্চ ২৫টি অক্ষর (স্পেসসহ) ব্যবহার করা যাবে', 'error');
         return;
       }
       if (countWords(newBioRaw) > 60) {
