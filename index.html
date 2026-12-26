@@ -886,7 +886,9 @@
       color: #047857 !important;
       font-weight: 700 !important;
     }
-    html.light #adminProfileName {
+    html.light #adminProfileName,
+    html.light #adminCardBody span,
+    html.light #adminCardBody button {
       color: #FFFFFF !important;
     }
     #adminProfileName {
@@ -910,15 +912,6 @@
     html.light #adminDashboardView .text-slate-400 {
       color: #334155 !important;
     }
-
-    /* Ensure Admin Profile & Edit pills always have crisp white text over dark/scrim backgrounds */
-    #adminCardBody, #adminCardBody * { color: #FFFFFF; }
-    #adminEditPencilBtn, #adminEditPencilBtn * { color: #FFFFFF !important; }
-    html.light #adminCardBody .bg-slate-950\/90,
-    html.light #adminCardBody .bg-slate-950\/85,
-    html.light #adminCardBody .bg-slate-950\/90 *,
-    html.light #adminCardBody .bg-slate-950\/85 * { color: #FFFFFF !important; }
-
   </style>
   <script>
     (function() {
@@ -1742,31 +1735,30 @@
               </span>
             </div>
             <!-- White/Card Body (Supports Custom Background Image) -->
-            <div id="adminCardBody" class="relative px-4 py-4 bg-cover bg-center overflow-hidden z-10">
-              <div id="adminCardBodyScrim" class="hidden absolute inset-0 bg-black/55 pointer-events-none"></div>
-              <!-- Compact Corner Edit Button -->
-              <button type="button" id="adminEditPencilBtn" onclick="openEditProfileModal()" class="absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-lg bg-slate-950/90 text-white hover:bg-slate-900 border border-white/20 shadow-sm flex items-center gap-1 text-[11px] font-bold active:scale-95 transition" title="প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন" aria-label="প্রোফাইল এডিট করুন">
+            <div id="adminCardBody" class="relative px-4 py-3.5 bg-cover bg-center overflow-hidden z-10">
+              <div id="adminCardBodyScrim" class="hidden absolute inset-0 bg-black/10 pointer-events-none"></div>
+              <!-- Compact Corner Pencil Icon -->
+              <button type="button" id="adminEditPencilBtn" onclick="openEditProfileModal()" class="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded-lg bg-slate-950/85 text-white hover:bg-slate-900 border border-white/25 shadow-sm flex items-center justify-center active:scale-95 transition" title="প্রোফাইল পিক ও ব্যাকগ্রাউন্ড পরিবর্তন করুন" aria-label="প্রোফাইল এডিট করুন">
                 <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                <span class="text-white">এডিট</span>
               </button>
-              <div class="relative z-10 flex items-center gap-3.5 pr-16">
-                <div class="flex flex-col items-center shrink-0">
+              <div class="relative z-10 flex items-center justify-between gap-3 pr-9">
+                <div class="flex flex-col items-start min-w-0 shrink-0">
                   <div class="relative shrink-0">
-                    <img id="adminProfileAvatar" src="" class="w-16 h-16 rounded-2xl object-cover border-2 border-blue-500/40 bg-slate-800 shadow-md" alt="Admin">
+                    <img id="adminProfileAvatar" src="" class="w-14 h-14 rounded-2xl object-cover border-2 border-blue-500/30 bg-slate-800 shadow-md" alt="Admin">
                     <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0F172A]"></span>
                   </div>
-                  <div class="inline-flex items-center gap-1 mt-1.5 max-w-[130px] px-2.5 py-0.5 rounded-full bg-slate-950/90 backdrop-blur-md border border-white/25 shadow-md">
-                    <h2 id="adminProfileName" class="text-[12px] font-extrabold leading-snug truncate text-white">স্টোর অ্যাডমিন</h2>
-                    <span class="inline-flex items-center justify-center shrink-0 w-4 h-4 rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 shadow-sm" title="King Admin">
-                      <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4.5L12 5l4.5 6.5L21 7l-2 11H5L3 7zm2 13h14v2H5v-2z"/></svg>
+                  <div class="inline-flex items-center gap-1.5 mt-2 max-w-[180px] px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/25 shadow-md">
+                    <h2 id="adminProfileName" class="text-[13px] font-extrabold leading-snug truncate !text-white">স্টোর অ্যাডমিন</h2>
+                    <span class="inline-flex items-center justify-center shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 shadow-sm border border-amber-200/80" title="King Admin">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4.5L12 5l4.5 6.5L21 7l-2 11H5L3 7zm2 13h14v2H5v-2z"/></svg>
                     </span>
                   </div>
                 </div>
-                <div class="min-w-0 flex-1 space-y-1">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/90 text-white border border-white/15 shadow-sm max-w-full">
-                    <span class="text-[11px] font-bold text-white truncate">স্বয়ংক্রিয় একাউন্ট</span>
+                <div class="flex-1 min-w-0 flex justify-end">
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/20 shadow-md max-w-full">
+                    <span class="text-[11px] font-bold !text-white whitespace-nowrap shrink-0">স্বয়ংক্রিয় একাউন্ট</span>
+                    <button type="button" onclick="openEditProfileModal()" class="text-[11px] font-bold !text-white bg-blue-600 hover:bg-blue-500 px-2.5 py-0.5 rounded-lg whitespace-nowrap shrink-0 transition active:scale-95">এডিট</button>
                   </div>
-                  <p id="adminBioPreview" class="hidden text-[11px] text-white bg-slate-950/85 px-2.5 py-1 rounded-xl border border-white/15 line-clamp-2"></p>
                 </div>
               </div>
             </div>
@@ -3771,12 +3763,6 @@
       applyAdminCardBg(currentUser);
       const _aNmEl = document.getElementById('adminProfileName');
       if (_aNmEl) _aNmEl.textContent = _aName;
-      const _aBioEl = document.getElementById('adminBioPreview');
-      if (_aBioEl) {
-        const _bio = (localStorage.getItem('bd_custom_bio_' + currentUser.uid) || '').trim();
-        if (_bio) { _aBioEl.textContent = _bio; _aBioEl.classList.remove('hidden'); }
-        else { _aBioEl.textContent = ''; _aBioEl.classList.add('hidden'); }
-      }
       document.getElementById('adminUserEmail').textContent = currentUser.email || '';
       document.getElementById('statTotalApps').textContent = allApps.length;
       document.getElementById('statTotalDownloads').textContent = formatNumber(allApps.reduce((s, a) => s + (a.downloads || 0), 0));
