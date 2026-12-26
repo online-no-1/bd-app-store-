@@ -1022,6 +1022,75 @@
       background-color: rgba(30, 41, 59, 0.95);
     }
 
+  
+    /* ==================== PRO SMART COLOR & READABILITY SYSTEM (v6.3) ==================== */
+    :root {
+      --pro-ink-light: #0F172A;
+      --pro-muted-light: #334155;
+      --pro-surface-light: #FFFFFF;
+      --pro-bg-light: #F1F5F9;
+      --pro-accent: #1D4ED8;
+      --pro-accent-2: #4338CA;
+    }
+
+    /* Ensure high contrast on upload guide & publish cards in Light Mode */
+    html.light #uploadGuidePanel,
+    html.light #uploadGuidePanel .glass-card,
+    html.light #view-submit .glass-card {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    html.light #uploadGuidePanel p,
+    html.light #uploadGuidePanel span,
+    html.light #uploadGuidePanel li,
+    html.light #view-submit label,
+    html.light #view-submit p {
+      color: #1E293B;
+    }
+    html.light #uploadGuidePanel .text-slate-400,
+    html.light #view-submit .text-slate-400 {
+      color: #475569 !important;
+    }
+    /* Crisp step badges & pills */
+    html.light #uploadGuidePanel .guide-pill:not(.guide-pill-active) {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
+    html.light #uploadGuidePanel .bg-slate-950\/50,
+    html.light #uploadGuidePanel .bg-slate-950\/60,
+    html.light #uploadGuidePanel .bg-slate-950\/70 {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    /* Form inputs & selects high contrast */
+    html.light #publicSubmitForm input,
+    html.light #publicSubmitForm select,
+    html.light #publicSubmitForm textarea {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.20) !important;
+    }
+    /* Payment method chips */
+    .pay-method-btn { font-weight: 800 !important; }
+    html.light .pay-method-btn:not(.is-active-pay) {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
+    /* Submit button crisp white text */
+    #submitPublicBtn, #submitPublicBtn * { color: #FFFFFF !important; }
+    #copyPayBtn, #copyPayBtn * { color: #FFFFFF !important; }
+    /* Dark mode polish */
+    html.dark #uploadGuidePanel .glass-card {
+      background: linear-gradient(165deg, #111827 0%, #0B1220 100%) !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark #uploadGuidePanel .text-slate-300 { color: #E2E8F0 !important; }
+    html.dark #uploadGuidePanel .text-slate-400 { color: #94A3B8 !important; }
+
   </style>
   <script>
     (function() {
@@ -1293,7 +1362,7 @@
     <section id="view-submit" class="hidden space-y-4">
       <!-- Pro Developer Hero Card -->
       <div class="glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/20">
-        <div class="bg-gradient-to-br from-slate-900 via-blue-700 to-indigo-700 p-5 text-white relative overflow-hidden">
+        <div class="bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 p-5 text-white relative overflow-hidden">
           <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-indigo-400/25 blur-3xl pointer-events-none"></div>
           <div class="absolute -left-8 -bottom-12 w-32 h-32 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
 
@@ -1596,7 +1665,7 @@
 
       <!-- Logged-in Smart Pro Profile Card -->
       <div id="profileUserCard" class="hidden glass-card pro-card-elevated rounded-3xl overflow-hidden border border-blue-500/20">
-        <div id="profileCardBanner" class="h-24 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 bg-cover bg-center relative overflow-hidden">
+        <div id="profileCardBanner" class="h-24 bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 bg-cover bg-center relative overflow-hidden">
           <div class="absolute -left-6 -bottom-10 w-32 h-32 rounded-full bg-emerald-400/20 blur-2xl"></div>
           <div class="absolute right-12 -top-8 w-28 h-28 rounded-full bg-cyan-300/20 blur-2xl"></div>
           <div class="profile-active-badge absolute left-4 top-3 inline-flex items-center gap-1.5 bg-slate-950/88 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-300/55 shadow-sm">
@@ -1832,7 +1901,7 @@
         <div class="space-y-2">
           <div class="glass-card rounded-3xl overflow-hidden border border-amber-500/25">
             <!-- Banner Header (Fixed Gradient — Does NOT change background) -->
-            <div id="adminCardBanner" class="px-4 py-3.5 bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 relative overflow-hidden flex items-center justify-between gap-2 min-h-[58px]">
+            <div id="adminCardBanner" class="px-4 py-3.5 bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 relative overflow-hidden flex items-center justify-between gap-2 min-h-[58px]">
               <div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
               <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-400/20 blur-xl pointer-events-none"></div>
               <div class="relative z-10 inline-flex items-center gap-1.5 bg-black/40 backdrop-blur-md text-amber-200 text-[11px] font-bold px-3 py-1 rounded-full border border-amber-300/40">
@@ -2166,7 +2235,7 @@
             <label class="smart-field-label mb-0 text-sm">ব্যাকগ্রাউন্ড ফটো</label>
             <button type="button" onclick="resetAdminBgChoice()" class="text-[11px] font-bold text-rose-400 hover:underline">রিসেট</button>
           </div>
-          <div id="editProfBgPreview" onclick="document.getElementById('editProfBgFile').click()" class="w-full h-28 rounded-2xl bg-gradient-to-r from-slate-900 via-blue-700 to-indigo-700 bg-cover bg-center border border-white/15 cursor-pointer flex items-center justify-center relative overflow-hidden active:scale-[0.99] transition shadow-inner">
+          <div id="editProfBgPreview" onclick="document.getElementById('editProfBgFile').click()" class="w-full h-28 rounded-2xl bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 bg-cover bg-center border border-white/15 cursor-pointer flex items-center justify-center relative overflow-hidden active:scale-[0.99] transition shadow-inner">
           </div>
           <input type="file" id="editProfBgFile" accept="image/*" class="hidden" onchange="handleProfileBgSelect(event)">
           <button type="button" onclick="document.getElementById('editProfBgFile').click()" class="pro-upload-zone w-full py-2.5 px-3.5 rounded-2xl text-xs font-bold text-blue-500 flex items-center justify-center gap-2 active:scale-[0.98] transition">
