@@ -2071,17 +2071,46 @@
             <span id="editProfBgFileLabel">ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন</span>
           </button>
 
-          <!-- Background Fit / Style / Position Controls -->
-          <div class="space-y-2.5 pt-2 border-t border-white/10">
+          <!-- Custom Manual Background Size, Scale & Position Controls -->
+          <div class="space-y-3 pt-2 border-t border-white/10">
             <div class="grid grid-cols-3 gap-2">
               <button type="button" data-bgsize="cover" onclick="setBgStyleOption('size','cover')" class="bg-style-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">ক্রপ (Cover)</button>
               <button type="button" data-bgsize="contain" onclick="setBgStyleOption('size','contain')" class="bg-style-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">সম্পূর্ণ (Fit)</button>
-              <button type="button" data-bgsize="100% 100%" onclick="setBgStyleOption('size','100% 100%')" class="bg-style-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">স্ট্রেচ (Fill)</button>
+              <button type="button" data-bgsize="custom" onclick="setBgStyleOption('size','custom')" class="bg-style-btn py-2 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">কাস্টম (Custom)</button>
             </div>
+
+            <div id="customBgControlsBox" class="bg-slate-950/60 border border-white/10 rounded-2xl p-3 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="customBgScaleRange" class="text-[11px] font-bold text-blue-400">ফটো সাইজ / জুম (Custom Size)</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="customBgScaleInput" min="30" max="250" step="1" value="100" oninput="setCustomBgScale(this.value)" class="w-16 bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-[11px] font-mono text-center">
+                  <span class="text-[11px] font-mono text-slate-400">%</span>
+                </div>
+              </div>
+              <input type="range" id="customBgScaleRange" min="30" max="250" step="1" value="100" oninput="setCustomBgScale(this.value)" class="w-full accent-blue-500 cursor-pointer">
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+                    <span>বাম-ডান (X%)</span>
+                    <span id="customBgPosXLabel" class="font-mono font-bold text-slate-200">50%</span>
+                  </div>
+                  <input type="range" id="customBgPosXRange" min="0" max="100" step="1" value="50" oninput="setCustomBgPos(this.value, null)" class="w-full accent-indigo-500 cursor-pointer">
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+                    <span>উপর-নিচ (Y%)</span>
+                    <span id="customBgPosYLabel" class="font-mono font-bold text-slate-200">50%</span>
+                  </div>
+                  <input type="range" id="customBgPosYRange" min="0" max="100" step="1" value="50" oninput="setCustomBgPos(null, this.value)" class="w-full accent-indigo-500 cursor-pointer">
+                </div>
+              </div>
+            </div>
+
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-bgpos="top" onclick="setBgStyleOption('pos','top')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">উপরে (Top)</button>
-              <button type="button" data-bgpos="center" onclick="setBgStyleOption('pos','center')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">মাঝে (Center)</button>
-              <button type="button" data-bgpos="bottom" onclick="setBgStyleOption('pos','bottom')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">নিচে (Bottom)</button>
+              <button type="button" data-bgpos="50% 0%" onclick="setBgStyleOption('pos','50% 0%')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">উপরে (Top)</button>
+              <button type="button" data-bgpos="50% 50%" onclick="setBgStyleOption('pos','50% 50%')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">মাঝে (Center)</button>
+              <button type="button" data-bgpos="50% 100%" onclick="setBgStyleOption('pos','50% 100%')" class="bg-pos-btn py-1.5 rounded-xl text-[11px] font-bold border border-white/10 bg-slate-800/70 text-slate-300 transition">নিচে (Bottom)</button>
             </div>
           </div>
         </div>
@@ -2092,9 +2121,9 @@
               <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               আপনার নাম *
             </label>
-            <span id="editProfNameWordCount" class="text-[10px] font-mono font-bold text-slate-400">0 / 25 অক্ষর</span>
+            <span id="editProfNameWordCount" class="text-[10px] font-mono font-bold text-slate-400">0 / 20 অক্ষর</span>
           </div>
-          <input type="text" id="editProfName" required maxlength="25" oninput="updateProfileCharLimit('editProfName', 'editProfNameWordCount', 25)" placeholder="আপনার পূর্ণ নাম লিখুন (সর্বোচ্চ ২৫ অক্ষর)" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+          <input type="text" id="editProfName" required maxlength="20" oninput="updateProfileCharLimit('editProfName', 'editProfNameWordCount', 20)" placeholder="আপনার পূর্ণ নাম লিখুন (সর্বোচ্চ ২০ অক্ষর)" class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
         </div>
 
         <div class="glass-card rounded-3xl p-4 space-y-2 border border-white/10">
@@ -2103,9 +2132,9 @@
               <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               বায়ো (Bio)
             </label>
-            <span id="editProfBioWordCount" class="text-[10px] font-mono font-bold text-slate-400">0 / 60 ওয়ার্ড</span>
+            <span id="editProfBioWordCount" class="text-[10px] font-mono font-bold text-slate-400">0 / 150 অক্ষর</span>
           </div>
-          <textarea id="editProfBio" rows="3" oninput="updateProfileWordLimit('editProfBio', 'editProfBioWordCount', 60)" placeholder="আপনার সম্পর্কে সংক্ষেপে লিখুন (সর্বোচ্চ ৬০ ওয়ার্ড)..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white resize-none focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"></textarea>
+          <textarea id="editProfBio" rows="3" maxlength="150" oninput="updateProfileCharLimit('editProfBio', 'editProfBioWordCount', 150)" placeholder="আপনার সম্পর্কে সংক্ষেপে লিখুন (সর্বোচ্চ ১৫০ অক্ষর)..." class="w-full bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white resize-none focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"></textarea>
         </div>
 
         <div class="grid grid-cols-2 gap-3 pt-1">
@@ -4408,15 +4437,32 @@
       return (customBg && customBg.startsWith('data:image/')) ? customBg : '';
     }
 
-    let pendingBgSize = 'cover';
-    let pendingBgPos = 'center';
+    let pendingBgMode = 'cover';
+    let pendingBgScale = 100;
+    let pendingBgPosX = 50;
+    let pendingBgPosY = 50;
 
     function getBgPrefs(user) {
-      if (!user) return { size: 'cover', pos: 'center' };
+      if (!user) return { mode: 'cover', scale: 100, posX: 50, posY: 50 };
       try {
         const raw = JSON.parse(localStorage.getItem('bd_custom_bg_prefs_' + user.uid) || '{}');
-        return { size: raw.size || 'cover', pos: raw.pos || 'center' };
-      } catch { return { size: 'cover', pos: 'center' }; }
+        const mode = raw.mode || (raw.size === 'contain' ? 'contain' : (raw.size && raw.size !== 'cover' ? 'custom' : 'cover'));
+        const posParts = String(raw.pos || '50% 50%').split(/\s+/);
+        const px = Number.isFinite(Number(raw.posX)) ? Number(raw.posX) : (parseFloat(posParts[0]) || 50);
+        const py = Number.isFinite(Number(raw.posY)) ? Number(raw.posY) : (parseFloat(posParts[1] ?? posParts[0]) || 50);
+        const scale = Number.isFinite(Number(raw.scale)) ? Math.max(30, Math.min(250, Number(raw.scale))) : 100;
+        return { mode, scale, posX: Math.max(0, Math.min(100, px)), posY: Math.max(0, Math.min(100, py)) };
+      } catch { return { mode: 'cover', scale: 100, posX: 50, posY: 50 }; }
+    }
+
+    function computeCssBgSize(prefs) {
+      if (prefs.mode === 'contain') return 'contain';
+      if (prefs.mode === 'custom') return `${prefs.scale}% auto`;
+      return 'cover';
+    }
+
+    function computeCssBgPos(prefs) {
+      return `${prefs.posX}% ${prefs.posY}%`;
     }
 
     function applyAdminCardBg(user) {
@@ -4425,13 +4471,15 @@
       const banner = document.getElementById('adminCardBanner');
       if (banner) banner.style.backgroundImage = '';
       const profileBanner = document.getElementById('profileCardBanner');
+      const prefs = getBgPrefs(user);
+      const cssSize = computeCssBgSize(prefs);
+      const cssPos = computeCssBgPos(prefs);
       if (profileBanner) {
         const pbg = getEffectiveUserBg(user);
         if (pbg) {
-          const pprefs = getBgPrefs(user);
           profileBanner.style.backgroundImage = `url("${pbg}")`;
-          profileBanner.style.backgroundSize = pprefs.size;
-          profileBanner.style.backgroundPosition = pprefs.pos;
+          profileBanner.style.backgroundSize = cssSize;
+          profileBanner.style.backgroundPosition = cssPos;
           profileBanner.style.backgroundRepeat = 'no-repeat';
         } else {
           profileBanner.style.backgroundImage = '';
@@ -4440,10 +4488,9 @@
       if (!body) return;
       const bg = getEffectiveUserBg(user);
       if (bg) {
-        const prefs = getBgPrefs(user);
         body.style.backgroundImage = `url("${bg}")`;
-        body.style.backgroundSize = prefs.size;
-        body.style.backgroundPosition = prefs.pos;
+        body.style.backgroundSize = cssSize;
+        body.style.backgroundPosition = cssPos;
         body.style.backgroundRepeat = 'no-repeat';
         if (scrim) scrim.classList.remove('hidden');
       } else {
@@ -4454,24 +4501,58 @@
 
     function syncBgStyleButtons() {
       document.querySelectorAll('.bg-style-btn').forEach(btn => {
-        const active = btn.dataset.bgsize === pendingBgSize;
+        const active = btn.dataset.bgsize === pendingBgMode;
         btn.classList.toggle('mode-seg-active', active);
       });
+      const curPosStr = `${pendingBgPosX}% ${pendingBgPosY}%`;
       document.querySelectorAll('.bg-pos-btn').forEach(btn => {
-        const active = btn.dataset.bgpos === pendingBgPos;
+        const active = btn.dataset.bgpos === curPosStr;
         btn.classList.toggle('mode-seg-active', active);
       });
+      const scaleRange = document.getElementById('customBgScaleRange');
+      const scaleInput = document.getElementById('customBgScaleInput');
+      const posXRange = document.getElementById('customBgPosXRange');
+      const posYRange = document.getElementById('customBgPosYRange');
+      const posXLbl = document.getElementById('customBgPosXLabel');
+      const posYLbl = document.getElementById('customBgPosYLabel');
+      if (scaleRange) scaleRange.value = String(pendingBgScale);
+      if (scaleInput) scaleInput.value = String(pendingBgScale);
+      if (posXRange) posXRange.value = String(pendingBgPosX);
+      if (posYRange) posYRange.value = String(pendingBgPosY);
+      if (posXLbl) posXLbl.textContent = `${pendingBgPosX}%`;
+      if (posYLbl) posYLbl.textContent = `${pendingBgPosY}%`;
+
       const prev = document.getElementById('editProfBgPreview');
       if (prev) {
-        prev.style.backgroundSize = pendingBgSize;
-        prev.style.backgroundPosition = pendingBgPos;
+        prev.style.backgroundSize = computeCssBgSize({ mode: pendingBgMode, scale: pendingBgScale });
+        prev.style.backgroundPosition = computeCssBgPos({ posX: pendingBgPosX, posY: pendingBgPosY });
         prev.style.backgroundRepeat = 'no-repeat';
       }
     }
 
     window.setBgStyleOption = (kind, val) => {
-      if (kind === 'size') pendingBgSize = val;
-      if (kind === 'pos') pendingBgPos = val;
+      if (kind === 'size') {
+        pendingBgMode = val;
+        if (val === 'cover') pendingBgScale = 100;
+      }
+      if (kind === 'pos') {
+        const parts = String(val).split(/\s+/);
+        pendingBgPosX = parseFloat(parts[0]) || 50;
+        pendingBgPosY = parseFloat(parts[1] ?? parts[0]) || 50;
+      }
+      syncBgStyleButtons();
+    };
+
+    window.setCustomBgScale = (val) => {
+      const num = Math.max(30, Math.min(250, Number(val) || 100));
+      pendingBgScale = num;
+      pendingBgMode = 'custom';
+      syncBgStyleButtons();
+    };
+
+    window.setCustomBgPos = (xVal, yVal) => {
+      if (xVal !== null && xVal !== undefined) pendingBgPosX = Math.max(0, Math.min(100, Number(xVal) || 0));
+      if (yVal !== null && yVal !== undefined) pendingBgPosY = Math.max(0, Math.min(100, Number(yVal) || 0));
       syncBgStyleButtons();
     };
 
@@ -4578,8 +4659,8 @@
       document.getElementById('editProfName').value = currentUser.displayName || '';
       const bioInput = document.getElementById('editProfBio');
       if (bioInput) bioInput.value = localStorage.getItem('bd_custom_bio_' + currentUser.uid) || '';
-      window.updateProfileCharLimit('editProfName', 'editProfNameWordCount', 25);
-      window.updateProfileWordLimit('editProfBio', 'editProfBioWordCount', 60);
+      window.updateProfileCharLimit('editProfName', 'editProfNameWordCount', 20);
+      window.updateProfileCharLimit('editProfBio', 'editProfBioWordCount', 150);
       const preview = document.getElementById('editProfPhotoPreview');
       if (preview) preview.src = getEffectiveUserPhoto(currentUser);
       const fileInput = document.getElementById('editProfPhotoFile');
@@ -4594,8 +4675,10 @@
       const bgLbl = document.getElementById('editProfBgFileLabel');
       if (bgLbl) bgLbl.textContent = 'ডিভাইস থেকে ব্যাকগ্রাউন্ড সিলেক্ট করুন';
       const _prefs = getBgPrefs(currentUser);
-      pendingBgSize = _prefs.size;
-      pendingBgPos = _prefs.pos;
+      pendingBgMode = _prefs.mode;
+      pendingBgScale = _prefs.scale;
+      pendingBgPosX = _prefs.posX;
+      pendingBgPosY = _prefs.posY;
       syncBgStyleButtons();
       const m = document.getElementById('editProfileModal');
       const bd = document.getElementById('editProfileBackdrop');
@@ -4670,16 +4753,16 @@
       if (!auth.currentUser) return;
       const btn = document.getElementById('saveProfileBtn');
       const rawNameInput = document.getElementById('editProfName').value;
-      const newName = rawNameInput.slice(0, 25).trim();
+      const newName = rawNameInput.slice(0, 20).trim();
       const newBioRaw = (document.getElementById('editProfBio')?.value || '').trim();
-      const newBio = trimToWordLimit(newBioRaw, 60).trim();
+      const newBio = newBioRaw.slice(0, 150).trim();
       if (!newName) { showToast('আপনার নাম লিখুন', 'error'); return; }
-      if (rawNameInput.length > 25) {
-        showToast('নামের জন্য সর্বোচ্চ ২৫টি অক্ষর (স্পেসসহ) ব্যবহার করা যাবে', 'error');
+      if (rawNameInput.length > 20) {
+        showToast('নামের জন্য সর্বোচ্চ ২০টি অক্ষর (স্পেসসহ) ব্যবহার করা যাবে', 'error');
         return;
       }
-      if (countWords(newBioRaw) > 60) {
-        showToast('বায়োর জন্য সর্বোচ্চ ৬০টি ওয়ার্ড ব্যবহার করা যাবে', 'error');
+      if (newBioRaw.length > 150) {
+        showToast('বায়োর জন্য সর্বোচ্চ ১৫০টি অক্ষর ব্যবহার করা যাবে', 'error');
         return;
       }
       if (btn) { btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...'; }
@@ -4697,7 +4780,7 @@
           if (typeof pendingProfileBgDataUrl === 'string' && pendingProfileBgDataUrl.startsWith('data:image/')) {
             localStorage.setItem('bd_custom_bg_' + auth.currentUser.uid, pendingProfileBgDataUrl);
           }
-          localStorage.setItem('bd_custom_bg_prefs_' + auth.currentUser.uid, JSON.stringify({ size: pendingBgSize, pos: pendingBgPos }));
+          localStorage.setItem('bd_custom_bg_prefs_' + auth.currentUser.uid, JSON.stringify({ mode: pendingBgMode, scale: pendingBgScale, posX: pendingBgPosX, posY: pendingBgPosY, size: computeCssBgSize({ mode: pendingBgMode, scale: pendingBgScale }), pos: computeCssBgPos({ posX: pendingBgPosX, posY: pendingBgPosY }) }));
         }
         if (pendingProfilePhotoDataUrl) {
           localStorage.setItem('bd_custom_avatar_' + auth.currentUser.uid, pendingProfilePhotoDataUrl);
