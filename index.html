@@ -4474,6 +4474,10 @@
       try { await copyTextSafe('01906684756'); showToast('সাপোর্ট নম্বর কপি হয়েছে!', 'success'); }
       catch { showToast('নম্বর কপি করা যায়নি', 'error'); }
     };
+    window.copySupportEmail = async () => {
+      try { await copyTextSafe('sobuj.islam.ofc@gmail.com'); showToast('সাপোর্ট ইমেইল কপি হয়েছে!', 'success'); }
+      catch { showToast('ইমেইল কপি করা যায়নি', 'error'); }
+    };
 
     window.openLegalDoc = (type) => {
       const isEn = currentLang === 'en';
@@ -5146,6 +5150,9 @@
       "অ্যাপের লিংক কপি হয়েছে!": "App link copied!",
       "লিংক কপি করা যায়নি": "Could not copy link",
       "UID কপি হয়েছে!": "UID copied!",
+      "অফিসিয়াল সাপোর্ট ইমেইল": "Official Support Email",
+      "লাইভ সেশন সক্রিয়": "Live Session Active",
+      "সাপোর্ট ইমেইল কপি হয়েছে!": "Support email copied!",
       "সাপোর্ট নম্বর কপি হয়েছে!": "Support number copied!",
       "নম্বর কপি করা যায়নি": "Could not copy number",
       "নম্বর কপি করা যায়নি—আবার চেষ্টা করুন": "Could not copy number — please try again",
