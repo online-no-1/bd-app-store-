@@ -1507,12 +1507,14 @@
             </div>
             <div class="flex-1 min-w-0 pb-1">
               <h3 id="profileName" class="text-base sm:text-lg font-extrabold truncate leading-tight">User</h3>
-              <p id="profileEmail" class="text-xs text-slate-400 truncate mt-0.5">email@example.com</p>
-              <div class="flex items-center flex-wrap gap-1.5 mt-1.5">
-                <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/20 px-2 py-0.5 rounded-full">✓ ভেরিফায়েড</span>
-                <span id="profileRoleBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/25 px-2 py-0.5 rounded-full">👑 অ্যাডমিন</span>
-              </div>
+              <p id="profileEmail" class="text-xs text-slate-400 truncate mt-1">email@example.com</p>
             </div>
+          </div>
+
+          <!-- Badges Row (Placed cleanly below profile name & email) -->
+          <div class="flex items-center flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/20 px-2.5 py-1 rounded-full">✓ ভেরিফায়েড</span>
+            <span id="profileRoleBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/25 px-2.5 py-1 rounded-full">👑 অ্যাডমিন</span>
           </div>
 
           <!-- Account Details Grid -->
@@ -1525,15 +1527,6 @@
               <span class="text-[10px] text-slate-400 block font-medium">ডিভাইস সিঙ্ক</span>
               <span class="text-xs font-bold text-blue-400 block mt-0.5 truncate">রিয়েল-টাইম অ্যাক্টিভ</span>
             </div>
-          </div>
-
-          <!-- UID Copy Box -->
-          <div class="bg-slate-900/60 rounded-2xl p-3 flex items-center justify-between gap-2 border border-white/5">
-            <div class="min-w-0">
-              <span class="text-slate-400 block text-[10px] font-medium">ইউজার আইডি (UID)</span>
-              <span id="profileUid" class="font-mono text-[11px] font-semibold break-all"></span>
-            </div>
-            <button type="button" onclick="copyUserUid()" class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-500/15 text-blue-500 text-[10px] font-bold border border-blue-500/20 active:scale-95 transition">কপি</button>
           </div>
 
           <!-- Primary Profile Actions -->
@@ -3703,7 +3696,7 @@
       guest.classList.add('hidden'); card.classList.remove('hidden');
       const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'User';
       const photo = getEffectiveUserPhoto(currentUser);
-      document.getElementById('profilePhoto').src = photo; document.getElementById('profileName').textContent = name; document.getElementById('profileEmail').textContent = currentUser.email || ''; document.getElementById('profileUid').textContent = currentUser.uid || '';
+      document.getElementById('profilePhoto').src = photo; document.getElementById('profileName').textContent = name; document.getElementById('profileEmail').textContent = currentUser.email || ''; const _uidEl = document.getElementById('profileUid'); if (_uidEl) _uidEl.textContent = currentUser.uid || '';
       const _isAdm = isAdminUser(currentUser);
       document.getElementById('profileRoleBadge').classList.toggle('hidden', !_isAdm);
       const _admQuick = document.getElementById('profileAdminQuickBtn');
